@@ -1,0 +1,11 @@
+{
+  "name": "Home Fix",
+  "short_name": "Home Fix",
+  "description": "Check your home network and fix things that break around the house.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#14532d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,6 +1,17 @@
-# Outage Resilience Simulator
+# gagagaaaaga.github.io
 
-Live site: https://gagagaaaaga.github.io
+## Home Fix: https://gagagaaaaga.github.io/fix/
+
+Something broke at home? Search or pick the problem and get step-by-step fixes,
+what other people say worked, safety warnings and when to call a pro. Covers the
+home network (router, internet, DNS, Wi-Fi, mesh, printers, cameras, TVs), electrical,
+plumbing, heating and cooling, and appliances. Works offline once opened.
+
+- `fix/` the website (plain HTML/CSS/JS, guides live in `fix/data.js`)
+- `monitor/` optional home network monitor that checks the router and every device
+  and tells the site "all clear" or what's wrong. See `monitor/README.md`.
+
+## Outage Resilience Simulator: https://gagagaaaaga.github.io
 
 A walkthrough of a Python simulator showing how multiple servers, availability
 zones, redundant load balancers, retries, circuit breakers and a self-healing
