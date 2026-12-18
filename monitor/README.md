@@ -6,7 +6,7 @@ Home Fix site shows the result: **"Everything looks good"** or exactly what's wr
 and how to fix it.
 
 ```
-python3 home_monitor.py            # Windows: py home_monitor.py
+python3 home_monitor.py            # Windows: py home_monitor.py  (pyw to run with no window)
 ```
 
 Then open the address it prints (like `http://192.168.1.23:8765`) on any phone or

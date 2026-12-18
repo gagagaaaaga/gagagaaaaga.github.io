@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 r"""
 Home Network Doctor: a small monitor that runs on a computer at home.
 
