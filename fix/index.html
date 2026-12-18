@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Something broke at home? Check your home network, find the problem, and follow plain-language fixes that real people use.">
+<meta name="theme-color" content="#14532d">
+<title>Home Fix: what's wrong and how to fix it</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#/" aria-label="Home Fix home">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <span>Home Fix</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/network">Network</a>
+      <a href="#/house">My house</a>
+      <a href="#/how">How it works</a>
+    </nav>
+  </div>
+  <div class="wrap search-row">
+    <label class="search">
+      <span class="sr">Search problems</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="What's wrong? e.g. no wifi, no hot water" autocomplete="off" enterkeyhint="search">
+    </label>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="foot wrap">
+  <p>These guides are general advice for common problems. When a step involves gas, high voltage or anything you're not comfortable with, call a licensed pro. In an emergency, call 911.</p>
+  <p id="offline-note" class="muted"></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
