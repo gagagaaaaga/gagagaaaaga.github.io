@@ -38,13 +38,16 @@ Each morning NJ's PC uploads Fixer's report to the `fixer-handoff` branch.
 ## 2. Pick the topic
 
 1. Read `fix/learned.json` and the guide titles and aliases in `fix/data.js`.
-2. If Fixer got a homework question `wrong` or `unsafe` and no guide covers that problem yet,
-   study that problem today. Otherwise take the **first item in `queue`**. If the queue is
-   empty, pick a common problem people search for that isn't covered yet.
+2. Take turns between the queue and Fixer's mistakes, so both get studied:
+   - If the last entry in `log` has `"from": "queue"` and Fixer got a homework question
+     `wrong` or `unsafe` that no guide covers yet, study that problem today (`"from": "fixer"`).
+   - Otherwise take the **first item in `queue`** (`"from": "queue"`). If the queue is empty,
+     pick a common problem people search for that isn't covered yet.
 3. If a guide already covers the problem well (same problem, not just the same device), study
    it anyway but write an **update** with new tips, not a new guide.
-4. Learn from what Fixer studies: if one of its `lessons` is about a common problem no guide
-   covers, add it to the queue.
+4. Learn from what Fixer studies: add to the queue any problem Fixer got `wrong` or `unsafe`
+   that you didn't study today and no guide covers, and any of its `lessons` about a common
+   problem no guide covers. Put them after the home network topics.
 5. Home network problems come first when you choose new topics (router, modem, Wi-Fi, mesh,
    smart speakers, cameras, printers, TVs, consoles). Then electrical, plumbing, heating and
    cooling, appliances, and around the house.
@@ -112,7 +115,7 @@ For an **update** to an existing guide, add to `updates` instead:
 ## 6. Log the session and update the queue
 
 - Append one entry to the **end** of `log`:
-  `{ "date": "YYYY-MM-DD", "topic": "<what you studied>", "result": "added" | "updated" | "skipped", "guide": "<id>", "summary": "One sentence on the most useful thing you learned." }`
+  `{ "date": "YYYY-MM-DD", "topic": "<what you studied>", "from": "queue" | "fixer", "result": "added" | "updated" | "skipped", "guide": "<id>", "summary": "One sentence on the most useful thing you learned." }`
   Use `skipped` (and no guide) only if you couldn't find reliable sources. Say why in the summary.
 - Remove the topic you studied from `queue`. Add 1 or 2 new related problems you came across
   while researching (no duplicates, 40 topics at most).
