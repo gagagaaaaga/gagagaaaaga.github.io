@@ -1,0 +1,30 @@
+{
+  "agent": {
+    "name": "AI agent",
+    "title": "AI agent training about errors and fixes",
+    "schedule": "Studies a new problem every day at 4:41 AM Pacific",
+    "started": "2026-12-19"
+  },
+  "queue": [
+    { "topic": "Sonos speaker shows offline or can't be found in the app", "cat": "net" },
+    { "topic": "Windows says “No internet, secured” or “Unidentified network”", "cat": "net" },
+    { "topic": "Modem or gateway light blinking orange, amber or red", "cat": "net" },
+    { "topic": "Two devices with the same IP address (IP address conflict)", "cat": "net" },
+    { "topic": "Fiber box (ONT) shows a red LOS or alarm light", "cat": "net" },
+    { "topic": "Internet drops at the same time every night", "cat": "net" },
+    { "topic": "Game console says NAT type strict or double NAT", "cat": "net" },
+    { "topic": "Phone or TV can't find the Chromecast or AirPlay speaker", "cat": "net" },
+    { "topic": "GFCI outlet won't reset", "cat": "elec" },
+    { "topic": "Breaker trips when the microwave or space heater runs", "cat": "elec" },
+    { "topic": "Gas water heater status light blinking an error code", "cat": "plumb" },
+    { "topic": "Toilet refills by itself every few hours (phantom flush)", "cat": "plumb" },
+    { "topic": "Furnace lights, then shuts off after a few seconds", "cat": "hvac" },
+    { "topic": "Smart thermostat says no power to the R or C wire", "cat": "hvac" },
+    { "topic": "Front-load washer shows a drain or unbalanced error code", "cat": "appl" },
+    { "topic": "Refrigerator ice maker stopped making ice", "cat": "appl" },
+    { "topic": "Carbon monoxide alarm beeping or showing an end-of-life signal", "cat": "house" }
+  ],
+  "log": [],
+  "guides": [],
+  "updates": []
+}
