@@ -15,7 +15,6 @@
     { "topic": "Phone or TV can't find the Chromecast or AirPlay speaker", "cat": "net" },
     { "topic": "Phone app can't find devices on the home network (local network permission)", "cat": "net" },
     { "topic": "Mesh Wi-Fi and the provider's router both handing out addresses (bridge mode)", "cat": "net" },
-    { "topic": "Kitchen sink backs up when the washing machine drains", "cat": "plumb" },
     { "topic": "Main water shut-off valve won't turn off all the way", "cat": "plumb" },
     { "topic": "Clothes smell bad after washing", "cat": "appl" },
     { "topic": "GFCI outlet won't reset", "cat": "elec" },
@@ -26,7 +25,9 @@
     { "topic": "Smart thermostat says no power to the R or C wire", "cat": "hvac" },
     { "topic": "Front-load washer shows a drain or unbalanced error code", "cat": "appl" },
     { "topic": "Refrigerator ice maker stopped making ice", "cat": "appl" },
-    { "topic": "Carbon monoxide alarm beeping or showing an end-of-life signal", "cat": "house" }
+    { "topic": "Carbon monoxide alarm beeping or showing an end-of-life signal", "cat": "house" },
+    { "topic": "Sink or toilet gurgles when another drain runs (blocked vent)", "cat": "plumb" },
+    { "topic": "Dishwasher water comes up in the kitchen sink", "cat": "appl" }
   ],
   "log": [
     {
@@ -36,6 +37,15 @@
       "result": "added",
       "guide": "sonos-offline",
       "summary": "When the Sonos app can't find any speakers, the phone is often the cause: it must be on the same Wi-Fi (not the guest network, no VPN) and, on an iPhone, allowed to see the local network."
+    },
+    {
+      "date": "2026-12-19",
+      "topic": "Kitchen sink backs up when the washing machine drains",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "sink-backs-up-washer",
+      "summary": "A washer pumps out 10 to 17 gallons a minute, so a partly clogged or 1½-inch shared kitchen drain overflows; clear and snake the line first, and a check valve is not the fix."
     }
   ],
   "checks": [
@@ -179,6 +189,114 @@
         {
           "title": "Why you should always set reserved IPs for your Sonos gear (Sonos Community discussion)",
           "url": "https://en.community.sonos.com/speakers-229128/why-you-should-always-set-static-reserved-ips-for-your-sonos-gear-the-sonosnet-blind-spot-6934052"
+        }
+      ]
+    },
+    {
+      "id": "sink-backs-up-washer",
+      "cat": "plumb",
+      "icon": "🧺",
+      "title": "Kitchen sink fills up when the washing machine drains",
+      "summary": "Dirty water rises in the kitchen sink, or the washer's drain pipe overflows, every time the washer empties.",
+      "urgency": "soon",
+      "difficulty": "Medium",
+      "time": "20–60 min",
+      "aliases": [
+        "sink backs up when washer drains",
+        "washing machine backing up into sink",
+        "washer drain overflow",
+        "standpipe overflowing",
+        "laundry water in kitchen sink",
+        "sink fills when washer runs",
+        "washer and sink share drain",
+        "dishwasher and washer drain into sink",
+        "gray water in sink",
+        "washer drain too small"
+      ],
+      "safety": [
+        "If water spills onto the floor near the washer's plug or an outlet, stop the washer from its control panel and stay out of the water. Unplug it only with dry hands while standing on a dry spot, or turn off its breaker.",
+        "Don't use chemical drain cleaners while dirty water is standing in the sink. If you already did, don't plunge: it splashes caustic liquid.",
+        "Wear gloves; laundry and sink water can be dirty."
+      ],
+      "checks": [
+        "Does the sink fill right away, or only after the washer has been draining for a minute or more? Right away points to a clog close by; later points to a clog farther down the pipe.",
+        "Do other drains back up too, like a tub, toilet or floor drain? Stop using water and call a plumber: that's usually the main sewer line.",
+        "Is the washer hose kinked or pushed far down into the drain pipe?"
+      ],
+      "steps": [
+        [
+          "Pause the washer and let it drain",
+          "Stop the cycle so no more water is pumped out. Wait for the sink to empty on its own before you start working on it."
+        ],
+        [
+          "Clear the sink first",
+          "Clean the sink's U-shaped trap and plunge the drain, covering the other sink basin with a wet rag. A partial clog where the sink and washer pipes join is the most common cause, and the washer's fast flow is what makes it overflow."
+        ],
+        [
+          "Check the washer hose",
+          "Straighten any kinks. The hose should hang loosely in the drain pipe, about 4 inches deep at most, and never be taped or sealed in: the pipe needs an air gap."
+        ],
+        [
+          "Clean the washer's filter",
+          "Many front-loaders have a small pump filter behind a door at the bottom front. Put towels and a shallow pan down, then open it to catch lint, coins and socks. Check your washer's manual for where it is."
+        ],
+        [
+          "Snake the drain",
+          "Rent or buy a drain auger (snake) and feed it down the washer's drain pipe or the sink drain past the trap. Lint and soap scum build up in the pipe over the years and slowly narrow it."
+        ],
+        [
+          "Test with a short drain cycle",
+          "Run a Drain & Spin with no clothes and watch the sink. If it still fills, the drain is probably too small or not vented for a washer, and that needs a plumber."
+        ],
+        [
+          "Use less soap and a lint catcher",
+          "Use HE detergent in an HE washer and don't overdose it. A mesh lint trap on the end of the hose catches lint before it reaches the pipe."
+        ]
+      ],
+      "tips": [
+        "Washers pump water out fast: GE lists 10 to 17 gallons a minute. A kitchen sink drain is usually 1½ inches, and older or narrowed pipes often can't keep up with that much water at once.",
+        "Whirlpool asks for a 2-inch drain pipe and home inspectors flag smaller ones, while GE allows 1½ inches. If your washer shares a 1½-inch kitchen drain and keeps backing up, the drain size is likely the real problem.",
+        "A check valve isn't the fix: GE doesn't recommend one on the washer drain, and plumbers say to correct the drain itself.",
+        "People in these forums most often say snaking the whole line clears it, because lint and soap scum line horizontal pipes. When a hand snake didn't do it, a plumber's power snake or water jetting did.",
+        "If the sink gurgles or the problem started after a remodel, ask the plumber to check the vent. A capped or blocked vent pipe makes drains slow and burp water back up.",
+        "Running the washer and dishwasher at different times keeps a shared drain from being overloaded while you wait for a plumber."
+      ],
+      "pro": [
+        "Other drains back up too, or sewage comes up a floor drain or tub.",
+        "Snaking doesn't clear it, or the snake hits something hard, like roots.",
+        "The washer drains into a 1½-inch sink pipe: a plumber can run a proper 2-inch washer drain or a laundry sink.",
+        "A vent pipe behind the wall is capped or missing. Vent work has to meet local code."
+      ],
+      "subs": [
+        "Plumbing",
+        "HomeImprovement"
+      ],
+      "q": "kitchen sink backs up when washing machine drains",
+      "added": "2026-12-19",
+      "sources": [
+        {
+          "title": "How to Fix Washing Machine Drain Overflows (This Old House)",
+          "url": "https://www.thisoldhouse.com/plumbing/how-to-fix-washing-machine-drain-overflows"
+        },
+        {
+          "title": "Washer - Drain Hose Information (GE Appliances)",
+          "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17516"
+        },
+        {
+          "title": "Drain hose installation (Whirlpool installation pointer)",
+          "url": "https://www.whirlpool.com/content/dam/global/documents/201904/installationpointer-w10608624-drainhoseinstallation.pdf"
+        },
+        {
+          "title": "Laundry Room Inspection Guide (InterNACHI)",
+          "url": "https://nachi.org/school/internachi-university/house/guide/laundry-room-inspection-guide"
+        },
+        {
+          "title": "Upstairs uses washing machine, our kitchen sink backs up (Ask MetaFilter discussion)",
+          "url": "https://ask.metafilter.com/366776/Upstairs-uses-washing-machine-our-kitchen-sink-backs-up"
+        },
+        {
+          "title": "Washer drain problem (Fine Homebuilding forum discussion)",
+          "url": "https://finehomebuilding.com/forum/washer-drain-problem"
         }
       ]
     }
