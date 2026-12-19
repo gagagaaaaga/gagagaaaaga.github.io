@@ -1,2 +1,4 @@
 monitor/netdoctor-history.jsonl
 __pycache__/
+# your own devices and paths: stays on this PC
+monitor/netdoctor.json

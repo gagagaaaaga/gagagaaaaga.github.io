@@ -33,6 +33,18 @@ Copy `netdoctor.example.json` to `netdoctor.json` and put in your devices' addre
 (find them in your router's app under "connected devices"). Types: `mesh`, `printer`,
 `camera`, `smart`, `tv`, `computer`, `phone`, `other`.
 
+## The AI agent box
+
+The site's "AI agent training about errors and fixes" box shows Fixer, a home-made AI that
+studies real fixes in a loop (a separate program, `scripts/fixer_study.py` in llm-from-scratch).
+To show it, add the file where it writes its progress to `netdoctor.json`, next to `"devices"`:
+
+```json
+"agent_status": "C:/path/to/llm-from-scratch/models/fixer_study/status.json"
+```
+
+The monitor only reads that file and serves it at `/api/agent`.
+
 ## Options
 
 ```
