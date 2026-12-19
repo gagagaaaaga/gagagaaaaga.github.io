@@ -284,6 +284,65 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* The AI agent box: live progress of Fixer, the agent that studies    */
+  /* errors and fixes on the home PC (the monitor passes it on).         */
+  /* ------------------------------------------------------------------ */
+  let agent = null;
+
+  async function refreshAgent() {
+    const el = $("#agent-box");
+    if (!el) return;
+    let found = null;
+    for (const base of net.monitorUrl ? [net.monitorUrl] : monitorCandidates()) {
+      try {
+        const res = await fetchTimeout(base + "/api/agent", 3000);
+        const data = res.ok ? await res.json() : null;
+        if (data && data.available) { found = data; break; }
+      } catch { /* not running here */ }
+    }
+    agent = found;
+    const open = el.querySelector("details")?.open;
+    el.innerHTML = agentHTML();
+    if (open && el.querySelector("details")) el.querySelector("details").open = true;
+  }
+
+  const AGENT_STATE = { studying: ["Studying now", "u-low"], resting: ["Resting", "u-soon"], waiting: ["Waiting", "u-soon"], stopped: ["Stopped", "u-now"] };
+  const num = (n) => Number(n || 0).toLocaleString();
+  const safeUrl = (u) => (/^https:\/\//.test(u || "") ? u : "#");
+
+  function agentHTML() {
+    const a = agent;
+    const title = "AI agent training about errors and fixes";
+    if (!a) {
+      return `<section class="panel agent"><h2>🤖 ${title}</h2><p>An AI agent named Fixer studies real problems and the fixes that worked, over and over, on the home PC. Open this site from your home monitor to watch it live.</p></section>`;
+    }
+    const [label, cls] = AGENT_STATE[a.state] || AGENT_STATE.stopped;
+    const mins = a.next_at ? Math.max(1, Math.round((a.next_at - Date.now() / 1000) / 60)) : 0;
+    const now = a.state === "resting" ? `Resting. Next lap${a.next_topic ? `: ${esc(a.next_topic)}` : ""} in about ${mins} min.`
+      : a.state === "stopped" ? `Not running right now. It was last active ${ago(a.beat)}.`
+      : `${esc(a.now)}${a.state === "studying" && a.topic ? `: <strong>${esc(a.topic)}</strong>` : ""}`;
+    const better = a.start_score && a.score ? (1 - a.score / a.start_score) * 100 : 0;
+    const e = a.example;
+    return `
+      <section class="panel agent">
+        <div class="agent-head"><h2>🤖 ${title}</h2><span class="badge ${cls}">${label}</span></div>
+        <p>${now}</p>
+        ${a.state === "studying" && a.lap_progress != null ? `<progress max="1" value="${Number(a.lap_progress) || 0}" aria-label="This lap"></progress>` : ""}
+        <ul class="agent-nums">
+          <li><strong>${num(a.laps)}</strong> laps done</li>
+          <li><strong>${num(a.studied)}</strong> real fixes studied</li>
+          <li><strong>${better >= 0.005 ? better.toFixed(2) + "%" : "Not yet"}</strong> better on its exam</li>
+        </ul>
+        ${e ? `<div class="people"><h3>From its reading: a real problem and a real answer</h3><p><strong>Problem:</strong> ${esc(e.question)}</p><p><strong>Answer:</strong> ${esc(e.fix)}</p><p class="people-more">By ${esc(e.author)} on <a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.site)}</a> (CC BY-SA). One person's answer, not checked for your home.</p></div>` : ""}
+        <details><summary>How it learns</summary>
+          <p>Each lap it reads a batch of real answers it has never read before, then takes an exam of ${num(a.exam_questions)} real answers kept out of its reading. Only a version that beats its best exam score is saved. Then it rests and starts the next lap.</p>
+          ${(a.history || []).length ? `<ul class="plain hist">${a.history.map((h) => `<li><span class="badge ${h.kept ? "u-low" : "u-soon"}">${h.kept ? "New best" : "No gain"}</span> Lap ${num(h.lap)}: ${esc(h.topic)} <span class="muted">${clock(h.time)}</span></li>`).join("")}</ul>` : ""}
+          <p class="muted small">It's a small home-made AI, so this box never shows its own advice. The guides on this site are written separately.</p>
+        </details>
+      </section>`;
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Pages                                                               */
   /* ------------------------------------------------------------------ */
   const emergencies = () => `
@@ -300,6 +359,7 @@
     return `
       ${emergencies()}
       <div id="net-status"></div>
+      <div id="agent-box">${agentHTML()}</div>
       <h2 class="h">What's broken?</h2>
       <div class="cats">${CATEGORIES.map((c) => `<a class="cat" href="#/c/${c.id}"><span aria-hidden="true">${c.icon}</span>${c.name}<small>${GUIDES.filter((g) => g.cat === c.id).length} guides</small></a>`).join("")}</div>
       <h2 class="h">Most common</h2>
@@ -312,6 +372,7 @@
       <h1>Home network check</h1>
       <div id="net-status" data-full="1"></div>
       <div id="net-extra"></div>
+      <div id="agent-box">${agentHTML()}</div>
       <h2 class="h">All network guides</h2>
       <div class="list">${GUIDES.filter((g) => g.cat === "net").map(card).join("")}</div>`;
   }
@@ -438,7 +499,7 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
   /* Router                                                              */
   /* ------------------------------------------------------------------ */
   const qInput = $("#q");
-  let pollTimer = null;
+  let pollTimer = null, agentTimer = null;
 
   function route() {
     const h = location.hash.replace(/^#\/?/, "");
@@ -460,6 +521,11 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
     if (page !== "s") window.scrollTo(0, 0);
 
     clearInterval(pollTimer);
+    clearInterval(agentTimer);
+    if ($("#agent-box")) {
+      refreshAgent();
+      agentTimer = setInterval(() => !document.hidden && refreshAgent(), 10000);
+    }
     if ($("#net-status")) {
       renderNetPanels();
       if (!net.report || Date.now() - net.at > 15000) refreshNetwork();
