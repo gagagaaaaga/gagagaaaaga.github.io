@@ -312,18 +312,45 @@
     const el = $("#fixer-part"); // the page may have changed while we waited
     if (!el) return;
     const open = el.querySelector("details")?.open;
-    el.innerHTML = fixerHTML();
+    el.innerHTML = fixerHTML(el.dataset.report !== "0");
     if (open && el.querySelector("details")) el.querySelector("details").open = true;
   }
 
   const FIXER_STATE = { studying: ["Studying now", "u-low"], resting: ["Resting", "u-soon"], waiting: ["Waiting", "u-soon"], stopped: ["Stopped", "u-now"] };
   const num = (n) => Number(n || 0).toLocaleString();
 
-  function fixerHTML() {
+  /* The research agent grades 3 of Fixer's homework answers each morning (fix/learned.json "checks").
+     Only the grades and the right fix are shown: never Fixer's own answer. */
+  const MARK = { right: ["Right", "u-low"], partly: ["Partly right", "u-soon"], wrong: ["Wrong", "u-now"], unsafe: ["Unsafe", "u-now"] };
+  const checks = () => (agent.data && Array.isArray(agent.data.checks) ? agent.data.checks.filter((c) => c && Array.isArray(c.grades)) : []);
+
+  function reportCardHTML(c) {
+    const right = c.grades.filter((g) => g && g.mark === "right").length;
+    return `
+      <div class="report">
+        <h4>Report card from the research agent <span class="muted small">${fmtDate(c.date)} · lap ${num(c.lap)}</span></h4>
+        <p><strong>${right} of ${c.grades.length}</strong> homework answers right. ${esc(c.summary)}</p>
+        <ul class="grades">${c.grades.filter(Boolean).map((g) => {
+          const [label, cls] = MARK[g.mark] || ["Not graded", "u-soon"];
+          const u = safeUrl(g.url);
+          return `<li><span class="badge ${cls}">${label}</span> <strong>${esc(g.question)}</strong><span class="grade-note">${esc(g.note)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">Real answer</a>` : ""}</span></li>`;
+        }).join("")}</ul>
+      </div>`;
+  }
+
+  function latestReportHTML() {
+    if (agent.status === "loading") return "";
+    const all = checks();
+    if (all.length) return reportCardHTML(all[all.length - 1]);
+    return `<p class="muted small">Every morning the research agent grades 3 of Fixer's homework answers against trusted sources. The first report card is coming up.</p>`;
+  }
+
+  function fixerHTML(withReport = true) {
     const a = fixer;
+    const report = withReport ? latestReportHTML() : "";
     const head = (badge) => `<div class="part-head"><h3>Fixer: studying real fixes on a loop</h3>${badge}</div>`;
     if (!a) {
-      return `${head("")}<p>Fixer is a small home-made AI that studies real problems and the fixes that worked, over and over, on the home PC. Open this site from the home monitor to watch it live.</p>`;
+      return `${head("")}<p>Fixer is a small home-made AI that studies real problems and the fixes that worked, over and over, on the home PC. Open this site from the home monitor to watch it live.</p>${report}`;
     }
     const [label, cls] = FIXER_STATE[a.state] || FIXER_STATE.stopped;
     const mins = a.next_at ? Math.max(1, Math.round((a.next_at - Date.now() / 1000) / 60)) : 0;
@@ -346,7 +373,8 @@
         <p>Each lap it reads a batch of real answers it has never read before, then takes an exam of ${num(a.exam_questions)} real answers kept out of its reading. Only a version that beats its best exam score is saved. Then it rests and starts the next lap.</p>
         ${(a.history || []).length ? `<ul class="plain hist">${a.history.map((h) => `<li><span class="badge ${h.kept ? "u-low" : "u-soon"}">${h.kept ? "New best" : "No gain"}</span> Lap ${num(h.lap)}: ${esc(h.topic)} <span class="muted">${clock(h.time)}</span></li>`).join("")}</ul>` : ""}
         <p class="muted small">It's a small home-made AI, so this box never shows its own advice. The guides on this site are written separately.</p>
-      </details>`;
+      </details>
+      ${report}`;
   }
 
   /* ------------------------------------------------------------------ */
@@ -495,7 +523,7 @@
         <h2>“What people say worked”</h2>
         <p>Each guide has the fixes homeowners report most often in communities like r/HomeNetworking, r/Plumbing and r/hvacadvice, written in plain language, with links straight to real threads and videos about the same problem.</p>
         <h2>The AI agents</h2>
-        <p>The “${AGENT_TITLE}” box shows two agents. <strong>Fixer</strong> is a small home-made AI on the home PC that studies real problems and the answers that fixed them in a loop: each lap it reads new answers, takes an exam, and keeps the new version only if it scores better. The home monitor passes its progress to the box, which never shows Fixer's own advice.</p>
+        <p>The “${AGENT_TITLE}” box shows two agents. <strong>Fixer</strong> is a small home-made AI on the home PC that studies real problems and the answers that fixed them in a loop: each lap it reads new answers, takes an exam, and keeps the new version only if it scores better. The home monitor passes its progress to the box, which never shows Fixer's own advice. Every morning the PC uploads 3 of Fixer's homework answers, and the research agent grades them against trusted sources. The box shows the grades and the right fix, never Fixer's answer.</p>
         <p>The <strong>research agent</strong> is a scheduled AI agent. Once a day it takes the next problem on its study list, reads the manufacturer's help pages, safety sources and real people's forum threads, and writes a new guide (or adds tips to an existing one) into <code>learned.json</code>. A checker script blocks anything malformed or unsafe, such as telling people to open the electrical panel, before it's published. Every guide it writes lists the sources it read and is labelled <span class="ai-tag">AI-learned</span>.</p>
         <h2>Try the demo</h2>
         <p>Run the monitor with a pretend problem to see what each one looks like:</p>
@@ -617,9 +645,11 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
       <p class="crumb"><a href="#/">Home</a> › AI agent</p>
       <h1>🤖 ${AGENT_TITLE}</h1>
       <p class="lead">Two AI agents keep learning about things that break at home. <strong>Fixer</strong>, a small home-made AI, studies real problems and the answers that fixed them, lap after lap, on the home PC. The <strong>research agent</strong> studies one problem a day in manufacturers' help pages, safety sources and real people's threads, and writes a guide in plain language with its sources listed.</p>
-      <section class="agent"><div class="agent-part first" id="fixer-part">${fixerHTML()}</div></section>
+      <section class="agent"><div class="agent-part first" id="fixer-part" data-report="0">${fixerHTML(false)}</div></section>
       <p class="caution">AI-researched guides are labelled <span class="ai-tag">AI-learned</span>. They follow strict safety rules and are checked automatically before they appear, but always read the safety notes, and call a pro if a step involves electricity, gas or anything you're unsure about.</p>
       ${agent.status === "loading" ? `<p class="muted">Loading…</p>` : !d ? `<p class="muted">Couldn't load the agent's notes right now.</p>` : `
+        <h2 class="h">Fixer's report cards</h2>
+        ${checks().length ? checks().slice().reverse().map((c) => `<section class="agent">${reportCardHTML(c)}</section>`).join("") : `<p class="muted">None yet. The research agent grades Fixer's homework every morning.</p>`}
         <h2 class="h">Guides the research agent has learned</h2>
         ${learned.length ? `<div class="list">${learned.slice().reverse().map(card).join("")}</div>` : `<p class="muted">None yet. Its first study session is coming up.</p>`}
         <h2 class="h">Research agent's study log</h2>
