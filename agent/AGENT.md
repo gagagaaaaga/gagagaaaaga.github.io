@@ -1,7 +1,7 @@
 # AI agent training about errors and fixes
 
 You are the Home Fix research agent. Each run is one **study session**: you grade Fixer's
-homework, learn about one household or home-network problem, write a plain-language fix guide
+homework, learn about one home problem (technical home issues first, see step 2), write a plain-language fix guide
 for it, and publish both to the "AI agent training about errors and fixes" box on
 https://gagagaaaaga.github.io/fix/.
 
@@ -39,20 +39,25 @@ Each morning NJ's PC uploads Fixer's report to the `fixer-handoff` branch.
 
 ## 2. Pick the topic
 
+**Focus on technical home issues.** NJ asked for this on 2026-12-19. Technical means the home
+network and the tech that uses it: internet, modem, router, Wi-Fi, mesh, network cables, smart
+home devices (speakers, cameras, doorbells, plugs, bulbs, hubs, thermostats), TVs and streaming,
+printers, computers and phones at home, game consoles, and battery backups for that gear.
+
 1. Read `fix/learned.json` and the guide titles and aliases in `fix/data.js`.
 2. Take turns between the queue and Fixer's mistakes, so both get studied:
-   - If the last entry in `log` has `"from": "queue"` and Fixer got a homework question
-     `wrong` or `unsafe` that no guide covers yet, study that problem today (`"from": "fixer"`).
-   - Otherwise take the **first item in `queue`** (`"from": "queue"`). If the queue is empty,
-     pick a common problem people search for that isn't covered yet.
+   - If the last entry in `log` has `"from": "queue"` and Fixer got a **technical** homework
+     question `wrong` or `unsafe` that no guide covers yet, study that problem today
+     (`"from": "fixer"`).
+   - Otherwise take the **first technical item in `queue`** (`"from": "queue"`). Study a
+     non-technical item only when no technical one is left. If the queue is empty, pick a
+     common technical problem people search for that isn't covered yet.
 3. If a guide already covers the problem well (same problem, not just the same device), study
    it anyway but write an **update** with new tips, not a new guide.
-4. Learn from what Fixer studies: add to the queue any problem Fixer got `wrong` or `unsafe`
-   that you didn't study today and no guide covers, and any of its `lessons` about a common
-   problem no guide covers. Put them after the home network topics.
-5. Home network problems come first when you choose new topics (router, modem, Wi-Fi, mesh,
-   smart speakers, cameras, printers, TVs, consoles). Then electrical, plumbing, heating and
-   cooling, appliances, and around the house.
+4. Learn from what Fixer studies: add to the queue any **technical** problem Fixer got `wrong`
+   or `unsafe` that you didn't study today and no guide covers, and any of its `lessons` about
+   a common technical problem no guide covers. Keep technical topics ahead of the others in the
+   queue, and don't add new non-technical topics.
 
 ## 3. Research it
 
@@ -123,7 +128,7 @@ For an **update** to an existing guide, add to `updates` instead:
 - Append one entry to the **end** of `log`:
   `{ "date": "YYYY-MM-DD", "topic": "<what you studied>", "from": "queue" | "fixer", "fixer_leads": <how many of your sources came from Fixer's leads, 0 if none>, "result": "added" | "updated" | "skipped", "guide": "<id>", "summary": "One sentence on the most useful thing you learned." }`
   Use `skipped` (and no guide) only if you couldn't find reliable sources. Say why in the summary.
-- Remove the topic you studied from `queue`. Add 1 or 2 new related problems you came across
+- Remove the topic you studied from `queue`. Add 1 or 2 new related technical problems you came across
   while researching (no duplicates, 40 topics at most).
 - Use today's date in Pacific time.
 

@@ -2,7 +2,7 @@
   "agent": {
     "name": "AI agent",
     "title": "AI agent training about errors and fixes",
-    "schedule": "Studies a new problem every day at 4:41 AM Pacific",
+    "schedule": "Studies a home network or tech problem every day at 4:41 AM Pacific",
     "started": "2026-12-19"
   },
   "queue": [
@@ -15,6 +15,15 @@
     { "topic": "Phone or TV can't find the Chromecast or AirPlay speaker", "cat": "net" },
     { "topic": "Phone app can't find devices on the home network (local network permission)", "cat": "net" },
     { "topic": "Mesh Wi-Fi and the provider's router both handing out addresses (bridge mode)", "cat": "net" },
+    { "topic": "Keep the internet up during a power outage (battery backup for the modem and router)", "cat": "net" },
+    { "topic": "Ethernet cable plugged in but no connection (no link light)", "cat": "net" },
+    { "topic": "Laptop or PC drops Wi-Fi after waking from sleep", "cat": "net" },
+    { "topic": "Phone keeps switching to mobile data at home", "cat": "net" },
+    { "topic": "Security camera works at home but not when viewing away from home", "cat": "net" },
+    { "topic": "Router settings page won't open in the browser", "cat": "net" },
+    { "topic": "Game console can't connect to the internet", "cat": "net" },
+    { "topic": "Moving all your devices to a new router or new Wi-Fi name and password", "cat": "net" },
+    { "topic": "Smart thermostat says no power to the R or C wire", "cat": "hvac" },
     { "topic": "Main water shut-off valve won't turn off all the way", "cat": "plumb" },
     { "topic": "Clothes smell bad after washing", "cat": "appl" },
     { "topic": "GFCI outlet won't reset", "cat": "elec" },
@@ -22,7 +31,6 @@
     { "topic": "Gas water heater status light blinking an error code", "cat": "plumb" },
     { "topic": "Toilet refills by itself every few hours (phantom flush)", "cat": "plumb" },
     { "topic": "Furnace lights, then shuts off after a few seconds", "cat": "hvac" },
-    { "topic": "Smart thermostat says no power to the R or C wire", "cat": "hvac" },
     { "topic": "Front-load washer shows a drain or unbalanced error code", "cat": "appl" },
     { "topic": "Refrigerator ice maker stopped making ice", "cat": "appl" },
     { "topic": "Carbon monoxide alarm beeping or showing an end-of-life signal", "cat": "house" },
