@@ -1,72 +1,146 @@
 {
  "note": "Written by Fixer, a small experimental home-made AI. Its homework answers can be wrong or unsafe. They are for grading only, never advice.",
- "created": "2026-12-18T20:22:33-08:00",
- "lap": 10,
- "topic": "Clogged drains",
+ "created": "2026-12-19T08:56:44-08:00",
+ "lap": 34,
+ "topic": "Router and modem problems",
  "lessons": [
   {
-   "topic": "Clogged drains",
-   "question": "My tub has a pop-up trip lever drain like this: My tub is clogged; the water drains but very slowly. I tried to use an auger to clean it out but can't get past the spring. How do I disassemble the pop-up trip lever drain so I can remove the clog?",
-   "fix": "My pop-up sink drain had a similar problem. I finally figured out that the top screws off the stem like the cap of a mushroom. I had to show it who's boss and that I meant business, but it finally unscrewed and I was able to clean the drain. You may also find that if you take the handle out, the spring is clogged with hair (that used to happen to me as well.)",
-   "author": "Duston",
-   "url": "https://diy.stackexchange.com/a/156465",
-   "site": "diy.stackexchange.com"
+   "topic": "Router and modem problems",
+   "question": "Like many others I have a WiFi router which all my devices (XBOX, Smartphones, Laptop etc.) use to access the internet. Now I am looking at securing my connection to prevent any unauthorized access. What is the best way to do this? Currently I use WPA2+password.",
+   "fix": "You are quite safe with WPA2 personal, it is not uncrackable but if you select strong and long pass-phrase, you're immune to dictionary attacks. You could also hide your AP's SSID but that would only deter people with little knowledge and no toolset. If you are always connected, the association datagrams will only be exchanged so infrequently that this can be an efficient line of defence nonetheless.",
+   "author": "Alain Pannetier",
+   "url": "https://superuser.com/a/277965",
+   "site": "superuser.com"
   },
   {
-   "topic": "Clogged drains",
-   "question": "My shower drain is clogged. I want to open the drain cover, but I can't get it off (see picture of drain cover) How should this be opened: prying it off or unscrewing it? Regards, UPDATE This words on the cover are: \"florestone madera ca\"",
-   "fix": "If it says \"Florestone Madera CA\" just put something in the holes, pull, and it pops right up. If you want, you can put two dowels or screw drivers with round shanks in the holes and put another long screw driver parallel with the floor across them, as leverage, and turn the drain to break it loose. Just has hair in drain and slows the water draining out.",
-   "author": "John",
-   "url": "https://diy.stackexchange.com/a/156040",
-   "site": "diy.stackexchange.com"
+   "topic": "Router and modem problems",
+   "question": "The moment I click \"open\" on the .torrent file, my router freezes, and I can't go online...it says \"connecting to ...google...\" on the status bar. And I can't access my router's control panel either! Why does this happen, and is there any way I can download bittorrent?",
+   "fix": "Try lowering the number of connections allowed for your BitTorrent client, as well as previously mentioned lowering of upload speed. Unless you need the protocol encryption part, you can also try setting up QoS on your router, putting BT-packets as the lowest priority. I've had problems with several routers of varying quality (some running dd-wrt or tomato), and this has made things slightly less unbearable.",
+   "author": "fjut",
+   "url": "https://superuser.com/a/51657",
+   "site": "superuser.com"
   },
   {
-   "topic": "Clogged drains",
-   "question": "I had a washing machine engineer out today to look over my machine and help me understand why my clothes smell bad after every wash. He said it is caused by the plumbing under the sink Can you help me understand if this is correct? Here is a photo, the left goes to drain, middle is sink, and right is washing machine.",
-   "fix": "We once had bad-smelling clothes after washing, then discovered that it was caused by the washing machine filter, that wasn't flushing away dirt water properly, but running it back into the machine, causing the bad smell. All we did was clean the wash machine filters, then washed clothes returned to smell properly as washed.",
-   "author": "Renan41",
-   "url": "https://diy.stackexchange.com/a/176679",
-   "site": "diy.stackexchange.com"
+   "topic": "Router and modem problems",
+   "question": "I have a domestic router (BT HUB 5) and I have a few devices connected to it, including a PS4. if I want to monitor the network package coming in and out of the PS4. how can I do it? I have used wireshark on PC, I guess it doesn't have a PS4 or embedded version is it",
+   "fix": "One way would be to set up a shared connection on your PC, and connect your PS4 to your PC instead of the router. Then you can use Wireshark on the interface the PS4 is using to monitor its traffic. This requires that you have at least 2 different network interfaces on your PC that can connect to your router, and at least one of those interfaces is suitable to connect to your PS4.",
+   "author": "Nevin Williams",
+   "url": "https://superuser.com/a/1159411",
+   "site": "superuser.com"
   },
   {
-   "topic": "Clogged drains",
-   "question": "Our shower drain appears to be clogged and is draining slowly. What product can I use to safely clear the drain without damaging our septic system? According to Drano's site (http://www.drano.com/unclog-drain/), they're septic safe but I'm still a little skeptical... -M",
-   "fix": "Our shower and tub get slow every month or so. I get a huge positive result by just rubbing my foot repeatedly over the grate, pulling a bunch of hair out of the drain and up into the shower, which I then discard. In the bath, the grate comes out easily, so I usually just pull it out and remove all the hair that's hanging off it. Then I'll reach into the inner grate below that one, and try to grab any hair that's hanging there and throw it away. It takes around 30 seconds and is amazingly effective for me. If you haven't tried this, do.",
-   "author": "Sean Reifschneider",
-   "url": "https://diy.stackexchange.com/a/3368",
-   "site": "diy.stackexchange.com"
+   "topic": "Router and modem problems",
+   "question": "I have a wireless system; however, in my office the signal is week. The internet company will hardwire a connection but I am using my iPad thus needing the wireless. I understand there is a device (router) that will allow short range wireless for this purpose. What is the device?",
+   "fix": "As I understand your question, you're after some sort of wireless point which has only a very short range, presumably to prevent others accessing it. While that is certainly possible it's a really poor way to go about it and would result in extremely low throughput. A far better, and certainly more normal, method would be to use a regular wireless point and simply configure it with appropriate security.",
+   "author": "John Gardeniers",
+   "url": "https://serverfault.com/a/325300",
+   "site": "serverfault.com"
   }
  ],
  "homework": [
   {
-   "id": "lap10-1",
-   "topic": "Clogged drains",
-   "question": "I have what I think is a standard plumbing set up in my kitchen, with the laundry machine and dishwasher drains merging with the sink evacuation drain. There have been instances of water backing up. To prevent flooding of the kitchen I'm looking to fit the drain with a backwater valve. The specifications on the drain are: Tubular F 409 PP 1 1/2 tubular. Does there exist such backwater valves for this specification? UPDATE #1: Water is backing up due to a common drain problem. When that happens, it doesn't get fixed immediately. In the interim, one needs a fix UPDATE #2: I just spoke with a plumber who said it's trivial to install a check valve.",
-   "fixer_answer": "I would try running your drain through a faucet and see if that helps. If not, you could try moving the sink drain to another area and see if that helps. If it does, then you might be able to clean out the trap as well.",
-   "real_answer": "I have what I think is a standard plumbing set up It appears that you have the dishwasher drain hose plumbed directly to the disposal instead of to an air gap. ALSO you have a washing machine plumbed to a tail piece with a dishwasher stub, Both are not \"standard\". (In the USA) Washing machines pump water at a significant rate and may be overwhelming your 1 1/2\" sink plumbing, 2\" is code for washing machine drains. Adding a check valve is not the correct solution. The first step it to plumb it properly and then if you still have the issue diagnose the problem.",
-   "author": "Alaska Man",
-   "url": "https://diy.stackexchange.com/a/219586",
-   "site": "diy.stackexchange.com"
+   "id": "lap34-1",
+   "topic": "Router and modem problems",
+   "question": "I have that Fritz!Box 7390 that has the setting to disable WiFi based on a schedule. So, it's off from 11 PM to 6 AM while we're sleeping. Now, I want to extend the network with another WiFi router. Criteria are: - Gigabit ethernet ports (4 preferred) - 11n WiFi (that could be disabled based on a schedule) - WiFi could be disabled based on a schedule - affordable I looked at the TP-Link TL-WR1043ND (http://www.tp-link.com/resources/simulator/TL-WR1043ND/index.htm) that has - 4 Gigabit ethernet ports ✓ - 11n WiFi ✓ - affordable price ✓ but unfortunately doesn't seem to have - WiFi could be disabled based on a schedule ✗ Are there any competitors that could provide me that feature?",
+   "fixer_answer": "I would recommend you try this: http://www.tasil.org/tasil_router_and_wireless_tutorial/ It is based on the following guide: http://www.tasil.org/tasil_router_and_wireless_tutorial/ And it offers a lot of features.",
+   "real_answer": "Look into routers that can run dd-wrt. You can schedule wifi using cron as documented in this blog post. Looks like TomatoUSB supports this as well. You best bet will be to use an open-source firmware on supported hardware.",
+   "author": "Brad Patton",
+   "url": "https://superuser.com/a/569602",
+   "site": "superuser.com"
   },
   {
-   "id": "lap10-2",
-   "topic": "Clogged drains",
-   "question": "I've been struggling for a few days trying to unclog a bathroom sink that is extremely slow to drain. I tried the following: - Removed and cleaned P trap - Snake: Cheapo ($30) 25ft 1/4\" drum auger with drill attachment. I hit resistance at varying points along the way which I broke through with a few trials until I had the entire snake fed through. I did it a few more times because I still felt areas of resistance, but eventually the snake became kinked and it became useless. - Baking soda/vinegar - Plunging: This brought up a lot of nasty black biofilm, but since using the shop vac I don't get much of this anymore. - 6 HP shop vac in both directions (suck and blow). When in blow mode, it pushes the water through just fine, but when I turn the water back on the clog remains. It does take about 20 seconds of running water until it backs up into the sink, so that tells me the clog is probably far down. I'm not sure what else I can do other than call a plumber. I'd rather not use harsh chemicals. Any ideas?",
-   "fixer_answer": "I got a similar situation on my old house (which has a 3-way switch on each side of the switch box), and I ended up with a 2-gang switch box with a short cable coming from the switch to the light fixture. That worked perfectly for one day, then after another day, it stopped working altogether. I would have thought that the cable was the problem, but it didn't work out too well either. It's also possible that the cable was wrong, or that the light was being turned off by the switch itself. When I removed the light box (in case it was faulty), I noticed there were three wires connected to the switch. I disconnected all three",
-   "real_answer": "I would go rent a snake. Plumber will do the same by using a snake but the charge to rent and doing it your self will be cheaper.",
-   "author": "Nik Patel",
-   "url": "https://diy.stackexchange.com/a/113167",
-   "site": "diy.stackexchange.com"
+   "id": "lap34-2",
+   "topic": "Router and modem problems",
+   "question": "My laptop running old WIndows XP is being viciously attacked by sltpfektssd.exe? and others. It appears as a legit pop-up to start an anti-virus program that I have never seen before. Eventually different pop-ups and fake programs start running, so there is a scheduling component. It tries to get on the internet so I have my lap top's wifi turned-off and took it out of my router's setup (reserved IP, allowed mac-addr for the wifi, etc.) If it is allowed to get started off of a reboot or logon, it will constantly block starting any program with a pop-up that it is infected. So you have to quickly bring up the task manager and keep it open to kill unknown processes and processes with legit names - but are bogus (jupdater.exe, jusched.exe, wmiprvse.exe to name a few. Does this sound familiar and does anyone have experience in cleaning this up? I have surfed for some info that has gotten me to the point that I was able to get my Norton to scan, unfortunately, it cannot get its live updates.",
+   "fixer_answer": "I would recommend using Process Monitor or Process Hacker to see what process is trying to start/start. You can then track down the culprit.",
+   "real_answer": "AVG Free was able to find and quarantine the malware. There were several trojan horses and if I continued to use Firefox, they would reappear in a matter of hours. I switched back to the native Internet Explorer with AVG Free keeping vigilance over my laptop. I have since disabled Synoptics. The laptop has regained its speed and is virus free.",
+   "author": "mobibob",
+   "url": "https://superuser.com/a/174486",
+   "site": "superuser.com"
   },
   {
-   "id": "lap10-3",
-   "topic": "Clogged drains",
-   "question": "my brother has asked if I can help sort out some plumbing issues, he has a stopcock where the mains water enters the house, conveniently easy access directly under the sink, he has sent me a photo of the setup. The trouble is that the stopcock wont shut off properly, very hard to turn and when it wont go any further there is still water coming through to the taps, so I am planning on replacing the stopcock (I know this should be in another question but if anyone knows a way of fixing it then that would be helpful). As I am planning on replacing it I would like to know what the two items are? that are circled in the photo. If they are not required I'm planing on removing them and tidying up some of the pipe work unless they are required. I may ask a post another question unless it can be answered here, but there does not seem to be much room at the bottom if the stopcock where it connects to the blue plastic water mains pipe, what would be the best method for making the connection to the stopcock",
-   "fixer_answer": "I'd try running a garden hose into the ground and see if it works. If it does, you'll need to consider whether or not it's a PEX fitting. It's a little more difficult to get around plumbing than normal fittings, though. If it doesn't, you might want to consider getting a PEX coupling, which will allow you to attach the plumbing to the existing fitting. You'll probably have to remove the existing fitting if you do that. You could also try to replace the stopcock with a new one. This will require cutting out the old valve, which might take some time.",
-   "real_answer": "There's some funky plumbing going on there to be sure... Of the circled devices, #1 looks like a filter of some sort, but that's a nasty way to align the cartridge in terms of having to replace it. But it also appears to have a seal tag on it, as in something official? You might be able to get an answer from the water company on that one. Circle #2 looks like the pressure regulator valve. It keeps the higher pressure of the utility lines from damaging your internal plumbing and fixtures. If you can shut the water off at the street, you can remove the stem from that main valve and just replace the washer, seat and packing.",
-   "author": "JRaef",
-   "url": "https://diy.stackexchange.com/a/141302",
-   "site": "diy.stackexchange.com"
+   "id": "lap34-3",
+   "topic": "Router and modem problems",
+   "question": "Here is the situation. I recentely got a second wireless router that I connected to my original wireless router via an ethernet cable in order to extend the reach of my wireless network across my house. I learned that I had to disable DHCP and give the router an IP address that would not be assigned to any other device. Because my original router had 192.168.1.254, I chose 192.168.1.255 for the second one. Since I am not much of a network wiz, I was happy to see that it actually worked like a charm. Afterwards, I learned that 192.168.1.255 is actually a bad choice because it is the default broadcast address on a network. The problem is that nowhere can I find a detailed explanation of why it is a bad choice, i.e. what are the practical implications of using it for the other access point? Could you give me specific use cases that exemplify the problems? Thx :)",
+   "fixer_answer": "If you have a wired connection then the only way to get out of that is by disconnecting from the wired network. If you have wireless, then you will need to turn off the wireless connections by turning off the wireless access point. If you have wireless then you may want to set up a repeater and connect wirelessly to the wireless router. You could also just disconnect your wireless router and leave the wired connection enabled.",
+   "real_answer": "I learned that I had to disable DHCP and give the router an IP address that would not be assigned to any other device. The first thing you have realize here is that you have basically configured your 'wireless router' (aka AP) as a wireless bridge. Bridging the Ethernet to Wifi. Your AP does not actually require an valid IP address on your network at all for this functionality. This bridging is purely layer 2, no IP address is required. In this setup the assigned IP is on used to managed the configuration of the AP (SSID,Encryption, etc). In your setup assigning this address is most likely not much of a problem, since after the initial configuration nothing needs to communicate with this device using TCP/IP. I find a detailed explanation of why it is a bad choice Well, the specs say you should not do this, so you shouldn't. Many systems will not even let you do it. If you are able to configure a system this way you will get unusual results. - Ethernet devices sending to a subnet broadcast address will set the layer 2 destination to be an Ethernet broadcast. Meaning that packets to that address are transmitted to every single system on the network. A switch/bridge will not filter out broadcasts at all. - You may have unusual arp behavior. - The system configured with the broadcast address may reply to actual 'broadcasts' that weren't actually meant for it with unexpected ...",
+   "author": "Zoredache",
+   "url": "https://superuser.com/a/861051",
+   "site": "superuser.com"
+  }
+ ],
+ "leads": [
+  {
+   "for": "Windows says “No internet, secured” or “Unidentified network”",
+   "question": "I'm using an ethernet cord to connect to my internet and it has been working well until Thursday morning when I turned on my laptop (Windows 8) to see a yellow triangle sign in the bottom right hand corner, in front of the ethernet connected symbol. Since then I haven't been able been able to access the internet from my computer. When I hover over it, it says that it is an \"Unidentified network\" and there is \"No internet access\". I've run the Windows 8 troubleshooting and it says that ...",
+   "answer": "It seems you are still having trouble pinpointing the problem. In your situation, I would boot a Knoppix disc and carefully monitor the kernel log (`dmesg`) for any errors about \"eth0\". At best, this would lead to you finding out that the current ethernet adapter has malfunctioned and that there is nothing wrong with your windows. If the network card is fine, on the other hand, then there could be a problem with either your DHCP client or the statically configured IP. A possible error is that your network interface is receiving the same IP as another device in your network, causing it to be invalid. Notably though, previous windows would detect such errors and report them specifically. Another possible error is that some other utility configures some part of the network (or all) ...",
+   "author": "Ярослав Рахматуллин",
+   "url": "https://superuser.com/a/567018",
+   "site": "superuser.com"
+  },
+  {
+   "for": "Windows says “No internet, secured” or “Unidentified network”",
+   "question": "We have a small home network with 2 PCs and an assortment of mobile devices. Recently, the newer of the PCs froze and needed a restart. However, since the reboot, it won't connect to the internet. Mousing over the networking icon on the start bar yields the text \"Unidentified Network. No internet access\". We have tried numerous things. We have restarted the PC and the router numerous times. I have disabled and re-enabled the static IP multiple times and it doesn't work in either case. ...",
+   "answer": "Given that your pc gets a 169.254.x.x address means it cannot receive an IP from the DHCP server. This can have several meanings. 1. The DHCP server is not working properly or it cannot hand out any leases because the range is full. 2. The PC does not make contact with this particular DHCP server. This is likely due to a cable problem. If another DHCP server were to steal the lease, it would not give a 169.254.x.x address but likely a 192.168.1.x or 10.0.x.x address. We have to rule out 2 which is easier to do first. At the back of the computer, where the Network cable is plugged in, the plug itself has 2 diagnostic LEDs. A green and yellow one. They should be active indicating there's a connection to whatever it leads to. If the LEDs are not giving any light, then either the ...",
+   "author": "LPChip",
+   "url": "https://superuser.com/a/1099108",
+   "site": "superuser.com"
+  },
+  {
+   "for": "Windows says “No internet, secured” or “Unidentified network”",
+   "question": "Today I was connected to internet provider, which provides 100 Mbit/s Ethernet. The connection process is very simple. I just plug RJ-45 to my laptop, and everythink has worked. My provider has DHCP, so I got some DNS and other typical stuff automatically. I have one problem. Internet works pretty good for 5 minutes after starting Windows 10. Then I see yellow sign in tray and \"No network access - unidentified network\". Note, that this internet provider is not first for this laptop. ...",
+   "answer": "I was able to fix it. I was using an old driver from Jan. 2013, though Windows Update did not find any new version. I installed this (NetLink® 57xx (x64) - 15.6.0.10), which is from July 2013. After that, the connection is not lost anymore.",
+   "author": "mnkypete",
+   "url": "https://superuser.com/a/938776",
+   "site": "superuser.com"
+  },
+  {
+   "for": "Modem or gateway light blinking orange, amber or red",
+   "question": "I've never had this issue before, but just recently I had to get a new Ethernet cable, because my old one had broken. So I bought a new one, and now when I connect my modem and router to gain Wi-Fi, the power light on my router blinks orange, and I can only connect to the Internet through modem to PC. I tried doing a hard reset onto my router, and still nothing. I also tried going to the router IP (192.168.0.1), and it won't open up the site. This is really frustrating, because I just ...",
+   "answer": "A solid orange light means it's starting up. A blinking orange light means it is in recovery mode due to a firmware fault. This information is specific to specific D-Link routers. You will need to re-flash the firmware for the router. The procedures for this (taken from the OpenWRT Wiki page for the DIR-615, edited for clarity) are as follows: 1. Download the appropriate firmware from D-Link's website 2. Set a static IP on your PC to '192.168.0.2'. 3. Press and hold the reset button until the power LED starts blinking orange (usually takes ~45 seconds) to switch to firmware recovery mode. Or, hold down the reset button while powering on the router, this is much quicker and only takes 5-15 seconds. 4. Go to 'http://192.168.0.1' from your PC web browser. (Note: most modern ...",
+   "author": "qasdfdsaq",
+   "url": "https://superuser.com/a/1010608",
+   "site": "superuser.com"
+  },
+  {
+   "for": "Modem or gateway light blinking orange, amber or red",
+   "question": "I have an old server running for my application. I just checked that it has started flashing orange suddenly from blue. Does anyone know what does this mean?",
+   "answer": "Install the Dell Openmanage Server administrator and see what it tells you. Last time I installed this, I don't believe it required a restart, which is good if you possibly have failing drives. Since I assumed you were running Windows, HERE is the link for the Linux documentation for OpenManage",
+   "author": "DanBig",
+   "url": "https://serverfault.com/a/390145",
+   "site": "serverfault.com"
+  },
+  {
+   "for": "Modem or gateway light blinking orange, amber or red",
+   "question": "I am trying to set up internet access with a Linksys WRT54G router (DD-WRT, set as a AP) and a Motorola/Arris SB6121 cable modem which uses WOW!. The problem is that the router can’t connect to the Internet via the cable modem. At the top of the router management page, the router always reports: WAN: disabled The signal lights on the cable modem are all OK (blue) except the last one (internet), which is a blinking orange/yellow. The computer can see the router management page, but not ...",
+   "answer": "If I connect the router directly to the computer, then internet connection works fine, and I can see the modem management page (`192.168.100.1`). In my experience, all cable modems from all cable ISPs are tied to a computer/devices MAC address when initially setup and then need to be reset to allow any new MAC addresses to connect to that modem. Which means, when you state you can connect the cable modem directly to the computer and you can connect it’s because the Motorola/Arris SB6121 modem is tied to that MAC address. So what you need to do is connect to the cable modem and reset it and disconnect the Ethernet cable right away from your system the second you do that. And then when the modem fully resets, go and connect the modem to your Linksys WRT54G router. According to ...",
+   "author": "Giacomo1968",
+   "url": "https://superuser.com/a/964607",
+   "site": "superuser.com"
+  },
+  {
+   "for": "Two devices with the same IP address (IP address conflict)",
+   "question": "Our network gave an error that there was an IP address conflict and I'd like to find what all the device IP addresses are. (I've also had need of that before). (update/clarification:I'm looking for a Windows-based too.) Any suggestions? I've read suggestions for various tools (Look@Lan, Angry IP Scanner) and I'm looking for suggestions from people who have used these or other tools.",
+   "answer": "Using nmap to do a sweep of the subnet is one quick and simple way to do this that I've used before, the various options will allow you to do a more detailed inspection also.",
+   "author": "Whisk",
+   "url": "https://serverfault.com/a/10591",
+   "site": "serverfault.com"
+  },
+  {
+   "for": "Two devices with the same IP address (IP address conflict)",
+   "question": "Our internet router often stops working at home, but for the the second time only I have got a pop-up error saying: \"another device is using your ip address\". We have an iPhone and a Macbook but as far as a remember this problem occurred for a brief time when we were without an iPhone. In any case, I had a look at this post which suggests the problem is a cause of the iPhone and Macbook trying to use the same address. I changed the IP address via `System Preferences > Network > ...",
+   "answer": "Often times these issues can be solved by rebooting ALL computers (iPhones, Macs, etc.) on your local LAN. A reboot causes DHCP to request a lease. And your router should only hand out ones that are unused. So every device should get a unique address HOWEVER it is possible that you have manually assigned an IP address to one or more devices, so check for that. Make sure all are different and all are on DHCP. ALSO possible, someone unwanted is on your network. Change the WiFi password just in case. Failing all of that assign everything a static IP address like this 192.168.1.x Where x is as follows between 2 and 254 unique (only one device has any one number) Your subnet mask is likely 255.255.255.0 Your Gateway is likely 192.168.1.1 (your cable modem or WiFi access point) Your ...",
+   "author": "Steve Chambers",
+   "url": "https://apple.stackexchange.com/a/113209",
+   "site": "apple.stackexchange.com"
+  },
+  {
+   "for": "Two devices with the same IP address (IP address conflict)",
+   "question": "We have more than 500 machines running Ubuntu. I have noticed that many machines have IP address conflicts. Is it possible to identify IP address conflicts in Ubuntu? - See the output here. - What does it mean actually? I get same MAC address for all the IP addresses?",
+   "answer": "You can find them with arp-scan: sudo apt-get install arp-scan `sudo arp-scan -I eth0 -l` will show IP addresses, MAC address and manufacturer of the NIC and the line in the output that is a duplicate also identifies itself with a `(DUP: 2)` (where 2 is the second time this IP address is found for `eth0`. Some possible options to make the search more specific: - Specify a list of IP addresses as arguments: `sudo arp-scan -I eth0 192.168.1.1 192.168.1.2 192.168.1.3` - Specify network/bits: `sudo arp-scan -I eth0 192.168.1.0/24` - Specify network:netmask: `sudo arp-scan -I eth0 192.168.1.0:255.255.255.0` - Specify address range: `sudo arp-scan -I eth0 192.168.1.3-192.168.1.27` - Read a list of IP addresses from a file: `sudo arp-scan -I eth0 --file=ip-address-list.txt` - `sudo ...",
+   "author": "Rinzwind",
+   "url": "https://askubuntu.com/a/54585",
+   "site": "askubuntu.com"
   }
  ]
 }
