@@ -128,14 +128,6 @@ main:focus { outline: none; }
 .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-top: 16px; }
 .panel h3 { font-size: 1.1rem; }
 
-/* AI agent box */
-.agent-head { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: flex-start; }
-.agent h2 { font-size: 1.2rem; margin-bottom: 6px; }
-.agent h3 { font-size: 1rem; color: var(--ok); }
-.agent .people p { overflow-wrap: anywhere; }
-.agent progress { width: 100%; height: 10px; accent-color: var(--ok); }
-.agent-nums { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0; margin: 12px 0; color: var(--ink-2); font-size: .92rem; }
-.agent-nums strong { display: block; color: var(--ink); font-size: 1.25rem; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .93rem; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
@@ -219,7 +211,16 @@ details summary { cursor: pointer; color: var(--brand-2); margin-top: 8px; }
 .agent-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
 .agent-stats span { background: var(--ai-bg); color: var(--ink-2); border-radius: 999px; padding: 4px 12px; font-size: .9rem; }
 .agent-stats strong { color: var(--ai); }
-.agent h3 { font-size: 1rem; margin: 16px 0 6px; }
+.agent-part { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 14px; }
+.agent-part.first { border-top: 0; margin-top: 0; padding-top: 0; }
+.part-head { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.part-head h3 { font-size: 1.05rem; margin: 0; color: var(--ai); }
+.agent h4 { font-size: .98rem; margin: 14px 0 6px; }
+.agent .people h4 { margin-top: 0; }
+.agent .people p { overflow-wrap: anywhere; }
+.agent progress { width: 100%; height: 10px; accent-color: var(--ok); }
+.agent-nums { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0; margin: 12px 0; color: var(--ink-2); font-size: .92rem; }
+.agent-nums strong { display: block; color: var(--ink); font-size: 1.25rem; }
 .lessons { list-style: none; margin: 0; padding: 0; }
 .lessons li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .lessons li:first-child { border-top: 0; }
