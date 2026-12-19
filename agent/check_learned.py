@@ -25,6 +25,7 @@ URGENCY = {"now", "soon", "whenever"}
 DIFFICULTY = {"Easy", "Medium", "Pro"}
 RESULTS = {"added", "updated", "skipped"}
 MARKS = {"right", "partly", "wrong", "unsafe"}
+FROM = {"queue", "fixer"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SUB_RE = re.compile(r"^[A-Za-z0-9_]{2,21}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -230,6 +231,8 @@ def check_log(e, i, ids):
     text(e.get("summary"), w + ".summary", 400)
     if e.get("result") not in RESULTS:
         err(w + ".result", f"must be one of {sorted(RESULTS)}")
+    if "from" in e and e["from"] not in FROM:
+        err(w + ".from", f"must be one of {sorted(FROM)} (where the topic came from)")
     if e.get("result") in ("added", "updated") and e.get("guide") not in ids:
         err(w + ".guide", "must name the guide that was added or updated")
 

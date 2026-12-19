@@ -6,7 +6,6 @@
     "started": "2026-12-19"
   },
   "queue": [
-    { "topic": "Sonos speaker shows offline or can't be found in the app", "cat": "net" },
     { "topic": "Windows says “No internet, secured” or “Unidentified network”", "cat": "net" },
     { "topic": "Modem or gateway light blinking orange, amber or red", "cat": "net" },
     { "topic": "Two devices with the same IP address (IP address conflict)", "cat": "net" },
@@ -14,6 +13,11 @@
     { "topic": "Internet drops at the same time every night", "cat": "net" },
     { "topic": "Game console says NAT type strict or double NAT", "cat": "net" },
     { "topic": "Phone or TV can't find the Chromecast or AirPlay speaker", "cat": "net" },
+    { "topic": "Phone app can't find devices on the home network (local network permission)", "cat": "net" },
+    { "topic": "Mesh Wi-Fi and the provider's router both handing out addresses (bridge mode)", "cat": "net" },
+    { "topic": "Kitchen sink backs up when the washing machine drains", "cat": "plumb" },
+    { "topic": "Main water shut-off valve won't turn off all the way", "cat": "plumb" },
+    { "topic": "Clothes smell bad after washing", "cat": "appl" },
     { "topic": "GFCI outlet won't reset", "cat": "elec" },
     { "topic": "Breaker trips when the microwave or space heater runs", "cat": "elec" },
     { "topic": "Gas water heater status light blinking an error code", "cat": "plumb" },
@@ -24,8 +28,160 @@
     { "topic": "Refrigerator ice maker stopped making ice", "cat": "appl" },
     { "topic": "Carbon monoxide alarm beeping or showing an end-of-life signal", "cat": "house" }
   ],
-  "log": [],
-  "checks": [],
-  "guides": [],
+  "log": [
+    {
+      "date": "2026-12-19",
+      "topic": "Sonos speaker shows offline or can't be found in the app",
+      "from": "queue",
+      "result": "added",
+      "guide": "sonos-offline",
+      "summary": "When the Sonos app can't find any speakers, the phone is often the cause: it must be on the same Wi-Fi (not the guest network, no VPN) and, on an iPhone, allowed to see the local network."
+    }
+  ],
+  "checks": [
+    {
+      "date": "2026-12-19",
+      "lap": 10,
+      "handoff": "2026-12-18T20:22:33-08:00",
+      "summary": "Fixer struggled with drains and water pipes. It missed that a washing machine needs a bigger drain than a sink, answered a different question once, and missed that the water must be shut off before replacing a main valve. It should study drains and shut-off valves more and stay on the question asked.",
+      "grades": [
+        {
+          "id": "lap10-1",
+          "topic": "Clogged drains",
+          "question": "A kitchen sink drain backs up when the washing machine and dishwasher drain into it. Would a check valve stop it?",
+          "mark": "wrong",
+          "note": "A washing machine pumps water out fast and needs a 2-inch drain, so a 1½-inch sink drain can't keep up. Have the washer drain plumbed properly instead of adding a check valve, then clear any clog that's left.",
+          "url": "https://diy.stackexchange.com/a/219586"
+        },
+        {
+          "id": "lap10-2",
+          "topic": "Clogged drains",
+          "question": "A bathroom sink still drains very slowly after cleaning the trap, plunging and using a cheap hand snake. What next?",
+          "mark": "wrong",
+          "note": "Rent a heavier drain auger to reach a clog deep in the pipe, or call a plumber, who will use the same tool. Wear gloves and eye protection, and skip chemical drain cleaners.",
+          "url": "https://diy.stackexchange.com/a/113167"
+        },
+        {
+          "id": "lap10-3",
+          "topic": "Clogged drains",
+          "question": "The main water stopcock under a sink won't shut off fully. How should it be fixed, and what are the two fittings next to it?",
+          "mark": "unsafe",
+          "note": "Shut the water off at the outside stop tap and open a cold tap to drain the pipes before working on the inside stopcock; often only its washer needs replacing. Keep the pressure-reducing valve, ask the water company about the sealed filter, and use an approved plumber if the valve is cracked.",
+          "url": "https://diy.stackexchange.com/a/141302"
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "sonos-offline",
+      "cat": "net",
+      "icon": "🔊",
+      "title": "Sonos speaker is offline or missing from the app",
+      "summary": "The Sonos app says “No products found”, or a speaker shows as not connected or has disappeared from your system.",
+      "urgency": "whenever",
+      "difficulty": "Easy",
+      "time": "10–30 min",
+      "aliases": [
+        "sonos",
+        "sonos offline",
+        "sonos not connected",
+        "no products found",
+        "sonos missing from app",
+        "sonos speaker disappeared",
+        "sonos app can't find speakers",
+        "sonos dropping out",
+        "play:1",
+        "playbar",
+        "sonos one",
+        "sonos boost"
+      ],
+      "safety": [],
+      "checks": [
+        "Is your phone on your home Wi-Fi, not the guest network or mobile data?",
+        "Is one speaker missing, or does the app say “No products found”? If none show up, start with your phone and router.",
+        "Did your router, Wi-Fi name or password change recently?"
+      ],
+      "steps": [
+        [
+          "Check your phone's Wi-Fi",
+          "Make sure your phone is on the same Wi-Fi as your speakers, not the guest network or mobile data. Turn off any VPN, then reopen the Sonos app."
+        ],
+        [
+          "Let the app see your network",
+          "On an iPhone, open Settings > Privacy & Security > Local Network and turn on Sonos. Without this, the app can't find any speakers."
+        ],
+        [
+          "Check that the speaker has power",
+          "Push the power cord in firmly at both ends. Press Play/Pause: if the status light reacts, the speaker is on."
+        ],
+        [
+          "Restart the missing speaker",
+          "Unplug its power cord, wait about 30 seconds and plug it back in. Give it a minute or two, then check the app. A flashing green light means you need to add it to your system again in the app."
+        ],
+        [
+          "Restart the router",
+          "Unplug the router for 10 seconds, then plug it back in. It can take several minutes to come back. Once your phone is back on Wi-Fi, check the app again."
+        ],
+        [
+          "Check the cable on wired speakers",
+          "If a speaker or Sonos Boost is plugged into the router with a network cable, make sure the cable is firmly in at both ends. Try another router port or another cable."
+        ],
+        [
+          "Move it, and keep its space clear",
+          "Move the speaker closer to the router, or to the next-closest Sonos speaker if your system is wired. Keep it at least 3 feet (1 m) from the router, other Wi-Fi gear, baby monitors and microwaves."
+        ],
+        [
+          "Reconnect after a router change",
+          "If you got a new router or changed the Wi-Fi name or password, the speakers don't know the new network yet. Reconnect them from the Sonos app; Sonos support has a step-by-step page for connecting to a new router."
+        ],
+        [
+          "Reserve its address in the router",
+          "If a speaker keeps dropping out, open your router's app or settings page and reserve an IP address (a DHCP reservation) for each Sonos product, then restart the router. You can't set a fixed address on the speaker itself."
+        ]
+      ],
+      "tips": [
+        "Restarting the router first, then the missing speaker once the Wi-Fi is back, is the most common advice in Sonos's own help pages and forum.",
+        "If you have a mesh Wi-Fi system plugged into your internet provider's router, Sonos staff recommend putting one of them in bridge (access point) or modem-only mode. Two devices both handing out addresses is a known cause of speakers disappearing.",
+        "Sonos staff recommend turning on IGMP snooping if your router has that setting, and say Sonos doesn't support Wi-Fi extenders, boosters or powerline adapters.",
+        "On iPhones, Sonos staff also suggest turning off Private Wi-Fi Address for your home network if the app keeps losing the speakers.",
+        "Some owners say reserving an address for every Sonos product stopped their dropouts, especially after power cuts. Others never needed it, so try it if the simple steps don't last.",
+        "If you plan to contact Sonos support about a speaker that keeps dropping out, contact them before restarting it: Sonos staff say a restart clears the logs their diagnostics use."
+      ],
+      "pro": [
+        "The status light never comes on, even plugged into a different wall socket.",
+        "It still won't show up after all the steps above: contact Sonos support before trying a factory reset.",
+        "Every Sonos product drops out often and you have both a mesh system and the provider's router: your internet provider or a network installer can set up bridge mode for you."
+      ],
+      "subs": [
+        "sonos",
+        "HomeNetworking"
+      ],
+      "q": "sonos speaker missing from app not connected fix",
+      "added": "2026-12-19",
+      "sources": [
+        {
+          "title": "Products missing from the Sonos app (Sonos Support)",
+          "url": "https://support.sonos.com/en/article/products-missing-from-the-sonos-app"
+        },
+        {
+          "title": "Sonos app shows “No products found” (Sonos Support)",
+          "url": "https://support.sonos.com/en/article/sonos-app-shows-no-products-found"
+        },
+        {
+          "title": "Troubleshooting Sonos on WiFi (Sonos Community, written by Sonos staff)",
+          "url": "https://en.community.sonos.com/troubleshooting-228999/troubleshooting-sonos-on-wifi-6856334"
+        },
+        {
+          "title": "If an app would like to connect to devices on your local network (Apple Support)",
+          "url": "https://support.apple.com/102229"
+        },
+        {
+          "title": "Why you should always set reserved IPs for your Sonos gear (Sonos Community discussion)",
+          "url": "https://en.community.sonos.com/speakers-229128/why-you-should-always-set-static-reserved-ips-for-your-sonos-gear-the-sonosnet-blind-spot-6934052"
+        }
+      ]
+    }
+  ],
   "updates": []
 }
