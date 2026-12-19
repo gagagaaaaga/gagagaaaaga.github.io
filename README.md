@@ -10,6 +10,9 @@ plumbing, heating and cooling, and appliances. Works offline once opened.
 - `fix/` the website (plain HTML/CSS/JS, guides live in `fix/data.js`)
 - `monitor/` optional home network monitor that checks the router and every device
   and tells the site "all clear" or what's wrong. See `monitor/README.md`.
+- `agent/` the "AI agent training about errors and fixes": a daily scheduled AI study
+  session that researches one new problem and adds a guide to `fix/learned.json`
+  (instructions in `agent/AGENT.md`, safety and format checker in `agent/check_learned.py`).
 
 ## Outage Resilience Simulator: https://gagagaaaaga.github.io
 

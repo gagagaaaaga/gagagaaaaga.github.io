@@ -1,6 +1,7 @@
 /* Home Fix: a small single-page app with no build step.
  *
- *   data.js      all guides (plain objects)
+ *   data.js      all hand-written guides (plain objects)
+ *   learned.json what the AI agent has learned (written by agent/AGENT.md runs)
  *   app.js       this file: routing, search, network status, pages
  *   sw.js        offline cache, so the site still opens when the internet is down
  *   ../monitor/home_monitor.py   optional program on a home computer that
@@ -11,6 +12,7 @@
  *   #/network     full network check
  *   #/c/<cat>     one category
  *   #/p/<id>      one fix guide
+ *   #/agent       everything the AI agent has learned
  *   #/house       my house notes (saved on this device only)
  *   #/how         how this site works
  */
@@ -19,7 +21,7 @@
 
   const $ = (sel, el = document) => el.querySelector(sel);
   const main = $("#main");
-  const GUIDE = Object.fromEntries(GUIDES.map((g) => [g.id, g]));
+  let GUIDE = {};
   const CAT = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
   const store = {
     get: (k, d) => { try { return JSON.parse(localStorage.getItem("homefix:" + k)) ?? d; } catch { return d; } },
@@ -34,12 +36,17 @@
   /* Search: score each guide by how many words match, titles weigh most */
   /* ------------------------------------------------------------------ */
   const norm = (s) => s.toLowerCase().replace(/[^a-z0-9.\s-]/g, " ").replace(/wi-?fi/g, "wifi");
-  const index = GUIDES.map((g) => ({
-    g,
-    title: norm(g.title),
-    alias: norm(g.aliases.join(" | ")),
-    body: norm([g.summary, ...g.steps.map((s) => s.join(" "))].join(" ")),
-  }));
+  let index = [];
+  function buildIndex() {
+    GUIDE = Object.fromEntries(GUIDES.map((g) => [g.id, g]));
+    index = GUIDES.map((g) => ({
+      g,
+      title: norm(g.title),
+      alias: norm(g.aliases.join(" | ")),
+      body: norm([g.summary, ...g.steps.map((s) => s.join(" "))].join(" ")),
+    }));
+  }
+  buildIndex();
 
   function search(q) {
     const words = norm(q).split(/\s+/).filter((w) => w.length > 1);
@@ -158,8 +165,8 @@
 
   const card = (g) => `
     <a class="card" href="#/p/${g.id}">
-      <span class="card-ico" aria-hidden="true">${g.icon}</span>
-      <span class="card-txt"><strong>${esc(g.title)}</strong><span>${esc(g.summary)}</span></span>
+      <span class="card-ico" aria-hidden="true">${esc(g.icon)}</span>
+      <span class="card-txt"><strong>${esc(g.title)}${g.agent ? ` <em class="ai-tag">AI-learned</em>` : ""}</strong><span>${esc(g.summary)}</span></span>
       <span class="badge ${URG[g.urgency][1]}">${URG[g.urgency][0]}</span>
     </a>`;
 
@@ -172,7 +179,7 @@
       <div class="people">
         <h4>What people who had this say worked</h4>
         <ul>${g.tips.slice(0, n).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        ${g.subs.length ? `<p class="people-more">Read their stories: ${g.subs.map((s) => `<a href="${redditUrl(s, g.q)}" target="_blank" rel="noopener">r/${s}</a>`).join(" · ")}</p>` : ""}
+        ${g.subs.length ? `<p class="people-more">Read their stories: ${g.subs.map((s) => `<a href="${esc(redditUrl(s, g.q))}" target="_blank" rel="noopener">r/${esc(s)}</a>`).join(" · ")}</p>` : ""}
       </div>`;
   }
 
@@ -302,6 +309,7 @@
       <div id="net-status"></div>
       <h2 class="h">What's broken?</h2>
       <div class="cats">${CATEGORIES.map((c) => `<a class="cat" href="#/c/${c.id}"><span aria-hidden="true">${c.icon}</span>${c.name}<small>${GUIDES.filter((g) => g.cat === c.id).length} guides</small></a>`).join("")}</div>
+      ${agentBoxHTML()}
       <h2 class="h">Most common</h2>
       <div class="list">${popular.map((id) => card(GUIDE[id])).join("")}</div>`;
   }
@@ -332,15 +340,17 @@
     const done = store.get("steps:" + id, []);
     const c = CAT[g.cat];
     const q = g.q || g.title;
+    const updates = g.agentUpdates || [];
+    const newTips = updates.flatMap((u) => strs(u.tips).map((t) => `<li>${esc(t)} <em class="ai-tag">AI-learned ${fmtDate(u.date)}</em></li>`));
     return `
       <p class="crumb"><a href="#/">Home</a> › <a href="#/c/${c.id}">${c.name}</a></p>
       <article class="guide">
         <header class="g-head">
-          <span class="g-ico" aria-hidden="true">${g.icon}</span>
+          <span class="g-ico" aria-hidden="true">${esc(g.icon)}</span>
           <div>
             <h1>${esc(g.title)}</h1>
             <p class="lead">${esc(g.summary)}</p>
-            <p class="meta"><span class="badge ${URG[g.urgency][1]}">${URG[g.urgency][0]}</span> <span>Difficulty: ${g.difficulty}</span> <span>Time: ${g.time}</span></p>
+            <p class="meta"><span class="badge ${URG[g.urgency][1]}">${URG[g.urgency][0]}</span> <span>Difficulty: ${esc(g.difficulty)}</span>${g.time ? ` <span>Time: ${esc(g.time)}</span>` : ""}${g.agent ? ` <a class="ai-tag" href="#/agent">AI-learned</a>` : ""}</p>
           </div>
         </header>
         ${g.cat === "net" ? `<div id="net-status" data-compact="1"></div>` : ""}
@@ -360,12 +370,14 @@
             <button class="btn ghost small" data-act="fixed-no">Not yet</button>
           </div>
         </section>
-        ${g.tips.length ? `<section class="people big"><h2>💬 What people who had this say worked</h2><p class="muted small">Common fixes homeowners report again and again on forums and repair channels.</p><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` : ""}
+        ${g.tips.length || newTips.length ? `<section class="people big"><h2>💬 What people who had this say worked</h2><p class="muted small">${g.agent ? "The fixes people report most often, gathered by the AI agent from the sources below." : "Common fixes homeowners report again and again on forums and repair channels."}</p><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}${newTips.join("")}</ul></section>` : ""}
         ${g.pro.length ? `<section class="pro"><h2>📞 Call a pro if…</h2><ul>${g.pro.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></section>` : ""}
+        ${g.agent ? `<section class="provenance"><h2>🤖 Learned by the AI agent</h2><p>Researched and written on ${fmtDate(g.added)} from the sources below. Double-check any step that involves electricity, gas or water, and call a pro if you're unsure.</p>${sourceList(g.sources)}</section>` : ""}
+        ${updates.length ? `<section class="provenance"><h2>🤖 Where the AI agent's new tips came from</h2>${sourceList(updates.flatMap((u) => (Array.isArray(u.sources) ? u.sources : [])))}</section>` : ""}
         ${g.q ? `<section class="more"><h2>Hear from more real people</h2>
           <div class="links">
-            ${g.subs.map((s) => `<a class="ext" href="${redditUrl(s, q)}" target="_blank" rel="noopener"><strong>r/${s}</strong><span>Real threads about this problem</span></a>`).join("")}
-            <a class="ext" href="${ytUrl(q)}" target="_blank" rel="noopener"><strong>YouTube</strong><span>Watch someone fix it</span></a>
+            ${g.subs.map((s) => `<a class="ext" href="${esc(redditUrl(s, q))}" target="_blank" rel="noopener"><strong>r/${esc(s)}</strong><span>Real threads about this problem</span></a>`).join("")}
+            <a class="ext" href="${esc(ytUrl(q))}" target="_blank" rel="noopener"><strong>YouTube</strong><span>Watch someone fix it</span></a>
           </div>
           <p class="muted small">Tip: add your model number to the search for a video of your exact unit.</p></section>` : ""}
       </article>
@@ -423,6 +435,8 @@
         <p>The monitor also keeps a history of every problem with when it started and ended, which is exactly what your internet provider asks for.</p>
         <h2>“What people say worked”</h2>
         <p>Each guide has the fixes homeowners report most often in communities like r/HomeNetworking, r/Plumbing and r/hvacadvice, written in plain language, with links straight to real threads and videos about the same problem.</p>
+        <h2>The AI agent</h2>
+        <p>The “${AGENT_TITLE}” box is fed by a scheduled AI agent. Once a day it takes the next problem on its study list, reads the manufacturer's help pages, safety sources and real people's forum threads, and writes a new guide (or adds tips to an existing one) into <code>learned.json</code>. A checker script blocks anything malformed or unsafe, such as telling people to open the electrical panel, before it's published. Every guide it writes lists the sources it read and is labelled <span class="ai-tag">AI-learned</span>.</p>
         <h2>Try the demo</h2>
         <p>Run the monitor with a pretend problem to see what each one looks like:</p>
         <pre><code>python3 home_monitor.py --simulate router-down
@@ -430,6 +444,119 @@ python3 home_monitor.py --simulate internet-down
 python3 home_monitor.py --simulate device-offline
 python3 home_monitor.py --once      # one real check, printed</code></pre>
       </article>`;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* AI agent: a scheduled study session adds what it learns to          */
+  /* learned.json. Its guides join the others, marked "AI-learned".      */
+  /* ------------------------------------------------------------------ */
+  const LIVE_LEARNED = "https://gagagaaaaga.github.io/fix/learned.json";
+  const agent = { status: "loading", data: null };
+  const AGENT_TITLE = "AI agent training about errors and fixes";
+  const ID_OK = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const SUB_OK = /^[A-Za-z0-9_]{2,21}$/;
+  const strs = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
+
+  async function loadAgent() {
+    // Served by the home monitor? Ask the live site first so the box is never stale.
+    const urls = location.origin === new URL(LIVE_LEARNED).origin ? ["learned.json"] : [LIVE_LEARNED, "learned.json"];
+    for (const u of urls) {
+      try {
+        const res = await fetchTimeout(u, 6000);
+        if (!res.ok) continue;
+        const d = await res.json();
+        if (d && Array.isArray(d.guides) && Array.isArray(d.log)) return d;
+      } catch { /* try the next copy */ }
+    }
+    return null;
+  }
+
+  /* Add learned guides with safe defaults, so one odd entry can't break the site. */
+  function mergeAgent(d) {
+    const known = new Set(GUIDES.map((g) => g.id));
+    for (const g of d.guides) {
+      if (!g || !ID_OK.test(g.id) || known.has(g.id) || !CAT[g.cat] || !Array.isArray(g.steps)) continue;
+      GUIDES.push({
+        id: g.id, cat: g.cat, agent: true,
+        icon: typeof g.icon === "string" ? g.icon : "🤖",
+        title: String(g.title || g.id), summary: String(g.summary || ""),
+        urgency: URG[g.urgency] ? g.urgency : "whenever",
+        difficulty: String(g.difficulty || "Easy"), time: String(g.time || ""),
+        aliases: strs(g.aliases), safety: strs(g.safety), checks: strs(g.checks), tips: strs(g.tips), pro: strs(g.pro),
+        steps: g.steps.filter((x) => Array.isArray(x) && x.length === 2).map(([t, d2]) => [String(t), String(d2)]),
+        subs: strs(g.subs).filter((x) => SUB_OK.test(x)), q: String(g.q || ""),
+        added: String(g.added || ""), sources: Array.isArray(g.sources) ? g.sources : [],
+      });
+      known.add(g.id);
+    }
+    for (const u of d.updates || []) {
+      const g = GUIDES.find((x) => x.id === (u && u.guide));
+      if (g && Array.isArray(u.tips)) (g.agentUpdates ||= []).push(u);
+    }
+    buildIndex();
+  }
+
+  const safeUrl = (u) => (typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : null);
+  const sourceList = (list) => `<ul class="sources">${(Array.isArray(list) ? list : []).map((s) => {
+    const u = safeUrl(s && s.url);
+    return u ? `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title || u)}</a></li>` : "";
+  }).join("")}</ul>`;
+
+  function fmtDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return esc(s);
+    return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function lessonHTML(e) {
+    const g = e.guide && GUIDE[e.guide];
+    const label = { added: "New guide", updated: "Updated guide", skipped: "Still studying" }[e.result] || "";
+    return `
+      <li>
+        <span class="lesson-meta"><span class="badge ${e.result === "skipped" ? "u-soon" : "u-ai"}">${label}</span> ${fmtDate(e.date)}</span>
+        <strong>${esc(e.topic)}</strong>
+        ${e.summary ? `<span class="lesson-sum">${esc(e.summary)}</span>` : ""}
+        ${g ? `<a href="#/p/${g.id}">${e.result === "updated" ? "See what it added" : "Read the guide"} →</a>` : ""}
+      </li>`;
+  }
+
+  function agentBoxHTML() {
+    const head = `<div class="agent-head"><span class="agent-ico" aria-hidden="true">🤖</span><div><h2 id="agent-h">${AGENT_TITLE}</h2>`;
+    if (agent.status === "loading") return `<section class="agent" aria-labelledby="agent-h">${head}<p class="muted">Loading what it has learned…</p></div></div></section>`;
+    const d = agent.data;
+    if (!d) return `<section class="agent" aria-labelledby="agent-h">${head}<p class="muted">Couldn't load the agent's notes right now. Check again when you're online.</p></div></div></section>`;
+    const log = d.log.slice().reverse();
+    const learned = GUIDES.filter((g) => g.agent).length;
+    const next = (Array.isArray(d.queue) ? d.queue : []).slice(0, 3);
+    return `
+      <section class="agent" aria-labelledby="agent-h">
+        ${head}<p>${esc(d.agent && d.agent.schedule)}. Each session it researches one problem, reads real fixes and trusted sources, and adds what it learns here.</p></div></div>
+        <div class="agent-stats">
+          <span><strong>${learned}</strong> guide${learned === 1 ? "" : "s"} learned</span>
+          <span><strong>${log.length}</strong> study session${log.length === 1 ? "" : "s"}</span>
+          <span>Last session: <strong>${log.length ? fmtDate(log[0].date) : "coming up"}</strong></span>
+        </div>
+        ${log.length ? `<h3>Latest lessons</h3><ul class="lessons">${log.slice(0, 3).map(lessonHTML).join("")}</ul>` : `<p class="muted">No lessons yet. Its first study session is coming up.</p>`}
+        ${next.length ? `<h3>Studying next</h3><ol class="next">${next.map((q) => `<li>${esc(q.topic)}</li>`).join("")}</ol>` : ""}
+        <p class="agent-more"><a href="#/agent">See everything it has learned →</a></p>
+      </section>`;
+  }
+
+  function pageAgent() {
+    const d = agent.data;
+    const learned = GUIDES.filter((g) => g.agent);
+    return `
+      <p class="crumb"><a href="#/">Home</a> › AI agent</p>
+      <h1>🤖 ${AGENT_TITLE}</h1>
+      <p class="lead">An AI agent studies one household or home-network problem per session. It reads the manufacturer's help pages, safety sources and real people's forum threads, then writes a guide in plain language, with the sources it read listed on every guide.</p>
+      <p class="caution">AI-researched guides are labelled <span class="ai-tag">AI-learned</span>. They follow strict safety rules and are checked automatically before they appear, but always read the safety notes, and call a pro if a step involves electricity, gas or anything you're unsure about.</p>
+      ${agent.status === "loading" ? `<p class="muted">Loading…</p>` : !d ? `<p class="muted">Couldn't load the agent's notes right now.</p>` : `
+        <h2 class="h">Guides it has learned</h2>
+        ${learned.length ? `<div class="list">${learned.slice().reverse().map(card).join("")}</div>` : `<p class="muted">None yet. Its first study session is coming up.</p>`}
+        <h2 class="h">Study log</h2>
+        ${d.log.length ? `<ul class="lessons full">${d.log.slice().reverse().map(lessonHTML).join("")}</ul>` : `<p class="muted">Nothing logged yet.</p>`}
+        <h2 class="h">Topics it will study next</h2>
+        ${d.queue && d.queue.length ? `<ol class="next">${d.queue.map((q) => `<li>${esc(q.topic)} <span class="muted small">${esc((CAT[q.cat] || {}).name || "")}</span></li>`).join("")}</ol>` : `<p class="muted">It will pick new topics on its own.</p>`}`}`;
   }
 
   const notFound = () => `<h1>Not found</h1><p><a href="#/">Back to home</a></p>`;
@@ -440,7 +567,8 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
   const qInput = $("#q");
   let pollTimer = null;
 
-  function route() {
+  /* fresh = false re-draws the page in place (used when the agent's notes arrive). */
+  function route(fresh = true) {
     const h = location.hash.replace(/^#\/?/, "");
     const [page, arg] = h.split("/");
     let html;
@@ -451,13 +579,14 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
     else if (page === "s") html = pageSearch(decodeURIComponent(arg || ""));
     else if (page === "house") html = pageHouse();
     else if (page === "how") html = pageHow();
+    else if (page === "agent") html = pageAgent();
     else html = notFound();
     main.innerHTML = html;
-    if (page !== "s") qInput.value = "";
+    if (page !== "s" && fresh) qInput.value = "";
     document.querySelectorAll(".nav a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#/" + (page || "")));
     const t = main.querySelector("h1");
     document.title = (t ? t.textContent.trim() + " · " : "") + "Home Fix";
-    if (page !== "s") window.scrollTo(0, 0);
+    if (page !== "s" && fresh) window.scrollTo(0, 0);
 
     clearInterval(pollTimer);
     if ($("#net-status")) {
@@ -519,10 +648,16 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
     }, 300);
   });
 
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => route());
   window.addEventListener("online", () => $("#net-status") && refreshNetwork());
   window.addEventListener("offline", () => $("#net-status") && refreshNetwork());
   route();
+  loadAgent().then((d) => {
+    agent.data = d;
+    agent.status = d ? "ok" : "error";
+    if (d) mergeAgent(d);
+    route(false);
+  });
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").then(() => {
