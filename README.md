@@ -1,5 +1,12 @@
 # gagagaaaaga.github.io
 
+## know.your.rights.: https://gagagaaaaga.github.io/rights/
+
+Ask about your rights and laws in America. Answers explain the right and why it exists,
+and cite the official document, article or section, page number and link (U.S. Constitution,
+Declaration of Independence, Civil Rights Act of 1964, Voting Rights Act of 1965, ADA).
+A RAG search that runs entirely in the browser. See `rights/README.md`. Not legal advice.
+
 ## Home Fix: https://gagagaaaaga.github.io/fix/
 
 Something broke at home? Search or pick the problem and get step-by-step fixes,

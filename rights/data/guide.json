@@ -1,0 +1,525 @@
+[
+ {
+  "id": "amend-1",
+  "doc": "constitution",
+  "keys": [
+   "amend-1"
+  ],
+  "title": "Freedom of religion, speech, press, assembly and petition (First Amendment)",
+  "plain": "The government cannot set up an official religion or stop you from practicing your faith. It cannot punish you for what you say or publish, stop people from gathering peacefully, or stop you from complaining to the government and asking it to fix things.",
+  "why": "Many colonists came from places where the state ran the church and jailed people who worshipped differently. In England and the colonies, printers needed government permission and critics could be prosecuted for 'seditious libel' (the 1735 trial of New York printer John Peter Zenger is the famous example). The Declaration of Independence complains that the colonists' petitions 'have been answered only by repeated injury.' Ratified in 1791, the First Amendment protects the freedoms people need to govern themselves: to believe, speak, publish, meet and push back.",
+  "questions": [
+   "Do I have freedom of speech?",
+   "Can I protest?",
+   "Can the government ban my religion?",
+   "Can I criticize the president?",
+   "freedom of the press",
+   "Can I be arrested for what I post online?"
+  ]
+ },
+ {
+  "id": "amend-2",
+  "doc": "constitution",
+  "keys": [
+   "amend-2"
+  ],
+  "title": "The right to keep and bear arms (Second Amendment)",
+  "plain": "It protects the right of the people to keep and bear arms, which the Supreme Court held in 2008 (District of Columbia v. Heller) is an individual right. Governments can still pass some regulations, such as rules on who may own guns and where they may be carried.",
+  "why": "The founders distrusted permanent 'standing armies' and relied on citizen militias for defense. The fighting at Lexington and Concord in 1775 began when British troops marched to seize colonial weapons and gunpowder, and the Declaration lists 'He has kept among us, in times of peace, Standing Armies without the Consent of our legislatures.' The amendment ties an armed people to 'the security of a free State.'",
+  "questions": [
+   "Can I own a gun?",
+   "gun rights",
+   "right to bear arms",
+   "militia"
+  ]
+ },
+ {
+  "id": "amend-3",
+  "doc": "constitution",
+  "keys": [
+   "amend-3"
+  ],
+  "title": "No soldiers in your home (Third Amendment)",
+  "plain": "In peacetime the government cannot make you house soldiers without your consent. In wartime it can only do so in a way set by law.",
+  "why": "Britain's Quartering Acts (1765 and 1774) forced colonists to house and feed British troops. The Declaration of Independence lists 'For quartering large bodies of armed troops among us' as one of the King's abuses, so the founders wrote a specific protection for the privacy of the home.",
+  "questions": [
+   "Can soldiers live in my house?",
+   "quartering troops"
+  ]
+ },
+ {
+  "id": "amend-4",
+  "doc": "constitution",
+  "keys": [
+   "amend-4"
+  ],
+  "title": "Protection from unreasonable searches and seizures (Fourth Amendment)",
+  "plain": "The government cannot search you, your home, your papers or your belongings, or seize them, unreasonably. In general police need a warrant from a judge, based on probable cause and naming exactly what and where they will search. Courts have recognized exceptions (for example consent, emergencies, and some vehicle searches when there is probable cause).",
+  "why": "British officials used 'general warrants' and 'writs of assistance' that let them search any home or ship for anything, without suspicion of a specific crime. Boston lawyer James Otis attacked these writs in 1761, and John Adams later said that argument was where 'the child Independence was born.' The amendment requires a specific reason and a specific warrant.",
+  "questions": [
+   "Can the police search my car without a warrant?",
+   "Can police search my phone?",
+   "Do police need a warrant to enter my house?",
+   "search and seizure",
+   "privacy rights"
+  ]
+ },
+ {
+  "id": "amend-5",
+  "doc": "constitution",
+  "keys": [
+   "amend-5"
+  ],
+  "title": "Rights of the accused, due process and property (Fifth Amendment)",
+  "plain": "You cannot be forced to be a witness against yourself in a criminal case (the right to remain silent). You cannot be tried twice for the same crime (double jeopardy). Serious federal charges need a grand jury indictment. The government cannot take your life, liberty or property without due process of law, and if it takes your private property for public use it must pay fair compensation.",
+  "why": "English courts such as the Star Chamber forced people to swear oaths and answer questions that could convict them, and torture was used to extract confessions. The founders wanted the government to prove its case rather than force people to convict themselves, and wanted fair procedures before anyone loses their freedom or property. The Supreme Court's Miranda v. Arizona (1966) decision is why police warn suspects in custody that they have the right to remain silent.",
+  "questions": [
+   "Do I have to talk to the police?",
+   "Do I have to answer police questions?",
+   "Can the police force me to talk or confess?",
+   "right to remain silent",
+   "plead the fifth",
+   "Can I be tried twice for the same crime?",
+   "Can the government take my land?",
+   "due process"
+  ]
+ },
+ {
+  "id": "amend-6",
+  "doc": "constitution",
+  "keys": [
+   "amend-6"
+  ],
+  "title": "Fair trial rights: speedy public trial, jury and a lawyer (Sixth Amendment)",
+  "plain": "If you are accused of a crime you have the right to a speedy and public trial by an impartial jury where the crime happened, to be told what you are charged with, to confront the witnesses against you, to call your own witnesses, and to have a lawyer. The Supreme Court held in Gideon v. Wainwright (1963) that if you cannot afford a lawyer in a serious criminal case, one must be provided.",
+  "why": "The Declaration of Independence accuses the King of 'depriving us in many cases, of the benefits of Trial by Jury' and of 'transporting us beyond Seas to be tried for pretended offences.' Secret trials, long jailings without trial and trials far from home were tools of oppression, so these protections make the government prove guilt openly before ordinary citizens.",
+  "questions": [
+   "Do I have a right to a lawyer?",
+   "right to a jury trial",
+   "speedy trial",
+   "public defender",
+   "Can I face my accuser?"
+  ]
+ },
+ {
+  "id": "amend-7",
+  "doc": "constitution",
+  "keys": [
+   "amend-7"
+  ],
+  "title": "Jury trials in civil cases (Seventh Amendment)",
+  "plain": "In federal civil lawsuits (not criminal cases) over more than twenty dollars, you have the right to have a jury decide the facts.",
+  "why": "The original Constitution guaranteed juries only in criminal trials (Article III). Opponents of ratification warned that federal judges could decide civil disputes, including cases against officials, without ordinary citizens on the jury. The Seventh Amendment answered that concern.",
+  "questions": [
+   "jury in a lawsuit",
+   "civil trial jury"
+  ]
+ },
+ {
+  "id": "amend-8",
+  "doc": "constitution",
+  "keys": [
+   "amend-8"
+  ],
+  "title": "No excessive bail or fines, no cruel and unusual punishment (Eighth Amendment)",
+  "plain": "Courts cannot set bail or fines that are excessive, and the government cannot inflict cruel and unusual punishments.",
+  "why": "This language comes almost word for word from the English Bill of Rights of 1689, written after English courts had used huge bail amounts to keep people jailed and brutal punishments against political opponents. The founders carried that protection into American law.",
+  "questions": [
+   "cruel and unusual punishment",
+   "excessive bail",
+   "Can bail be too high?",
+   "death penalty"
+  ]
+ },
+ {
+  "id": "amend-9",
+  "doc": "constitution",
+  "keys": [
+   "amend-9"
+  ],
+  "title": "Rights not listed are still kept by the people (Ninth Amendment)",
+  "plain": "Just because a right is not written in the Constitution does not mean you do not have it.",
+  "why": "Some founders worried that listing certain rights in a Bill of Rights would suggest that people had only those rights. James Madison added this amendment so the list would not be read as complete.",
+  "questions": [
+   "Do I have rights that are not in the Constitution?",
+   "unlisted rights"
+  ]
+ },
+ {
+  "id": "amend-10",
+  "doc": "constitution",
+  "keys": [
+   "amend-10"
+  ],
+  "title": "Powers kept by the states and the people (Tenth Amendment)",
+  "plain": "The federal government has only the powers the Constitution gives it. Other powers belong to the states or to the people.",
+  "why": "Americans had just fought a distant, powerful central government. The Tenth Amendment confirms that the new national government is one of limited, listed powers.",
+  "questions": [
+   "states rights",
+   "What can states do?",
+   "limits on federal power"
+  ]
+ },
+ {
+  "id": "amend-13",
+  "doc": "constitution",
+  "keys": [
+   "amend-13"
+  ],
+  "title": "Slavery abolished (Thirteenth Amendment)",
+  "plain": "Slavery and involuntary servitude are banned everywhere in the United States, except as punishment for a crime after conviction. Congress can pass laws to enforce this.",
+  "why": "The original Constitution tolerated slavery. After the Civil War, the nation ratified this amendment in 1865 to end slavery permanently; it was the first of the three Reconstruction Amendments.",
+  "questions": [
+   "Is slavery legal?",
+   "When was slavery abolished?",
+   "forced labor"
+  ]
+ },
+ {
+  "id": "amend-14",
+  "doc": "constitution",
+  "keys": [
+   "amend-14-sec-1",
+   "amend-14-sec-5"
+  ],
+  "title": "Citizenship, due process and equal protection (Fourteenth Amendment)",
+  "plain": "Everyone born or naturalized in the United States is a citizen. No state may deny any person life, liberty or property without due process of law, or deny any person the equal protection of the laws. Courts have used this amendment to apply most of the Bill of Rights to state and local governments.",
+  "why": "In Dred Scott v. Sandford (1857) the Supreme Court said Black Americans could not be citizens. After the Civil War, Southern states passed 'Black Codes' to keep freed people in near-slavery. The 1868 amendment made the freed people citizens and required every state to treat people equally. It later supported decisions such as Brown v. Board of Education (1954), which ended legal school segregation.",
+  "questions": [
+   "equal protection",
+   "Am I a citizen if I was born here?",
+   "birthright citizenship",
+   "Can a state discriminate against me?",
+   "due process"
+  ]
+ },
+ {
+  "id": "amend-15",
+  "doc": "constitution",
+  "keys": [
+   "amend-15"
+  ],
+  "title": "No denying the vote because of race (Fifteenth Amendment)",
+  "plain": "The United States and the states cannot deny or limit a citizen's right to vote because of race, color or previous condition of servitude.",
+  "why": "Ratified in 1870 so that formerly enslaved men could vote. Many states later blocked Black voters anyway with poll taxes, literacy tests and violence, which is why Congress passed the Voting Rights Act of 1965 to enforce it.",
+  "questions": [
+   "Can I be stopped from voting because of my race?",
+   "voting rights race"
+  ]
+ },
+ {
+  "id": "amend-19",
+  "doc": "constitution",
+  "keys": [
+   "amend-19"
+  ],
+  "title": "Women's right to vote (Nineteenth Amendment)",
+  "plain": "The right to vote cannot be denied or limited because of sex.",
+  "why": "Women organized for the vote for more than seventy years, from the 1848 Seneca Falls Convention through decades of marches and protests. The amendment was ratified in 1920.",
+  "questions": [
+   "Can women vote?",
+   "When did women get the right to vote?",
+   "women's suffrage"
+  ]
+ },
+ {
+  "id": "amend-24",
+  "doc": "constitution",
+  "keys": [
+   "amend-24"
+  ],
+  "title": "No poll taxes in federal elections (Twenty-fourth Amendment)",
+  "plain": "You cannot be required to pay a poll tax or any other tax to vote in federal elections.",
+  "why": "Poll taxes were used, especially in the South, to keep poor and Black citizens from voting. This amendment, ratified in 1964, banned them in federal elections (the Supreme Court struck them down in state elections in 1966).",
+  "questions": [
+   "Do I have to pay to vote?",
+   "poll tax"
+  ]
+ },
+ {
+  "id": "amend-26",
+  "doc": "constitution",
+  "keys": [
+   "amend-26"
+  ],
+  "title": "Voting at 18 (Twenty-sixth Amendment)",
+  "plain": "Citizens who are 18 or older cannot be denied the right to vote because of age.",
+  "why": "During the Vietnam War, 18-year-olds could be drafted to fight but could not vote in most states. The slogan 'old enough to fight, old enough to vote' helped pass this amendment in 1971, the fastest ratification in U.S. history.",
+  "questions": [
+   "What age can I vote?",
+   "Can 18 year olds vote?",
+   "voting age"
+  ]
+ },
+ {
+  "id": "art-1-sec-9",
+  "doc": "constitution",
+  "keys": [
+   "art-1-sec-9"
+  ],
+  "title": "Habeas corpus and other limits on Congress (Article I, Section 9)",
+  "plain": "The government cannot suspend the writ of habeas corpus (your right to have a judge decide whether you are being held lawfully) except in rebellion or invasion. Congress cannot pass a bill of attainder (punishing a person without a trial) or an ex post facto law (punishing something that was legal when it was done), and cannot grant titles of nobility.",
+  "why": "English kings had jailed opponents without charges and Parliament had punished people by statute instead of trial. The founders saw habeas corpus as a core protection against being locked up at the government's whim, and wrote it into the original Constitution of 1787.",
+  "questions": [
+   "Can I be held in jail without being charged?",
+   "habeas corpus",
+   "ex post facto",
+   "Can I be punished for something that was legal when I did it?"
+  ]
+ },
+ {
+  "id": "art-3-sec-2",
+  "doc": "constitution",
+  "keys": [
+   "art-3-sec-2",
+   "art-3-sec-3"
+  ],
+  "title": "Criminal jury trials and a narrow definition of treason (Article III, Sections 2 and 3)",
+  "plain": "All federal crimes, except impeachment, must be tried by a jury in the state where the crime happened. Treason is limited to making war against the United States or helping its enemies, and needs two witnesses to the same act or a confession in open court.",
+  "why": "In England, treason charges had been used to destroy political opponents. The founders defined treason narrowly, and guaranteed jury trials, so that the government could not easily use criminal law against its critics.",
+  "questions": [
+   "What is treason?",
+   "Where will my trial be held?"
+  ]
+ },
+ {
+  "id": "art-6",
+  "doc": "constitution",
+  "keys": [
+   "art-6"
+  ],
+  "title": "The Constitution is the supreme law, and no religious tests for office (Article VI)",
+  "plain": "The Constitution and federal laws made under it are the supreme law of the land, above conflicting state laws. All officials swear to support the Constitution, and no religious test can ever be required to hold a federal office.",
+  "why": "Under the Articles of Confederation, states often ignored national laws and treaties. And in England and several states, only members of approved churches could hold office. Article VI fixed both problems.",
+  "questions": [
+   "Do I need a religion to run for office?",
+   "supremacy clause",
+   "What is the highest law?"
+  ]
+ },
+ {
+  "id": "art-4-sec-2",
+  "doc": "constitution",
+  "keys": [
+   "art-4-sec-2"
+  ],
+  "title": "Equal treatment of citizens from other states (Article IV, Section 2)",
+  "plain": "Citizens of each state are entitled to the basic privileges and immunities of citizens in the other states, so a state generally cannot treat visitors from other states as second-class.",
+  "why": "To build one nation out of thirteen separate states, the founders guaranteed that Americans would not lose basic rights when they crossed a state line.",
+  "questions": [
+   "Do I have the same rights in another state?"
+  ]
+ },
+ {
+  "id": "preamble",
+  "doc": "constitution",
+  "keys": [
+   "preamble"
+  ],
+  "title": "Why the Constitution exists (Preamble)",
+  "plain": "The Preamble says the people themselves create the government, to form a more perfect union, establish justice, keep peace at home, defend the country, promote the general welfare and 'secure the Blessings of Liberty to ourselves and our Posterity.'",
+  "why": "'We the People' expresses the founding idea that government's power comes from the people. The Historical Note in this same document explains that the delegates met in 1787 because the Articles of Confederation had left the national government too weak.",
+  "questions": [
+   "Why do we have a Constitution?",
+   "What is the purpose of the government?",
+   "We the People"
+  ]
+ },
+ {
+  "id": "declaration-rights",
+  "doc": "declaration",
+  "keys": [
+   "rights"
+  ],
+  "title": "Unalienable rights and government by consent (Declaration of Independence)",
+  "plain": "The Declaration says all people are created equal and have rights that cannot be taken away, including life, liberty and the pursuit of happiness. Governments exist to secure those rights and get their power from the consent of the governed.",
+  "why": "This is the philosophical answer to 'why do we have rights.' Drawing on thinkers like John Locke, the founders argued rights are not gifts from the government; people have them by nature, and government's job is to protect them. When a government destroys those rights, the people may change it. The Constitution and the Bill of Rights were later written to put that idea into practice.",
+  "questions": [
+   "Why do we have rights?",
+   "Where do our rights come from?",
+   "life liberty and the pursuit of happiness",
+   "all men are created equal"
+  ]
+ },
+ {
+  "id": "declaration-grievances",
+  "doc": "declaration",
+  "keys": [
+   "grievances"
+  ],
+  "title": "The colonists' complaints that shaped the Bill of Rights (Declaration of Independence)",
+  "plain": "The long list of grievances against King George III names the abuses the colonists suffered: taxes without consent, troops quartered in homes, standing armies, trials without juries, judges controlled by the King, and petitions ignored.",
+  "why": "Many rights in the Bill of Rights answer a specific complaint here. Quartering troops led to the Third Amendment, denial of jury trials to the Sixth and Seventh, and ignored petitions to the First. Reading this list explains why those rights were written down.",
+  "questions": [
+   "Why was the Bill of Rights written?",
+   "taxation without representation",
+   "What did the colonists complain about?"
+  ]
+ },
+ {
+  "id": "cra-title-2",
+  "doc": "civil-rights-act-1964",
+  "keys": [
+   "sec-201",
+   "sec-202",
+   "sec-204"
+  ],
+  "title": "Equal access to public places like restaurants and hotels (Civil Rights Act of 1964, Title II)",
+  "plain": "Hotels, motels, restaurants, lunch counters, gas stations, movie theaters, stadiums and similar places open to the public cannot refuse service or segregate people because of race, color, religion or national origin.",
+  "why": "Under Jim Crow, Black Americans were turned away from or segregated in restaurants, hotels and theaters. Student sit-ins at lunch counters (starting in Greensboro, North Carolina, in 1960) and the wider civil rights movement pushed Congress to ban this discrimination in 1964.",
+  "questions": [
+   "Can a restaurant refuse to serve me because of my race?",
+   "Can a hotel turn me away?",
+   "segregation",
+   "public accommodation discrimination"
+  ]
+ },
+ {
+  "id": "cra-title-7",
+  "doc": "civil-rights-act-1964",
+  "keys": [
+   "sec-703",
+   "sec-704",
+   "sec-705",
+   "sec-706"
+  ],
+  "title": "No job discrimination (Civil Rights Act of 1964, Title VII)",
+  "plain": "Covered employers, employment agencies and unions cannot refuse to hire, fire, or treat you worse in pay or conditions because of your race, color, religion, sex or national origin. They also cannot punish you for opposing discrimination or filing a complaint. Title VII created the Equal Employment Opportunity Commission (EEOC) to handle complaints.",
+  "why": "In 1964 many jobs and promotions were openly closed to Black workers, other minorities and women. Title VII made fair treatment at work a federal right. The word 'sex' was added during the House debate, which also made it a landmark for women's rights at work.",
+  "questions": [
+   "Can my employer fire me because of my religion?",
+   "Can I be fired because of my race?",
+   "job discrimination",
+   "Can my boss pay me less because I am a woman?",
+   "retaliation at work",
+   "EEOC"
+  ]
+ },
+ {
+  "id": "cra-title-6",
+  "doc": "civil-rights-act-1964",
+  "keys": [
+   "sec-601",
+   "sec-602"
+  ],
+  "title": "No discrimination in programs that get federal money (Civil Rights Act of 1964, Title VI)",
+  "plain": "No one can be excluded from, denied the benefits of, or discriminated against in any program or activity that receives federal funding because of race, color or national origin. That covers most public schools, colleges, hospitals and many local programs.",
+  "why": "Federal tax money was paying for segregated schools, hospitals and programs. Title VI made federal funding depend on equal treatment.",
+  "questions": [
+   "Can a school discriminate against me because of my race?",
+   "federal funding discrimination"
+  ]
+ },
+ {
+  "id": "cra-title-4",
+  "doc": "civil-rights-act-1964",
+  "keys": [
+   "sec-401",
+   "sec-407"
+  ],
+  "title": "Desegregating public schools (Civil Rights Act of 1964, Title IV)",
+  "plain": "Gives the federal government tools, including lawsuits by the Attorney General, to desegregate public schools.",
+  "why": "Ten years after Brown v. Board of Education (1954) declared school segregation unconstitutional, most Southern schools were still segregated. Title IV gave the government a way to enforce that decision.",
+  "questions": [
+   "school segregation",
+   "desegregation of schools"
+  ]
+ },
+ {
+  "id": "vra-sec-2",
+  "doc": "voting-rights-act-1965",
+  "keys": [
+   "sec-2",
+   "sec-3",
+   "sec-4",
+   "sec-5"
+  ],
+  "title": "Protecting the vote from racial discrimination (Voting Rights Act of 1965)",
+  "plain": "No state or local government may use any voting qualification, standard or procedure to deny or limit the right to vote because of race or color. The Act suspended literacy tests in areas with a history of discrimination and allowed federal examiners to register voters.",
+  "why": "Despite the Fifteenth Amendment, Southern states used literacy tests, poll taxes, intimidation and violence to keep Black citizens from voting. After state troopers attacked peaceful marchers on the Edmund Pettus Bridge in Selma, Alabama, on March 7, 1965 ('Bloody Sunday'), Congress passed this law to enforce the Fifteenth Amendment.",
+  "questions": [
+   "Can I be stopped from voting because of my race?",
+   "literacy test",
+   "voting discrimination",
+   "Who can vote?"
+  ]
+ },
+ {
+  "id": "ada-title-1",
+  "doc": "ada-1990",
+  "keys": [
+   "sec-101",
+   "sec-102",
+   "sec-103"
+  ],
+  "title": "No job discrimination against people with disabilities (ADA Title I)",
+  "plain": "Covered employers cannot discriminate against a qualified person with a disability in hiring, firing, pay, promotion or other job terms, and must make reasonable accommodations (such as adjusted schedules or equipment) unless that would cause undue hardship.",
+  "why": "Congress found that people with disabilities faced widespread exclusion from jobs and that this cost the country billions in lost productivity and dependency. Disability rights activists, including those who crawled up the steps of the U.S. Capitol in March 1990, pushed for the law.",
+  "questions": [
+   "What rights do people with disabilities have at work?",
+   "reasonable accommodation",
+   "Can I be fired for my disability?"
+  ]
+ },
+ {
+  "id": "ada-title-2",
+  "doc": "ada-1990",
+  "keys": [
+   "sec-201",
+   "sec-202",
+   "sec-203",
+   "sec-204"
+  ],
+  "title": "Equal access to government services for people with disabilities (ADA Title II)",
+  "plain": "State and local governments, including public transit, cannot exclude people with disabilities from their services, programs or activities or deny them the benefits.",
+  "why": "Before the ADA many courthouses, schools, buses and public buildings were unusable for people with disabilities. Title II made access to public life a civil right.",
+  "questions": [
+   "Does the city bus have to be accessible?",
+   "government services disability"
+  ]
+ },
+ {
+  "id": "ada-title-3",
+  "doc": "ada-1990",
+  "keys": [
+   "sec-301",
+   "sec-302",
+   "sec-303"
+  ],
+  "title": "Equal access to stores, restaurants and other businesses for people with disabilities (ADA Title III)",
+  "plain": "Private businesses open to the public, like stores, restaurants, hotels, theaters and doctors' offices, cannot discriminate on the basis of disability. They must make reasonable changes to policies, provide auxiliary aids and remove barriers when that is readily achievable.",
+  "why": "The ADA's findings say people with disabilities were kept out of everyday life by physical barriers and by 'outright intentional exclusion.' Title III extended to disability the same idea of equal access to public places that the Civil Rights Act of 1964 had established for race.",
+  "questions": [
+   "Does a store have to have a ramp?",
+   "Can a restaurant refuse my service animal?",
+   "accessibility business"
+  ]
+ },
+ {
+  "id": "ada-findings",
+  "doc": "ada-1990",
+  "keys": [
+   "sec-2"
+  ],
+  "title": "Why the ADA was passed: Congress's findings (ADA Section 2)",
+  "plain": "Section 2 lists Congress's findings: that some 43 million Americans had a physical or mental disability, that society had historically isolated and segregated them, and that they had no legal way to fight disability discrimination.",
+  "why": "This section is Congress's own explanation of why the right exists: to give people with disabilities equality of opportunity, full participation, independent living and economic self-sufficiency.",
+  "questions": [
+   "Why was the ADA passed?",
+   "disability rights history"
+  ]
+ },
+ {
+  "id": "ada-retaliation",
+  "doc": "ada-1990",
+  "keys": [
+   "sec-503"
+  ],
+  "title": "No retaliation for standing up for disability rights (ADA Section 503)",
+  "plain": "No one may retaliate against, threaten or interfere with a person for opposing disability discrimination, filing a complaint, or helping someone else use their ADA rights.",
+  "why": "Rights are only real if people can use them without fear, so the law protects those who speak up.",
+  "questions": [
+   "Can I be punished for filing a disability complaint?"
+  ]
+ }
+]

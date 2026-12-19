@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | know.your.rights.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./">know<span>.</span>your<span>.</span>rights<span>.</span></a>
+    <nav><a href="./">Ask a question</a></nav>
+  </div>
+</header>
+<main class="doc">
+  <h1>How know.your.rights. finds your answer</h1>
+  <p>This site uses <strong>retrieval augmented generation (RAG)</strong>: before answering, it looks up the most relevant passages in official documents, then builds the answer from those passages and cites them. Listen to the walkthrough or read the transcript below.</p>
+
+  <h2>Listen</h2>
+  <audio controls preload="none" src="audio/how-know-your-rights-works.mp3"></audio>
+  <p class="muted small">About 7 and a half minutes. Voice generated with the open Kokoro text-to-speech model. <a href="audio/transcript.md">Transcript as a file</a>.</p>
+
+  <h2>The pipeline at a glance</h2>
+  <div class="flow">
+    <div><b>1. Documents</b>Official PDFs from govinfo.gov and the National Archives transcript.</div>
+    <div><b>2. Processing</b>Text pulled page by page, notes and margins removed, split by Article / Section / Amendment / Title into 632 labeled chunks.</div>
+    <div><b>3. Embeddings</b>Each chunk becomes 384 numbers with the bge-small-en-v1.5 model.</div>
+    <div><b>4. Vector store</b>One file of vectors plus one file of chunk text and page labels, served as static files.</div>
+    <div><b>5. Retrieval</b>Your question is embedded in your browser and compared with every chunk (meaning + guide + keywords).</div>
+    <div><b>6. Answer</b>Plain meaning, why it exists, and quotes with document, section, page and link. Optional Claude answer with your own key.</div>
+  </div>
+
+  <h2>Where the code lives</h2>
+  <ul>
+    <li><code>pipeline/build_corpus.py</code>: document processing and chunking (downloads the PDFs, keeps page numbers).</li>
+    <li><code>pipeline/embed.mjs</code>: embeddings and the vector store (<code>data/vectors.bin</code>, <code>data/guide_vectors.bin</code>, <code>data/index.json</code>).</li>
+    <li><code>js/retrieve.js</code>: retrieval and ranking, shared by the website and the test script.</li>
+    <li><code>js/app.js</code>: the chat page, answer cards, citations and the optional Claude answer.</li>
+    <li><code>data/guide.json</code>: the plain-English "what it means" and "why it's your right" explainers.</li>
+    <li><code>pipeline/eval.mjs</code>: asks 20 sample questions and checks each answer cites the right provision.</li>
+  </ul>
+  <pre>cd rights/pipeline
+npm install
+python3 build_corpus.py   # download + chunk  -> data/chunks.json
+node embed.mjs            # embed            -> data/vectors.bin, guide_vectors.bin, index.json
+node eval.mjs             # check retrieval on sample questions</pre>
+
+  <h2>Transcript</h2>
+  <div class="transcript">
+      <p>Hi, and welcome to know dot your dot rights dot. In the next few minutes I&#x27;ll explain how this site answers a question like &quot;Can the police search my car?&quot; and how it shows you exactly where the answer comes from. The technique is called R A G, which stands for retrieval augmented generation. I&#x27;ll walk through its four parts as they work in this app: document processing, embeddings, the vector database, and retrieval.</p>
+      <p>First, the big idea. A plain chatbot answers from memory, and memory can be wrong. A RAG system works more like a careful student with an open book. Before it answers, it looks up the right pages in trusted documents, and then it builds the answer from those pages, so it can show you its sources. In this app the open book is five official documents: the United States Constitution with all of its amendments, published by the U.S. Government Publishing Office; the Declaration of Independence, from the National Archives; and three landmark civil rights laws, printed in the official Statutes at Large: the Civil Rights Act of 1964, the Voting Rights Act of 1965, and the Americans with Disabilities Act of 1990.</p>
+      <p>Part one: document processing. A computer can&#x27;t search a PDF the way you read one, so the first job is to turn each document into clean, labeled pieces of text. A Python script downloads the official PDFs from govinfo dot gov and reads them one page at a time. It keeps track of two kinds of page numbers. One is the printed page number, like page thirteen of the Constitution booklet, or seventy-eight Stat. two forty-three in the Statutes at Large. The other is the PDF page number, so the site can link you straight to that page.</p>
+      <p>Official documents have clutter, so the script cleans it up. In the Constitution booklet, the main text is printed in ten-point type and the footnotes in seven- or eight-point type, so the script uses font size to separate the law itself from the editor&#x27;s notes. The civil rights laws are scans of old printed pages with notes in the margins, so the script finds the main column of text and drops whatever sits outside it. It also rejoins words that were split by a hyphen at the end of a line.</p>
+      <p>Then the script follows the structure of each document. Whenever it sees a heading like &quot;Article one&quot;, &quot;Section eight&quot;, &quot;Amendment four&quot;, or &quot;Title seven, Section seven-oh-three&quot;, it starts a new provision. Each provision is then cut into chunks of up to about nine hundred characters, always breaking between sentences, and each chunk repeats a little of the previous chunk&#x27;s text so no idea gets cut in half. Every chunk carries a label: the document&#x27;s name, the article or section, the printed page, the PDF page, and a link. That label is how the site can later say, for example, &quot;Constitution, Amendment four, page thirteen.&quot; In total there are six hundred and thirty-two chunks.</p>
+      <p>Part two: embeddings. Now we need a way to find chunks by meaning, not just by matching words. Your question might say &quot;car&quot; and &quot;police&quot;, while the Fourth Amendment says &quot;unreasonable searches and seizures&quot;. An embedding solves this. It is a list of numbers that captures what a piece of text means. This app uses a free, open model called B G E small, from the Beijing Academy of Artificial Intelligence. It turns any text into a list of three hundred and eighty-four numbers. Texts with similar meanings get similar lists of numbers, even when they share no words. Each chunk is embedded together with its label, so the model knows the text is &quot;Amendment four of the Constitution&quot; and not just a loose sentence.</p>
+      <p>The site also has a small guide that I wrote in plain English: thirty-three short explainers that say what a right means and why Americans have it, along with everyday questions people actually ask, like &quot;Do I have to talk to the police?&quot; These explainers and sample questions are embedded too. They act as a bridge between everyday language and the formal wording of the law.</p>
+      <p>Part three: the vector database. The six hundred and thirty-two chunk vectors are saved into one compact file, a grid of numbers with one row for each chunk, plus a matching file of chunk text and labels. That pair of files is the vector database. Because this site runs on GitHub Pages, which only serves static files, there is no database server at all. Your browser downloads the files, about a megabyte of vectors, and searches them itself. Searching six hundred rows takes only a few milliseconds, so a simple, exact comparison against every row is fast enough. Huge systems with millions of rows use special indexes to find close matches faster, but this collection is small enough that the browser can just check every row.</p>
+      <p>Part four: retrieval. When you type a question, your browser runs the same B G E model, the same one that built the index, to turn your question into three hundred and eighty-four numbers. It uses the same settings, which matters, because a question and a chunk can only be compared if they were turned into numbers the same way. Then it scores every chunk with three signals. First, semantic similarity: how close the question&#x27;s numbers are to the chunk&#x27;s numbers, measured with cosine similarity. Second, the guide: how close your question is to the plain-English explainer for that provision. Third, keywords: a classic search formula called B M twenty-five, which rewards rare, exact words like &quot;habeas corpus&quot;. The site blends the three scores, keeps no more than two chunks from any single provision so the answer isn&#x27;t repetitive, and returns the top six.</p>
+      <p>Then comes the answer. The top match decides the explainer card: a heading, &quot;What it means,&quot; and &quot;Why it&#x27;s your right,&quot; which explains the history behind the right. For the Third Amendment, for example, that&#x27;s the British Quartering Acts that forced colonists to house soldiers. Under that, &quot;Where this comes from&quot; quotes the official text word for word, names the document and the article or section, gives the printed page and the PDF page, and links to the official copy at that exact page. If your question doesn&#x27;t clearly match anything in these documents, the site says so instead of pretending.</p>
+      <p>Finally, generation, the G in RAG. Every answer is built in your browser from the official text and the guide, without any AI writing involved. If you add your own Anthropic API key in the &quot;AI answers&quot; panel, the site also sends your question and only the retrieved passages to Claude, and asks it to write a short answer that cites those passages by number. That&#x27;s the full retrieval augmented generation loop. Because the model is told to use only the retrieved passages, its answer stays tied to sources you can check.</p>
+      <p>To sum up: document processing turns official PDFs into labeled, page-numbered chunks. Embeddings turn those chunks into numbers that capture their meaning. The vector database stores those numbers in a file your browser can search. Retrieval finds the closest chunks to your question. And the answer cites the exact document, section, and page. One last reminder: this site helps you learn your rights. It is not legal advice. For your own situation, talk to a lawyer or a legal aid office. Thanks for listening.</p>
+  </div>
+  <p class="muted small"><strong>Not legal advice.</strong> This site is for learning. For your own situation, talk to a lawyer or a legal aid office.</p>
+</main>
+</body>
+</html>

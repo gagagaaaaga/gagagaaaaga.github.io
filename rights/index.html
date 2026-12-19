@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>know.your.rights.</title>
+<meta name="description" content="Ask about your rights and laws in America. Answers explain the right, why it exists, and cite the official document, article and page.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./">know<span>.</span>your<span>.</span>rights<span>.</span></a>
+    <nav>
+      <a href="how-it-works.html">How it works</a>
+      <a href="#sources" id="sources-link">Sources</a>
+      <button type="button" id="settings-btn" class="linkish" aria-expanded="false" aria-controls="settings">AI answers</button>
+    </nav>
+  </div>
+</header>
+
+<div class="notice wrap" role="note">
+  <strong>Not legal advice.</strong> This site explains what America's founding documents and major civil rights laws say, and quotes them with page numbers so you can check. For help with your own situation, talk to a lawyer or a legal aid office.
+</div>
+
+<section id="settings" class="wrap settings" hidden>
+  <h2>Optional: written answers from Claude</h2>
+  <p>By default every answer is built right here in your browser from the official text, with no server and no account. If you have your own Anthropic API key, Claude can also write a short answer that uses <em>only</em> the passages found below each question and cites them by number. Your key is sent only to Anthropic's API.</p>
+  <label for="api-key">Anthropic API key</label>
+  <input id="api-key" type="password" autocomplete="off" placeholder="sk-ant-...">
+  <label class="check"><input id="remember-key" type="checkbox"> Remember the key on this device</label>
+  <div class="settings-actions">
+    <button type="button" id="save-key">Save</button>
+    <button type="button" id="clear-key" class="secondary">Forget key</button>
+    <span id="key-status" class="muted" aria-live="polite"></span>
+  </div>
+</section>
+
+<main class="wrap main">
+  <section class="chat" aria-label="Questions and answers">
+    <div id="log" class="log" aria-live="polite">
+      <div class="hello">
+        <h1>What are my rights?</h1>
+        <p>Ask a question in your own words. You'll get what the right means, why Americans have it, and the exact place it comes from: the document, the article or section, the page number and a link to the official copy.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <form id="ask" class="ask" autocomplete="off">
+      <label for="q" class="sr-only">Your question</label>
+      <input id="q" name="q" type="text" placeholder="Ask about a right or a law, like: Can the police search my car?" maxlength="300" required>
+      <button type="submit" id="ask-btn">Ask</button>
+    </form>
+    <p id="status" class="status muted" aria-live="polite">Loading the search index...</p>
+  </section>
+
+  <aside id="sources" class="sources" aria-label="Documents searched">
+    <h2>Documents searched</h2>
+    <ul id="source-list"></ul>
+    <p class="muted small">Text comes from official copies published by the U.S. Government Publishing Office (govinfo.gov) and the National Archives (archives.gov). Page numbers are the printed page numbers in each document; Statutes at Large pages are cited as "78 Stat. 243".</p>
+  </aside>
+</main>
+
+<footer class="wrap foot muted small">
+  know.your.rights. is an educational project. The plain-English and history explanations are written for this site; the quoted passages are the official text. <a href="how-it-works.html">How the search works</a>.
+</footer>
+
+<template id="answer-tpl">
+  <article class="answer">
+    <p class="you"></p>
+    <div class="card">
+      <h2 class="a-title"></h2>
+      <div class="ai" hidden>
+        <h3>Answer from Claude, using only the passages below</h3>
+        <div class="ai-text"></div>
+      </div>
+      <h3>What it means</h3>
+      <p class="a-plain"></p>
+      <h3>Why it's your right</h3>
+      <p class="a-why"></p>
+      <h3>Where this comes from</h3>
+      <ol class="cites"></ol>
+      <details class="more">
+        <summary>More related passages</summary>
+        <ol class="cites more-cites"></ol>
+      </details>
+    </div>
+  </article>
+</template>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
