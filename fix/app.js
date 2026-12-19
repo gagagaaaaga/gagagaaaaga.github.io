@@ -81,7 +81,8 @@
     if (location.protocol === "http:") list.push(location.origin + location.pathname.replace(/\/[^/]*$/, ""));
     const saved = store.get("monitor");
     if (saved) list.push(saved);
-    list.push("http://localhost:8765");
+    // A public https page doesn't probe this computer unless asked to (Enter its address / ?monitor=).
+    if (location.protocol === "http:" || ["localhost", "127.0.0.1"].includes(location.hostname)) list.push("http://localhost:8765");
     return [...new Set(list)];
   }
 
@@ -291,39 +292,40 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* The AI agent box: live progress of Fixer, the agent that studies    */
-  /* errors and fixes on the home PC (the monitor passes it on).         */
+  /* Fixer: a small home-made AI that studies real fixes in a loop on    */
+  /* the home PC. The home monitor passes its progress on at /api/agent. */
   /* ------------------------------------------------------------------ */
-  let agent = null;
+  let fixer = null;
 
-  async function refreshAgent() {
-    const el = $("#agent-box");
-    if (!el) return;
+  async function refreshFixer() {
+    if (!$("#fixer-part")) return;
     let found = null;
-    for (const base of net.monitorUrl ? [net.monitorUrl] : monitorCandidates()) {
+    const bases = net.monitorUrl ? [net.monitorUrl] : monitorCandidates();
+    for (const base of bases) {
       try {
         const res = await fetchTimeout(base + "/api/agent", 3000);
         const data = res.ok ? await res.json() : null;
         if (data && data.available) { found = data; break; }
       } catch { /* not running here */ }
     }
-    agent = found;
+    fixer = found;
+    const el = $("#fixer-part"); // the page may have changed while we waited
+    if (!el) return;
     const open = el.querySelector("details")?.open;
-    el.innerHTML = agentHTML();
+    el.innerHTML = fixerHTML();
     if (open && el.querySelector("details")) el.querySelector("details").open = true;
   }
 
-  const AGENT_STATE = { studying: ["Studying now", "u-low"], resting: ["Resting", "u-soon"], waiting: ["Waiting", "u-soon"], stopped: ["Stopped", "u-now"] };
+  const FIXER_STATE = { studying: ["Studying now", "u-low"], resting: ["Resting", "u-soon"], waiting: ["Waiting", "u-soon"], stopped: ["Stopped", "u-now"] };
   const num = (n) => Number(n || 0).toLocaleString();
-  const safeUrl = (u) => (/^https:\/\//.test(u || "") ? u : "#");
 
-  function agentHTML() {
-    const a = agent;
-    const title = "AI agent training about errors and fixes";
+  function fixerHTML() {
+    const a = fixer;
+    const head = (badge) => `<div class="part-head"><h3>Fixer: studying real fixes on a loop</h3>${badge}</div>`;
     if (!a) {
-      return `<section class="panel agent"><h2>🤖 ${title}</h2><p>An AI agent named Fixer studies real problems and the fixes that worked, over and over, on the home PC. Open this site from your home monitor to watch it live.</p></section>`;
+      return `${head("")}<p>Fixer is a small home-made AI that studies real problems and the fixes that worked, over and over, on the home PC. Open this site from the home monitor to watch it live.</p>`;
     }
-    const [label, cls] = AGENT_STATE[a.state] || AGENT_STATE.stopped;
+    const [label, cls] = FIXER_STATE[a.state] || FIXER_STATE.stopped;
     const mins = a.next_at ? Math.max(1, Math.round((a.next_at - Date.now() / 1000) / 60)) : 0;
     const now = a.state === "resting" ? `Resting. Next lap${a.next_topic ? `: ${esc(a.next_topic)}` : ""} in about ${mins} min.`
       : a.state === "stopped" ? `Not running right now. It was last active ${ago(a.beat)}.`
@@ -331,22 +333,20 @@
     const better = a.start_score && a.score ? (1 - a.score / a.start_score) * 100 : 0;
     const e = a.example;
     return `
-      <section class="panel agent">
-        <div class="agent-head"><h2>🤖 ${title}</h2><span class="badge ${cls}">${label}</span></div>
-        <p>${now}</p>
-        ${a.state === "studying" && a.lap_progress != null ? `<progress max="1" value="${Number(a.lap_progress) || 0}" aria-label="This lap"></progress>` : ""}
-        <ul class="agent-nums">
-          <li><strong>${num(a.laps)}</strong> laps done</li>
-          <li><strong>${num(a.studied)}</strong> real fixes studied</li>
-          <li><strong>${better >= 0.005 ? better.toFixed(2) + "%" : "Not yet"}</strong> better on its exam</li>
-        </ul>
-        ${e ? `<div class="people"><h3>From its reading: a real problem and a real answer</h3><p><strong>Problem:</strong> ${esc(e.question)}</p><p><strong>Answer:</strong> ${esc(e.fix)}</p><p class="people-more">By ${esc(e.author)} on <a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.site)}</a> (CC BY-SA). One person's answer, not checked for your home.</p></div>` : ""}
-        <details><summary>How it learns</summary>
-          <p>Each lap it reads a batch of real answers it has never read before, then takes an exam of ${num(a.exam_questions)} real answers kept out of its reading. Only a version that beats its best exam score is saved. Then it rests and starts the next lap.</p>
-          ${(a.history || []).length ? `<ul class="plain hist">${a.history.map((h) => `<li><span class="badge ${h.kept ? "u-low" : "u-soon"}">${h.kept ? "New best" : "No gain"}</span> Lap ${num(h.lap)}: ${esc(h.topic)} <span class="muted">${clock(h.time)}</span></li>`).join("")}</ul>` : ""}
-          <p class="muted small">It's a small home-made AI, so this box never shows its own advice. The guides on this site are written separately.</p>
-        </details>
-      </section>`;
+      ${head(`<span class="badge ${cls}">${label}</span>`)}
+      <p>${now}</p>
+      ${a.state === "studying" && a.lap_progress != null ? `<progress max="1" value="${Number(a.lap_progress) || 0}" aria-label="This lap"></progress>` : ""}
+      <ul class="agent-nums">
+        <li><strong>${num(a.laps)}</strong> laps done</li>
+        <li><strong>${num(a.studied)}</strong> real fixes studied</li>
+        <li><strong>${better >= 0.005 ? better.toFixed(2) + "%" : "Not yet"}</strong> better on its exam</li>
+      </ul>
+      ${e ? `<div class="people"><h4>From its reading: a real problem and a real answer</h4><p><strong>Problem:</strong> ${esc(e.question)}</p><p><strong>Answer:</strong> ${esc(e.fix)}</p><p class="people-more">By ${esc(e.author)} on <a href="${esc(safeUrl(e.url) || "#")}" target="_blank" rel="noopener">${esc(e.site)}</a> (CC BY-SA). One person's answer, not checked for your home.</p></div>` : ""}
+      <details><summary>How Fixer learns</summary>
+        <p>Each lap it reads a batch of real answers it has never read before, then takes an exam of ${num(a.exam_questions)} real answers kept out of its reading. Only a version that beats its best exam score is saved. Then it rests and starts the next lap.</p>
+        ${(a.history || []).length ? `<ul class="plain hist">${a.history.map((h) => `<li><span class="badge ${h.kept ? "u-low" : "u-soon"}">${h.kept ? "New best" : "No gain"}</span> Lap ${num(h.lap)}: ${esc(h.topic)} <span class="muted">${clock(h.time)}</span></li>`).join("")}</ul>` : ""}
+        <p class="muted small">It's a small home-made AI, so this box never shows its own advice. The guides on this site are written separately.</p>
+      </details>`;
   }
 
   /* ------------------------------------------------------------------ */
@@ -366,7 +366,6 @@
     return `
       ${emergencies()}
       <div id="net-status"></div>
-      <div id="agent-box">${agentHTML()}</div>
       <h2 class="h">What's broken?</h2>
       <div class="cats">${CATEGORIES.map((c) => `<a class="cat" href="#/c/${c.id}"><span aria-hidden="true">${c.icon}</span>${c.name}<small>${GUIDES.filter((g) => g.cat === c.id).length} guides</small></a>`).join("")}</div>
       ${agentBoxHTML()}
@@ -380,7 +379,6 @@
       <h1>Home network check</h1>
       <div id="net-status" data-full="1"></div>
       <div id="net-extra"></div>
-      <div id="agent-box">${agentHTML()}</div>
       <h2 class="h">All network guides</h2>
       <div class="list">${GUIDES.filter((g) => g.cat === "net").map(card).join("")}</div>`;
   }
@@ -496,8 +494,9 @@
         <p>The monitor also keeps a history of every problem with when it started and ended, which is exactly what your internet provider asks for.</p>
         <h2>“What people say worked”</h2>
         <p>Each guide has the fixes homeowners report most often in communities like r/HomeNetworking, r/Plumbing and r/hvacadvice, written in plain language, with links straight to real threads and videos about the same problem.</p>
-        <h2>The AI agent</h2>
-        <p>The “${AGENT_TITLE}” box is fed by a scheduled AI agent. Once a day it takes the next problem on its study list, reads the manufacturer's help pages, safety sources and real people's forum threads, and writes a new guide (or adds tips to an existing one) into <code>learned.json</code>. A checker script blocks anything malformed or unsafe, such as telling people to open the electrical panel, before it's published. Every guide it writes lists the sources it read and is labelled <span class="ai-tag">AI-learned</span>.</p>
+        <h2>The AI agents</h2>
+        <p>The “${AGENT_TITLE}” box shows two agents. <strong>Fixer</strong> is a small home-made AI on the home PC that studies real problems and the answers that fixed them in a loop: each lap it reads new answers, takes an exam, and keeps the new version only if it scores better. The home monitor passes its progress to the box, which never shows Fixer's own advice.</p>
+        <p>The <strong>research agent</strong> is a scheduled AI agent. Once a day it takes the next problem on its study list, reads the manufacturer's help pages, safety sources and real people's forum threads, and writes a new guide (or adds tips to an existing one) into <code>learned.json</code>. A checker script blocks anything malformed or unsafe, such as telling people to open the electrical panel, before it's published. Every guide it writes lists the sources it read and is labelled <span class="ai-tag">AI-learned</span>.</p>
         <h2>Try the demo</h2>
         <p>Run the monitor with a pretend problem to see what each one looks like:</p>
         <pre><code>python3 home_monitor.py --simulate router-down
@@ -581,25 +580,33 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
       </li>`;
   }
 
-  function agentBoxHTML() {
-    const head = `<div class="agent-head"><span class="agent-ico" aria-hidden="true">🤖</span><div><h2 id="agent-h">${AGENT_TITLE}</h2>`;
-    if (agent.status === "loading") return `<section class="agent" aria-labelledby="agent-h">${head}<p class="muted">Loading what it has learned…</p></div></div></section>`;
+  function researchHTML() {
+    const head = `<div class="part-head"><h3>Research agent: one checked guide a day</h3></div>`;
+    if (agent.status === "loading") return `${head}<p class="muted">Loading what it has learned…</p>`;
     const d = agent.data;
-    if (!d) return `<section class="agent" aria-labelledby="agent-h">${head}<p class="muted">Couldn't load the agent's notes right now. Check again when you're online.</p></div></div></section>`;
+    if (!d) return `${head}<p class="muted">Couldn't load its notes right now. Check again when you're online.</p>`;
     const log = d.log.slice().reverse();
     const learned = GUIDES.filter((g) => g.agent).length;
     const next = (Array.isArray(d.queue) ? d.queue : []).slice(0, 3);
     return `
+      ${head}
+      <p>${esc(d.agent && d.agent.schedule)}. Each session it researches one problem in trusted sources and real people's threads, then adds a guide here with its sources.</p>
+      <div class="agent-stats">
+        <span><strong>${learned}</strong> guide${learned === 1 ? "" : "s"} learned</span>
+        <span><strong>${log.length}</strong> study session${log.length === 1 ? "" : "s"}</span>
+        <span>Last session: <strong>${log.length ? fmtDate(log[0].date) : "coming up"}</strong></span>
+      </div>
+      ${log.length ? `<h4>Latest lessons</h4><ul class="lessons">${log.slice(0, 3).map(lessonHTML).join("")}</ul>` : `<p class="muted">No lessons yet. Its first study session is coming up.</p>`}
+      ${next.length ? `<h4>Studying next</h4><ol class="next">${next.map((q) => `<li>${esc(q.topic)}</li>`).join("")}</ol>` : ""}`;
+  }
+
+  function agentBoxHTML() {
+    return `
       <section class="agent" aria-labelledby="agent-h">
-        ${head}<p>${esc(d.agent && d.agent.schedule)}. Each session it researches one problem, reads real fixes and trusted sources, and adds what it learns here.</p></div></div>
-        <div class="agent-stats">
-          <span><strong>${learned}</strong> guide${learned === 1 ? "" : "s"} learned</span>
-          <span><strong>${log.length}</strong> study session${log.length === 1 ? "" : "s"}</span>
-          <span>Last session: <strong>${log.length ? fmtDate(log[0].date) : "coming up"}</strong></span>
-        </div>
-        ${log.length ? `<h3>Latest lessons</h3><ul class="lessons">${log.slice(0, 3).map(lessonHTML).join("")}</ul>` : `<p class="muted">No lessons yet. Its first study session is coming up.</p>`}
-        ${next.length ? `<h3>Studying next</h3><ol class="next">${next.map((q) => `<li>${esc(q.topic)}</li>`).join("")}</ol>` : ""}
-        <p class="agent-more"><a href="#/agent">See everything it has learned →</a></p>
+        <div class="agent-head"><span class="agent-ico" aria-hidden="true">🤖</span><div><h2 id="agent-h">${AGENT_TITLE}</h2><p>Two AI agents keep learning about things that break at home.</p></div></div>
+        <div class="agent-part" id="fixer-part">${fixerHTML()}</div>
+        <div class="agent-part">${researchHTML()}</div>
+        <p class="agent-more"><a href="#/agent">See everything they've learned →</a></p>
       </section>`;
   }
 
@@ -609,14 +616,15 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
     return `
       <p class="crumb"><a href="#/">Home</a> › AI agent</p>
       <h1>🤖 ${AGENT_TITLE}</h1>
-      <p class="lead">An AI agent studies one household or home-network problem per session. It reads the manufacturer's help pages, safety sources and real people's forum threads, then writes a guide in plain language, with the sources it read listed on every guide.</p>
+      <p class="lead">Two AI agents keep learning about things that break at home. <strong>Fixer</strong>, a small home-made AI, studies real problems and the answers that fixed them, lap after lap, on the home PC. The <strong>research agent</strong> studies one problem a day in manufacturers' help pages, safety sources and real people's threads, and writes a guide in plain language with its sources listed.</p>
+      <section class="agent"><div class="agent-part first" id="fixer-part">${fixerHTML()}</div></section>
       <p class="caution">AI-researched guides are labelled <span class="ai-tag">AI-learned</span>. They follow strict safety rules and are checked automatically before they appear, but always read the safety notes, and call a pro if a step involves electricity, gas or anything you're unsure about.</p>
       ${agent.status === "loading" ? `<p class="muted">Loading…</p>` : !d ? `<p class="muted">Couldn't load the agent's notes right now.</p>` : `
-        <h2 class="h">Guides it has learned</h2>
+        <h2 class="h">Guides the research agent has learned</h2>
         ${learned.length ? `<div class="list">${learned.slice().reverse().map(card).join("")}</div>` : `<p class="muted">None yet. Its first study session is coming up.</p>`}
-        <h2 class="h">Study log</h2>
+        <h2 class="h">Research agent's study log</h2>
         ${d.log.length ? `<ul class="lessons full">${d.log.slice().reverse().map(lessonHTML).join("")}</ul>` : `<p class="muted">Nothing logged yet.</p>`}
-        <h2 class="h">Topics it will study next</h2>
+        <h2 class="h">Topics the research agent will study next</h2>
         ${d.queue && d.queue.length ? `<ol class="next">${d.queue.map((q) => `<li>${esc(q.topic)} <span class="muted small">${esc((CAT[q.cat] || {}).name || "")}</span></li>`).join("")}</ol>` : `<p class="muted">It will pick new topics on its own.</p>`}`}`;
   }
 
@@ -651,9 +659,9 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
 
     clearInterval(pollTimer);
     clearInterval(agentTimer);
-    if ($("#agent-box")) {
-      refreshAgent();
-      agentTimer = setInterval(() => !document.hidden && refreshAgent(), 10000);
+    if ($("#fixer-part")) {
+      refreshFixer();
+      agentTimer = setInterval(() => !document.hidden && refreshFixer(), 10000);
     }
     if ($("#net-status")) {
       renderNetPanels();
