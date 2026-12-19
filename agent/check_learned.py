@@ -233,6 +233,8 @@ def check_log(e, i, ids):
         err(w + ".result", f"must be one of {sorted(RESULTS)}")
     if "from" in e and e["from"] not in FROM:
         err(w + ".from", f"must be one of {sorted(FROM)} (where the topic came from)")
+    if "fixer_leads" in e and (type(e["fixer_leads"]) is not int or not 0 <= e["fixer_leads"] <= 20):
+        err(w + ".fixer_leads", "must be how many sources came from Fixer's leads (0 to 20)")
     if e.get("result") in ("added", "updated") and e.get("guide") not in ids:
         err(w + ".guide", "must name the guide that was added or updated")
 
