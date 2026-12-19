@@ -1,0 +1,14 @@
+{
+  "name": "know-your-rights-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Builds the know.your.rights. search index: chunks -> embeddings -> vector file",
+  "scripts": {
+    "corpus": "python3 build_corpus.py",
+    "embed": "node embed.mjs",
+    "build": "python3 build_corpus.py && node embed.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1"
+  }
+}
