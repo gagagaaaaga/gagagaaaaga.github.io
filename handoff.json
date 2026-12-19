@@ -1,0 +1,72 @@
+{
+ "note": "Written by Fixer, a small experimental home-made AI. Its homework answers can be wrong or unsafe. They are for grading only, never advice.",
+ "created": "2026-12-18T20:22:33-08:00",
+ "lap": 10,
+ "topic": "Clogged drains",
+ "lessons": [
+  {
+   "topic": "Clogged drains",
+   "question": "My tub has a pop-up trip lever drain like this: My tub is clogged; the water drains but very slowly. I tried to use an auger to clean it out but can't get past the spring. How do I disassemble the pop-up trip lever drain so I can remove the clog?",
+   "fix": "My pop-up sink drain had a similar problem. I finally figured out that the top screws off the stem like the cap of a mushroom. I had to show it who's boss and that I meant business, but it finally unscrewed and I was able to clean the drain. You may also find that if you take the handle out, the spring is clogged with hair (that used to happen to me as well.)",
+   "author": "Duston",
+   "url": "https://diy.stackexchange.com/a/156465",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "topic": "Clogged drains",
+   "question": "My shower drain is clogged. I want to open the drain cover, but I can't get it off (see picture of drain cover) How should this be opened: prying it off or unscrewing it? Regards, UPDATE This words on the cover are: \"florestone madera ca\"",
+   "fix": "If it says \"Florestone Madera CA\" just put something in the holes, pull, and it pops right up. If you want, you can put two dowels or screw drivers with round shanks in the holes and put another long screw driver parallel with the floor across them, as leverage, and turn the drain to break it loose. Just has hair in drain and slows the water draining out.",
+   "author": "John",
+   "url": "https://diy.stackexchange.com/a/156040",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "topic": "Clogged drains",
+   "question": "I had a washing machine engineer out today to look over my machine and help me understand why my clothes smell bad after every wash. He said it is caused by the plumbing under the sink Can you help me understand if this is correct? Here is a photo, the left goes to drain, middle is sink, and right is washing machine.",
+   "fix": "We once had bad-smelling clothes after washing, then discovered that it was caused by the washing machine filter, that wasn't flushing away dirt water properly, but running it back into the machine, causing the bad smell. All we did was clean the wash machine filters, then washed clothes returned to smell properly as washed.",
+   "author": "Renan41",
+   "url": "https://diy.stackexchange.com/a/176679",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "topic": "Clogged drains",
+   "question": "Our shower drain appears to be clogged and is draining slowly. What product can I use to safely clear the drain without damaging our septic system? According to Drano's site (http://www.drano.com/unclog-drain/), they're septic safe but I'm still a little skeptical... -M",
+   "fix": "Our shower and tub get slow every month or so. I get a huge positive result by just rubbing my foot repeatedly over the grate, pulling a bunch of hair out of the drain and up into the shower, which I then discard. In the bath, the grate comes out easily, so I usually just pull it out and remove all the hair that's hanging off it. Then I'll reach into the inner grate below that one, and try to grab any hair that's hanging there and throw it away. It takes around 30 seconds and is amazingly effective for me. If you haven't tried this, do.",
+   "author": "Sean Reifschneider",
+   "url": "https://diy.stackexchange.com/a/3368",
+   "site": "diy.stackexchange.com"
+  }
+ ],
+ "homework": [
+  {
+   "id": "lap10-1",
+   "topic": "Clogged drains",
+   "question": "I have what I think is a standard plumbing set up in my kitchen, with the laundry machine and dishwasher drains merging with the sink evacuation drain. There have been instances of water backing up. To prevent flooding of the kitchen I'm looking to fit the drain with a backwater valve. The specifications on the drain are: Tubular F 409 PP 1 1/2 tubular. Does there exist such backwater valves for this specification? UPDATE #1: Water is backing up due to a common drain problem. When that happens, it doesn't get fixed immediately. In the interim, one needs a fix UPDATE #2: I just spoke with a plumber who said it's trivial to install a check valve.",
+   "fixer_answer": "I would try running your drain through a faucet and see if that helps. If not, you could try moving the sink drain to another area and see if that helps. If it does, then you might be able to clean out the trap as well.",
+   "real_answer": "I have what I think is a standard plumbing set up It appears that you have the dishwasher drain hose plumbed directly to the disposal instead of to an air gap. ALSO you have a washing machine plumbed to a tail piece with a dishwasher stub, Both are not \"standard\". (In the USA) Washing machines pump water at a significant rate and may be overwhelming your 1 1/2\" sink plumbing, 2\" is code for washing machine drains. Adding a check valve is not the correct solution. The first step it to plumb it properly and then if you still have the issue diagnose the problem.",
+   "author": "Alaska Man",
+   "url": "https://diy.stackexchange.com/a/219586",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "id": "lap10-2",
+   "topic": "Clogged drains",
+   "question": "I've been struggling for a few days trying to unclog a bathroom sink that is extremely slow to drain. I tried the following: - Removed and cleaned P trap - Snake: Cheapo ($30) 25ft 1/4\" drum auger with drill attachment. I hit resistance at varying points along the way which I broke through with a few trials until I had the entire snake fed through. I did it a few more times because I still felt areas of resistance, but eventually the snake became kinked and it became useless. - Baking soda/vinegar - Plunging: This brought up a lot of nasty black biofilm, but since using the shop vac I don't get much of this anymore. - 6 HP shop vac in both directions (suck and blow). When in blow mode, it pushes the water through just fine, but when I turn the water back on the clog remains. It does take about 20 seconds of running water until it backs up into the sink, so that tells me the clog is probably far down. I'm not sure what else I can do other than call a plumber. I'd rather not use harsh chemicals. Any ideas?",
+   "fixer_answer": "I got a similar situation on my old house (which has a 3-way switch on each side of the switch box), and I ended up with a 2-gang switch box with a short cable coming from the switch to the light fixture. That worked perfectly for one day, then after another day, it stopped working altogether. I would have thought that the cable was the problem, but it didn't work out too well either. It's also possible that the cable was wrong, or that the light was being turned off by the switch itself. When I removed the light box (in case it was faulty), I noticed there were three wires connected to the switch. I disconnected all three",
+   "real_answer": "I would go rent a snake. Plumber will do the same by using a snake but the charge to rent and doing it your self will be cheaper.",
+   "author": "Nik Patel",
+   "url": "https://diy.stackexchange.com/a/113167",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "id": "lap10-3",
+   "topic": "Clogged drains",
+   "question": "my brother has asked if I can help sort out some plumbing issues, he has a stopcock where the mains water enters the house, conveniently easy access directly under the sink, he has sent me a photo of the setup. The trouble is that the stopcock wont shut off properly, very hard to turn and when it wont go any further there is still water coming through to the taps, so I am planning on replacing the stopcock (I know this should be in another question but if anyone knows a way of fixing it then that would be helpful). As I am planning on replacing it I would like to know what the two items are? that are circled in the photo. If they are not required I'm planing on removing them and tidying up some of the pipe work unless they are required. I may ask a post another question unless it can be answered here, but there does not seem to be much room at the bottom if the stopcock where it connects to the blue plastic water mains pipe, what would be the best method for making the connection to the stopcock",
+   "fixer_answer": "I'd try running a garden hose into the ground and see if it works. If it does, you'll need to consider whether or not it's a PEX fitting. It's a little more difficult to get around plumbing than normal fittings, though. If it doesn't, you might want to consider getting a PEX coupling, which will allow you to attach the plumbing to the existing fitting. You'll probably have to remove the existing fitting if you do that. You could also try to replace the stopcock with a new one. This will require cutting out the old valve, which might take some time.",
+   "real_answer": "There's some funky plumbing going on there to be sure... Of the circled devices, #1 looks like a filter of some sort, but that's a nasty way to align the cartridge in terms of having to replace it. But it also appears to have a seal tag on it, as in something official? You might be able to get an answer from the water company on that one. Circle #2 looks like the pressure regulator valve. It keeps the higher pressure of the utility lines from damaging your internal plumbing and fixtures. If you can shut the water off at the street, you can remove the stem from that main valve and just replace the washer, seat and packing.",
+   "author": "JRaef",
+   "url": "https://diy.stackexchange.com/a/141302",
+   "site": "diy.stackexchange.com"
+  }
+ ]
+}
