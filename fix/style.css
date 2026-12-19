@@ -231,6 +231,14 @@ details summary { cursor: pointer; color: var(--brand-2); margin-top: 8px; }
 .next { margin: 0; padding-left: 1.3em; color: var(--ink-2); }
 .next li { margin-bottom: 4px; }
 .agent-more { margin: 14px 0 0; font-weight: 600; }
+.report { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--ai-bg); }
+.report h4 { margin: 0 0 6px; }
+.report p { margin: 0 0 8px; color: var(--ink-2); }
+.grades { list-style: none; margin: 0; padding: 0; }
+.grades li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.grades li:first-child { border-top: 0; }
+.grade-note { flex-basis: 100%; color: var(--ink-2); font-size: .93rem; }
+section.agent > .report { margin-top: 0; }
 .u-ai { background: var(--ai-bg); color: var(--ai); }
 .ai-tag { display: inline-block; font-style: normal; font-size: .72rem; font-weight: 700; color: var(--ai); background: var(--ai-bg); border-radius: 999px; padding: 1px 8px; vertical-align: middle; text-decoration: none; white-space: nowrap; }
 .caution { background: var(--ai-bg); border-radius: 12px; padding: 12px 14px; color: var(--ink-2); }

@@ -25,6 +25,7 @@
     { "topic": "Carbon monoxide alarm beeping or showing an end-of-life signal", "cat": "house" }
   ],
   "log": [],
+  "checks": [],
   "guides": [],
   "updates": []
 }

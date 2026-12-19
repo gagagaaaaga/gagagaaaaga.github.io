@@ -24,6 +24,7 @@ CATS = {"net", "elec", "plumb", "hvac", "appl", "house"}
 URGENCY = {"now", "soon", "whenever"}
 DIFFICULTY = {"Easy", "Medium", "Pro"}
 RESULTS = {"added", "updated", "skipped"}
+MARKS = {"right", "partly", "wrong", "unsafe"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SUB_RE = re.compile(r"^[A-Za-z0-9_]{2,21}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -181,6 +182,44 @@ def check_update(u, i, ids):
     sources(u.get("sources"), w + ".sources", 1)
 
 
+def check_check(c, i):
+    """One report card: the research agent's grades for Fixer's homework."""
+    w = f"checks[{i}]"
+    if not isinstance(c, dict):
+        err(w, "must be an object")
+        return
+    iso(c.get("date"), w + ".date")
+    if not isinstance(c.get("lap"), int) or c["lap"] < 0:
+        err(w + ".lap", "must be Fixer's lap number")
+    text(c.get("handoff"), w + ".handoff", 40)
+    text(c.get("summary"), w + ".summary", 400)
+    grades = c.get("grades")
+    if not isinstance(grades, list) or not 1 <= len(grades) <= 5:
+        err(w + ".grades", "needs 1 to 5 graded answers")
+        return
+    for j, g in enumerate(grades):
+        gw = f"{w}.grades[{j}]"
+        if not isinstance(g, dict):
+            err(gw, "must be an object")
+            continue
+        extra = set(g) - {"id", "topic", "question", "mark", "note", "url"}
+        if extra:
+            # Never copy Fixer's own answer into the notebook: the site must not show its advice.
+            err(gw, f"unexpected keys {sorted(extra)}; don't include Fixer's answer itself")
+        text(g.get("id"), gw + ".id", 40)
+        text(g.get("topic"), gw + ".topic", 80)
+        text(g.get("question"), gw + ".question", 200)
+        if g.get("mark") not in MARKS:
+            err(gw + ".mark", f"must be one of {sorted(MARKS)}")
+        note = text(g.get("note"), gw + ".note", 400)
+        for rx, what in RED_FLAGS:
+            if isinstance(note, str) and rx.search(note):
+                err(gw + ".note", f"reads like do-it-yourself '{what}'; say to call a pro instead")
+        u = g.get("url")
+        if u is not None and (not isinstance(u, str) or not re.match(r"^https://[^\s\"'<>]+$", u)):
+            err(gw + ".url", "must be a full https:// link (the real answer's page)")
+
+
 def check_log(e, i, ids):
     w = f"log[{i}]"
     if not isinstance(e, dict):
@@ -208,7 +247,7 @@ def main():
     if len(builtin) < 10:
         err("fix/data.js", "couldn't read the built-in guide ids")
 
-    shapes = {"agent": dict, "queue": list, "log": list, "guides": list, "updates": list}
+    shapes = {"agent": dict, "queue": list, "log": list, "checks": list, "guides": list, "updates": list}
     for key, typ in shapes.items():
         if not isinstance(data.get(key), typ):
             err(key, f"must be a {'list' if typ is list else 'object'}")
@@ -229,6 +268,11 @@ def main():
         check_update(u, i, ids)
     for i, e in enumerate(data["log"]):
         check_log(e, i, ids)
+    for i, c in enumerate(data["checks"]):
+        check_check(c, i)
+    laps = [c.get("lap") for c in data["checks"] if isinstance(c, dict)]
+    if len(laps) != len(set(laps)):
+        err("checks", "the same Fixer lap is graded twice")
     dates = [e.get("date") for e in data["log"] if isinstance(e, dict) and isinstance(e.get("date"), str)]
     if dates != sorted(dates):
         err("log", "entries must be in date order, oldest first (add new ones at the end)")
@@ -260,7 +304,8 @@ def report(data=None):
             print(" -", e)
         return 1
     print(f"OK: {len(data['guides'])} learned guides, {len(data['updates'])} updates, "
-          f"{len(data['log'])} study sessions logged, {len(data['queue'])} topics queued.")
+          f"{len(data['log'])} study sessions logged, {len(data['checks'])} report cards for Fixer, "
+          f"{len(data['queue'])} topics queued.")
     return 0
 
 
