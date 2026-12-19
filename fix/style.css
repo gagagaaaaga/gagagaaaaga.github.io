@@ -252,3 +252,4 @@ section.agent > .report { margin-top: 0; }
 .house textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; resize: vertical; }
 
 .foot { padding-top: 12px; padding-bottom: calc(32px + env(safe-area-inset-bottom)); font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); }
+.lesson-help { display: block; margin-top: 4px; font-size: .85rem; font-weight: 600; color: var(--ai); }

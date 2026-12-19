@@ -523,7 +523,7 @@
         <h2>“What people say worked”</h2>
         <p>Each guide has the fixes homeowners report most often in communities like r/HomeNetworking, r/Plumbing and r/hvacadvice, written in plain language, with links straight to real threads and videos about the same problem.</p>
         <h2>The AI agents</h2>
-        <p>The “${AGENT_TITLE}” box shows two agents. <strong>Fixer</strong> is a small home-made AI on the home PC that studies real problems and the answers that fixed them in a loop: each lap it reads new answers, takes an exam, and keeps the new version only if it scores better. The home monitor passes its progress to the box, which never shows Fixer's own advice. Every morning the PC uploads 3 of Fixer's homework answers, and the research agent grades them against trusted sources. The box shows the grades and the right fix, never Fixer's answer.</p>
+        <p>The “${AGENT_TITLE}” box shows two agents. <strong>Fixer</strong> is a small home-made AI on the home PC that studies real problems and the answers that fixed them in a loop: each lap it reads new answers, takes an exam, and keeps the new version only if it scores better. The home monitor passes its progress to the box, which never shows Fixer's own advice. Every morning the PC uploads 3 of Fixer's homework answers, and the research agent grades them against trusted sources. The box shows the grades and the right fix, never Fixer's answer. Fixer also helps the research agent: it searches the real answers it has studied for fixes on the research agent's next topics and passes along the links, and the study log says when Fixer found some of the sources.</p>
         <p>The <strong>research agent</strong> is a scheduled AI agent. Once a day it takes the next problem on its study list, reads the manufacturer's help pages, safety sources and real people's forum threads, and writes a new guide (or adds tips to an existing one) into <code>learned.json</code>. A checker script blocks anything malformed or unsafe, such as telling people to open the electrical panel, before it's published. Every guide it writes lists the sources it read and is labelled <span class="ai-tag">AI-learned</span>.</p>
         <h2>Try the demo</h2>
         <p>Run the monitor with a pretend problem to see what each one looks like:</p>
@@ -599,11 +599,13 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
   function lessonHTML(e) {
     const g = e.guide && GUIDE[e.guide];
     const label = { added: "New guide", updated: "Updated guide", skipped: "Still studying" }[e.result] || "";
+    const helped = Number.isInteger(e.fixer_leads) && e.fixer_leads > 0 ? e.fixer_leads : 0;
     return `
       <li>
         <span class="lesson-meta"><span class="badge ${e.result === "skipped" ? "u-soon" : "u-ai"}">${label}</span> ${fmtDate(e.date)}</span>
         <strong>${esc(e.topic)}</strong>
         ${e.summary ? `<span class="lesson-sum">${esc(e.summary)}</span>` : ""}
+        ${helped ? `<span class="lesson-help">🤖 Fixer found ${helped} of the sources</span>` : ""}
         ${g ? `<a href="#/p/${g.id}">${e.result === "updated" ? "See what it added" : "Read the guide"} →</a>` : ""}
       </li>`;
   }
