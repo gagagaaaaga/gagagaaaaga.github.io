@@ -250,6 +250,27 @@ def load_config():
     return {}
 
 
+def agent_status():
+    """What the AI agent is studying right now, for the website's "AI agent training" box.
+
+    The agent is a separate program (Fixer's study loop) that writes its progress to a small JSON
+    file. netdoctor.json says where: "agent_status": "C:/path/to/status.json". We only read it."""
+    path = load_config().get("agent_status")
+    if not path:
+        return {"available": False}
+    for _ in range(3):  # the agent may be replacing the file at this very moment
+        try:
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+            beat = data.get("beat") or 0
+            # It refreshes "beat" every few seconds. Silence means it was closed or the PC slept.
+            if data.get("state") != "stopped" and time.time() - beat > 180:
+                data["state"] = "stopped"
+            return dict(data, available=True)
+        except (OSError, ValueError, AttributeError, TypeError):
+            time.sleep(0.1)
+    return {"available": False}
+
+
 def gather(config):
     """Run every probe in parallel and return the raw evidence."""
     ip, gw = local_ip(), default_gateway()
@@ -526,6 +547,14 @@ def make_handler(monitor):
                     monitor.run_once()
                 with monitor.lock:
                     body = json.dumps(monitor.status).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if path == "/api/agent":
+                body = json.dumps(agent_status()).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Cache-Control", "no-store")
