@@ -6,7 +6,8 @@
   "scripts": {
     "corpus": "python3 build_corpus.py",
     "embed": "node embed.mjs",
-    "build": "python3 build_corpus.py && node embed.mjs"
+    "build": "python3 build_corpus.py && node embed.mjs",
+    "audio": "python3 make_audio.py"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1"

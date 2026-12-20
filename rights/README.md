@@ -1,6 +1,6 @@
 # know.your.rights.
 
-Live at https://gagagaaaaga.github.io/rights/ once merged.
+Live at https://gagagaaaaga.github.io/rights/.
 
 Ask a question about your rights in plain words ("Can the police search my car?").
 The answer explains what the right means, why Americans have it, and quotes the
@@ -63,6 +63,9 @@ npm install
 python3 build_corpus.py   # needs pdfplumber
 node embed.mjs
 node eval.mjs             # 20 sample questions; checks the expected provision is cited in the top 3
+python3 make_audio.py     # optional: remake the voice walkthrough (needs kokoro-onnx, soundfile, ffmpeg)
 ```
 
 `audio/` has a spoken walkthrough of all of this and its transcript (also on `how-it-works.html`).
+`pipeline/make_audio.py` makes the recording from the transcript with Kokoro, an open-source
+text-to-speech model that runs on your own computer (voice `af_heart`).
