@@ -523,7 +523,7 @@
         <h2>“What people say worked”</h2>
         <p>Each guide has the fixes homeowners report most often in communities like r/HomeNetworking, r/Plumbing and r/hvacadvice, written in plain language, with links straight to real threads and videos about the same problem.</p>
         <h2>The AI agents</h2>
-        <p>The “${AGENT_TITLE}” box shows two agents. <strong>Fixer</strong> is a small home-made AI on the home PC that studies real problems and the answers that fixed them in a loop: each lap it reads new answers, takes an exam, and keeps the new version only if it scores better. The home monitor passes its progress to the box, which never shows Fixer's own advice. Every morning the PC uploads 3 of Fixer's homework answers, and the research agent grades them against trusted sources. The box shows the grades and the right fix, never Fixer's answer. Fixer also helps the research agent: it searches the real answers it has studied for fixes on the research agent's next topics and passes along the links, and the study log says when Fixer found some of the sources.</p>
+        <p>The “${AGENT_TITLE}” box shows two agents. <strong>Fixer</strong> is a small home-made AI on the home PC that studies real problems and the answers that fixed them in a loop: each lap it reads new answers, takes an exam, and keeps the new version only if it scores better. The home monitor passes its progress to the box, which never shows Fixer's own advice. Every morning the PC uploads 3 of Fixer's homework answers, and the research agent grades them against trusted sources. The box shows the grades and the right fix, never Fixer's answer. Each morning Fixer also tells the research agent which real fixes it learned from, and the research agent checks them against trusted sources and passes on the ones that hold up. Fixer also helps the research agent: it searches the real answers it has studied for fixes on the research agent's next topics and passes along the links, and the study log says when Fixer found some of the sources.</p>
         <p>The <strong>research agent</strong> is a scheduled AI agent. Once a day it takes the next problem on its study list, home network and tech problems first, reads the manufacturer's help pages, safety sources and real people's forum threads, and writes a new guide (or adds tips to an existing one) into <code>learned.json</code>. A checker script blocks anything malformed or unsafe, such as telling people to open the electrical panel, before it's published. Every guide it writes lists the sources it read and is labelled <span class="ai-tag">AI-learned</span>.</p>
         <h2>Try the demo</h2>
         <p>Run the monitor with a pretend problem to see what each one looks like:</p>
@@ -630,11 +630,34 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
       ${next.length ? `<h4>Studying next</h4><ol class="next">${next.map((q) => `<li>${esc(q.topic)}</li>`).join("")}</ol>` : ""}`;
   }
 
+  /* Fixer tells the research agent what it learned; the research agent checks each lesson
+     against trusted sources and passes on the ones that hold up (fix/learned.json "fixer_lessons"). */
+  const fixerLessons = () => (agent.data && Array.isArray(agent.data.fixer_lessons) ? agent.data.fixer_lessons.filter((l) => l && l.tip) : []);
+  function taughtHTML(limit, withHead = true) {
+    if (agent.status === "loading") return "";
+    const head = withHead ? `<div class="part-head"><h3>What Fixer taught the research agent</h3></div>` : "";
+    const all = fixerLessons().slice().reverse();
+    const list = limit ? all.slice(0, limit) : all;
+    if (!list.length) return `${head}<p class="muted">Each morning Fixer sends the real fixes it learned from. The research agent checks them against trusted sources, and the ones that hold up appear here.</p>`;
+    return `${head}
+      <ul class="lessons taught">${list.map((l) => {
+        const g = l.guide && GUIDE[l.guide];
+        return `<li>
+          <span class="lesson-meta"><span class="badge u-ai">${esc(l.topic)}</span> Lap ${num(l.lap)} · ${fmtDate(l.date)}</span>
+          <span class="taught-tip">${esc(l.tip)}</span>
+          <span class="taught-links"><a href="${esc(safeUrl(l.url) || "#")}" target="_blank" rel="noopener">Real answer</a>${g ? ` · <a href="#/p/${g.id}">${esc(g.title)} →</a>` : ""}</span>
+        </li>`;
+      }).join("")}</ul>
+      ${limit && all.length > limit ? `<p class="small"><a href="#/agent">All ${all.length} lessons from Fixer →</a></p>` : ""}
+      <p class="muted small">Real fixes Fixer learned from, checked by the research agent. Fixer's own answers never appear here.</p>`;
+  }
+
   function agentBoxHTML() {
     return `
       <section class="agent" aria-labelledby="agent-h">
-        <div class="agent-head"><span class="agent-ico" aria-hidden="true">🤖</span><div><h2 id="agent-h">${AGENT_TITLE}</h2><p>Two AI agents keep learning about things that break at home.</p></div></div>
+        <div class="agent-head"><span class="agent-ico" aria-hidden="true">🤖</span><div><h2 id="agent-h">${AGENT_TITLE}</h2><p>Fixer and the research agent work as one. Fixer learns from real fixes on the home PC and tells the research agent what it learned. The research agent checks it and publishes it here.</p></div></div>
         <div class="agent-part" id="fixer-part">${fixerHTML()}</div>
+        <div class="agent-part">${taughtHTML(3)}</div>
         <div class="agent-part">${researchHTML()}</div>
         <p class="agent-more"><a href="#/agent">See everything they've learned →</a></p>
       </section>`;
@@ -646,10 +669,12 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
     return `
       <p class="crumb"><a href="#/">Home</a> › AI agent</p>
       <h1>🤖 ${AGENT_TITLE}</h1>
-      <p class="lead">Two AI agents keep learning about things that break at home. <strong>Fixer</strong>, a small home-made AI, studies real problems and the answers that fixed them, lap after lap, on the home PC. The <strong>research agent</strong> studies one problem a day in manufacturers' help pages, safety sources and real people's threads, and writes a guide in plain language with its sources listed.</p>
+      <p class="lead">Fixer and the research agent work as one. <strong>Fixer</strong>, a small home-made AI, studies real problems and the answers that fixed them, lap after lap, on the home PC, and tells the research agent what it learned. The <strong>research agent</strong> checks those lessons and Fixer's homework against trusted sources, studies one problem a day in manufacturers' help pages, safety sources and real people's threads, and writes a guide in plain language with its sources listed.</p>
       <section class="agent"><div class="agent-part first" id="fixer-part" data-report="0">${fixerHTML(false)}</div></section>
       <p class="caution">AI-researched guides are labelled <span class="ai-tag">AI-learned</span>. They follow strict safety rules and are checked automatically before they appear, but always read the safety notes, and call a pro if a step involves electricity, gas or anything you're unsure about.</p>
       ${agent.status === "loading" ? `<p class="muted">Loading…</p>` : !d ? `<p class="muted">Couldn't load the agent's notes right now.</p>` : `
+        <h2 class="h">What Fixer taught the research agent</h2>
+        <section class="agent"><div class="agent-part first">${taughtHTML(0, false)}</div></section>
         <h2 class="h">Fixer's report cards</h2>
         ${checks().length ? checks().slice().reverse().map((c) => `<section class="agent">${reportCardHTML(c)}</section>`).join("") : `<p class="muted">None yet. The research agent grades Fixer's homework every morning.</p>`}
         <h2 class="h">Guides the research agent has learned</h2>

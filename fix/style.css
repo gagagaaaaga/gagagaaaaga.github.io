@@ -253,3 +253,5 @@ section.agent > .report { margin-top: 0; }
 
 .foot { padding-top: 12px; padding-bottom: calc(32px + env(safe-area-inset-bottom)); font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); }
 .lesson-help { display: block; margin-top: 4px; font-size: .85rem; font-weight: 600; color: var(--ai); }
+.taught-tip { color: var(--ink); font-size: .96rem; }
+.taught-links { font-size: .9rem; }

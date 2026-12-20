@@ -90,6 +90,23 @@
       ]
     }
   ],
+  "fixer_lessons": [
+    {
+      "date": "2026-12-19",
+      "lap": 34,
+      "topic": "Router and modem problems",
+      "tip": "Set your router to WPA3 Personal or WPA2 Personal with a long, unique Wi-Fi password, and change the router's default admin password too. Hiding the network name only stops casual snoopers.",
+      "url": "https://superuser.com/a/277965"
+    },
+    {
+      "date": "2026-12-19",
+      "lap": 34,
+      "topic": "Router and modem problems",
+      "tip": "For weak Wi-Fi in one room, plug a wireless access point into the router with an Ethernet cable and give it the same secure settings. A wireless extender also works, but it halves the speed.",
+      "url": "https://serverfault.com/a/325300",
+      "guide": "slow-wifi"
+    }
+  ],
   "guides": [
     {
       "id": "sonos-offline",
