@@ -32,19 +32,22 @@
   </div>
 
   <h2>Where the code lives</h2>
+  <p>All of it is in the <a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/tree/main/rights">rights folder on GitHub</a>. Click a file to read it.</p>
   <ul>
-    <li><code>pipeline/build_corpus.py</code>: document processing and chunking (downloads the PDFs, keeps page numbers).</li>
-    <li><code>pipeline/embed.mjs</code>: embeddings and the vector store (<code>data/vectors.bin</code>, <code>data/guide_vectors.bin</code>, <code>data/index.json</code>).</li>
-    <li><code>js/retrieve.js</code>: retrieval and ranking, shared by the website and the test script.</li>
-    <li><code>js/app.js</code>: the chat page, answer cards, citations and the optional Claude answer.</li>
-    <li><code>data/guide.json</code>: the plain-English "what it means" and "why it's your right" explainers.</li>
-    <li><code>pipeline/eval.mjs</code>: asks 20 sample questions and checks each answer cites the right provision.</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/pipeline/build_corpus.py"><code>pipeline/build_corpus.py</code></a>: document processing and chunking (downloads the PDFs, keeps page numbers).</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/pipeline/embed.mjs"><code>pipeline/embed.mjs</code></a>: embeddings and the vector store (<code>data/vectors.bin</code>, <code>data/guide_vectors.bin</code>, <code>data/index.json</code>).</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/js/retrieve.js"><code>js/retrieve.js</code></a>: retrieval and ranking, shared by the website and the test script.</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/js/app.js"><code>js/app.js</code></a>: the chat page, answer cards, citations and the optional Claude answer.</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/data/guide.json"><code>data/guide.json</code></a>: the plain-English "what it means" and "why it's your right" explainers.</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/pipeline/eval.mjs"><code>pipeline/eval.mjs</code></a>: asks 20 sample questions and checks each answer cites the right provision.</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/pipeline/make_audio.py"><code>pipeline/make_audio.py</code></a>: reads the transcript aloud with Kokoro, an open-source voice model, to make the recording above.</li>
   </ul>
   <pre>cd rights/pipeline
 npm install
 python3 build_corpus.py   # download + chunk  -> data/chunks.json
 node embed.mjs            # embed            -> data/vectors.bin, guide_vectors.bin, index.json
-node eval.mjs             # check retrieval on sample questions</pre>
+node eval.mjs             # check retrieval on sample questions
+python3 make_audio.py     # optional: remake the voice recording</pre>
 
   <h2>Transcript</h2>
   <div class="transcript">
