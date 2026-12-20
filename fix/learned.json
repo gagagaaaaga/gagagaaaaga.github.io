@@ -6,36 +6,130 @@
     "started": "2026-12-19"
   },
   "queue": [
-    { "topic": "Windows says “No internet, secured” or “Unidentified network”", "cat": "net" },
-    { "topic": "Modem or gateway light blinking orange, amber or red", "cat": "net" },
-    { "topic": "Two devices with the same IP address (IP address conflict)", "cat": "net" },
-    { "topic": "Fiber box (ONT) shows a red LOS or alarm light", "cat": "net" },
-    { "topic": "Internet drops at the same time every night", "cat": "net" },
-    { "topic": "Game console says NAT type strict or double NAT", "cat": "net" },
-    { "topic": "Phone or TV can't find the Chromecast or AirPlay speaker", "cat": "net" },
-    { "topic": "Phone app can't find devices on the home network (local network permission)", "cat": "net" },
-    { "topic": "Mesh Wi-Fi and the provider's router both handing out addresses (bridge mode)", "cat": "net" },
-    { "topic": "Keep the internet up during a power outage (battery backup for the modem and router)", "cat": "net" },
-    { "topic": "Ethernet cable plugged in but no connection (no link light)", "cat": "net" },
-    { "topic": "Laptop or PC drops Wi-Fi after waking from sleep", "cat": "net" },
-    { "topic": "Phone keeps switching to mobile data at home", "cat": "net" },
-    { "topic": "Security camera works at home but not when viewing away from home", "cat": "net" },
-    { "topic": "Router settings page won't open in the browser", "cat": "net" },
-    { "topic": "Game console can't connect to the internet", "cat": "net" },
-    { "topic": "Moving all your devices to a new router or new Wi-Fi name and password", "cat": "net" },
-    { "topic": "Smart thermostat says no power to the R or C wire", "cat": "hvac" },
-    { "topic": "Main water shut-off valve won't turn off all the way", "cat": "plumb" },
-    { "topic": "Clothes smell bad after washing", "cat": "appl" },
-    { "topic": "GFCI outlet won't reset", "cat": "elec" },
-    { "topic": "Breaker trips when the microwave or space heater runs", "cat": "elec" },
-    { "topic": "Gas water heater status light blinking an error code", "cat": "plumb" },
-    { "topic": "Toilet refills by itself every few hours (phantom flush)", "cat": "plumb" },
-    { "topic": "Furnace lights, then shuts off after a few seconds", "cat": "hvac" },
-    { "topic": "Front-load washer shows a drain or unbalanced error code", "cat": "appl" },
-    { "topic": "Refrigerator ice maker stopped making ice", "cat": "appl" },
-    { "topic": "Carbon monoxide alarm beeping or showing an end-of-life signal", "cat": "house" },
-    { "topic": "Sink or toilet gurgles when another drain runs (blocked vent)", "cat": "plumb" },
-    { "topic": "Dishwasher water comes up in the kitchen sink", "cat": "appl" }
+    {
+      "topic": "Modem or gateway light blinking orange, amber or red",
+      "cat": "net"
+    },
+    {
+      "topic": "Two devices with the same IP address (IP address conflict)",
+      "cat": "net"
+    },
+    {
+      "topic": "Fiber box (ONT) shows a red LOS or alarm light",
+      "cat": "net"
+    },
+    {
+      "topic": "Internet drops at the same time every night",
+      "cat": "net"
+    },
+    {
+      "topic": "Game console says NAT type strict or double NAT",
+      "cat": "net"
+    },
+    {
+      "topic": "Phone or TV can't find the Chromecast or AirPlay speaker",
+      "cat": "net"
+    },
+    {
+      "topic": "Phone app can't find devices on the home network (local network permission)",
+      "cat": "net"
+    },
+    {
+      "topic": "Mesh Wi-Fi and the provider's router both handing out addresses (bridge mode)",
+      "cat": "net"
+    },
+    {
+      "topic": "Keep the internet up during a power outage (battery backup for the modem and router)",
+      "cat": "net"
+    },
+    {
+      "topic": "Ethernet cable plugged in but no connection (no link light)",
+      "cat": "net"
+    },
+    {
+      "topic": "Laptop or PC drops Wi-Fi after waking from sleep",
+      "cat": "net"
+    },
+    {
+      "topic": "Phone keeps switching to mobile data at home",
+      "cat": "net"
+    },
+    {
+      "topic": "Security camera works at home but not when viewing away from home",
+      "cat": "net"
+    },
+    {
+      "topic": "Router settings page won't open in the browser",
+      "cat": "net"
+    },
+    {
+      "topic": "Game console can't connect to the internet",
+      "cat": "net"
+    },
+    {
+      "topic": "Moving all your devices to a new router or new Wi-Fi name and password",
+      "cat": "net"
+    },
+    {
+      "topic": "VPN app turned on and now the internet or home devices stop working",
+      "cat": "net"
+    },
+    {
+      "topic": "Fake virus warning pop-up on a computer at home",
+      "cat": "net"
+    },
+    {
+      "topic": "Smart thermostat says no power to the R or C wire",
+      "cat": "hvac"
+    },
+    {
+      "topic": "Main water shut-off valve won't turn off all the way",
+      "cat": "plumb"
+    },
+    {
+      "topic": "Clothes smell bad after washing",
+      "cat": "appl"
+    },
+    {
+      "topic": "GFCI outlet won't reset",
+      "cat": "elec"
+    },
+    {
+      "topic": "Breaker trips when the microwave or space heater runs",
+      "cat": "elec"
+    },
+    {
+      "topic": "Gas water heater status light blinking an error code",
+      "cat": "plumb"
+    },
+    {
+      "topic": "Toilet refills by itself every few hours (phantom flush)",
+      "cat": "plumb"
+    },
+    {
+      "topic": "Furnace lights, then shuts off after a few seconds",
+      "cat": "hvac"
+    },
+    {
+      "topic": "Front-load washer shows a drain or unbalanced error code",
+      "cat": "appl"
+    },
+    {
+      "topic": "Refrigerator ice maker stopped making ice",
+      "cat": "appl"
+    },
+    {
+      "topic": "Carbon monoxide alarm beeping or showing an end-of-life signal",
+      "cat": "house"
+    },
+    {
+      "topic": "Sink or toilet gurgles when another drain runs (blocked vent)",
+      "cat": "plumb"
+    },
+    {
+      "topic": "Dishwasher water comes up in the kitchen sink",
+      "cat": "appl"
+    }
   ],
   "log": [
     {
@@ -54,6 +148,15 @@
       "result": "added",
       "guide": "sink-backs-up-washer",
       "summary": "A washer pumps out 10 to 17 gallons a minute, so a partly clogged or 1½-inch shared kitchen drain overflows; clear and snake the line first, and a check valve is not the fix."
+    },
+    {
+      "date": "2026-12-20",
+      "topic": "Windows says “No internet, secured” or “Unidentified network”",
+      "from": "queue",
+      "fixer_leads": 1,
+      "result": "added",
+      "guide": "windows-no-internet",
+      "summary": "When only one Windows PC shows “No internet, secured”, a VPN app is a common cause, and a 169.254 address means the PC never got an address from the router."
     }
   ],
   "checks": [
@@ -86,6 +189,38 @@
           "mark": "unsafe",
           "note": "Shut the water off at the outside stop tap and open a cold tap to drain the pipes before working on the inside stopcock; often only its washer needs replacing. Keep the pressure-reducing valve, ask the water company about the sealed filter, and use an approved plumber if the valve is cracked.",
           "url": "https://diy.stackexchange.com/a/141302"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "lap": 34,
+      "handoff": "2026-12-19T08:56:44-08:00",
+      "summary": "Fixer got 0 of 3 right. Two answers didn't answer the question asked, and the malware answer only watched the bad programs instead of removing them. It should study home router settings (access points, schedules) and malware cleanup, and stay on the question asked.",
+      "grades": [
+        {
+          "id": "lap34-1",
+          "topic": "Router and modem problems",
+          "question": "Which second router can turn its Wi-Fi off on a schedule at night?",
+          "mark": "wrong",
+          "note": "Many routers have a built-in Wi-Fi schedule (on TP-Link it's under Advanced, Wireless, Wireless Schedule), so check the router's settings or manual for that feature before buying. Some routers can also get it from open-source firmware.",
+          "url": "https://superuser.com/a/569602"
+        },
+        {
+          "id": "lap34-2",
+          "topic": "Router and modem problems",
+          "question": "An old Windows XP laptop keeps showing fake antivirus pop-ups and running bad programs. How do you clean it?",
+          "mark": "partly",
+          "note": "Keep it offline, then scan and remove the malware with a trusted tool such as Microsoft Safety Scanner or a well-known antivirus. Never pay a pop-up, and since XP gets no security updates, plan to replace it or its operating system.",
+          "url": "https://superuser.com/a/174486"
+        },
+        {
+          "id": "lap34-3",
+          "topic": "Router and modem problems",
+          "question": "Why is it bad to give a second router (used as an access point) an address ending in .255?",
+          "mark": "wrong",
+          "note": "On a normal home network the last address (.255) is the broadcast address that reaches every device, so no device should use it. Give the access point a free address inside the network, outside the main router's DHCP range.",
+          "url": "https://superuser.com/a/861051"
         }
       ]
     }
@@ -322,6 +457,120 @@
         {
           "title": "Washer drain problem (Fine Homebuilding forum discussion)",
           "url": "https://finehomebuilding.com/forum/washer-drain-problem"
+        }
+      ]
+    },
+    {
+      "id": "windows-no-internet",
+      "cat": "net",
+      "icon": "💻",
+      "title": "Windows says “No internet, secured” or “Unidentified network”",
+      "summary": "Your Windows PC shows it's connected (with a little globe or yellow triangle) but nothing loads, while other devices on the same Wi-Fi work.",
+      "urgency": "soon",
+      "difficulty": "Easy",
+      "time": "10–30 min",
+      "aliases": [
+        "no internet secured",
+        "unidentified network",
+        "connected no internet",
+        "yellow triangle wifi",
+        "globe icon no internet",
+        "169.254",
+        "no dhcp server",
+        "limited connectivity",
+        "laptop wifi no internet",
+        "ethernet no internet windows"
+      ],
+      "safety": [
+        "Before a network reset, write down your Wi-Fi password and save your work: the PC restarts and forgets saved networks.",
+        "Only download drivers from your PC maker's or Microsoft's website, never from pop-up ads or 'driver updater' sites."
+      ],
+      "checks": [
+        "Do other phones or computers work on the same Wi-Fi? If not, the problem is the internet or router, not this PC.",
+        "Is Airplane mode off?",
+        "Is a VPN app turned on? Turn it off and try again.",
+        "If both a 2.4 GHz and a 5 GHz network show up, try the other one."
+      ],
+      "steps": [
+        [
+          "Restart the PC",
+          "Use Start, Power, Restart (not just closing the lid). This alone clears a lot of stuck connections."
+        ],
+        [
+          "Turn off the VPN or proxy",
+          "Quit or pause any VPN app. Then open Settings, Network & internet, Proxy and make sure manual proxy is off. If the VPN was the cause, uninstalling it may be the only lasting fix."
+        ],
+        [
+          "Forget the network and rejoin",
+          "Settings, Network & internet, Wi-Fi, Manage known networks. Pick your network, choose Forget, then connect again and type the password."
+        ],
+        [
+          "Run the network troubleshooter",
+          "Windows 11: open the Get Help app and run the Network and Internet troubleshooter. It fixes some settings by itself."
+        ],
+        [
+          "Restart the modem and router",
+          "Unplug the router, then the modem. Wait 30 seconds, plug in the modem, wait for its lights to settle, then plug in the router and wait a few minutes."
+        ],
+        [
+          "Reset the connection with commands",
+          "Search for Command Prompt, choose Run as administrator, and type these one at a time: netsh winsock reset, netsh int ip reset, ipconfig /release, ipconfig /renew, ipconfig /flushdns. Then restart."
+        ],
+        [
+          "Check for a 169.254 address",
+          "In Command Prompt type ipconfig. If the PC's IPv4 address starts with 169.254, it couldn't get an address from the router. Check the cable and its lights, restart the router, and make sure the router's DHCP (the setting that hands out addresses) is on."
+        ],
+        [
+          "Update or reinstall the network driver",
+          "Download the newest network driver from your PC maker's site first, to a USB drive if you can. Then in Device Manager, Network adapters, uninstall the adapter and restart: Windows reinstalls it."
+        ],
+        [
+          "Use Network reset as a last resort",
+          "Windows 11: Settings, Network & internet, Advanced network settings, Network reset, Reset now. Windows 10: Settings, Network & Internet, Status, Network reset. You'll need to rejoin Wi-Fi and reinstall any VPN afterward."
+        ]
+      ],
+      "tips": [
+        "When only one PC says “No internet, secured”, people often find a VPN app is the cause, and uninstalling it brings the internet back.",
+        "A newer network driver from the PC maker's site has fixed it for people even when Windows Update said the driver was up to date.",
+        "If the PC works on a phone hotspot but not on home Wi-Fi, look at the router side: restart it and check that it's handing out addresses.",
+        "An address starting with 169.254 means the PC never got an address from the router, so focus on the cable, the Wi-Fi connection or the router, not on websites or DNS.",
+        "If changing the DNS server to a public one helps, the PC was fine and the provider's DNS was the problem."
+      ],
+      "pro": [
+        "Every device in the house has no internet and restarting the modem doesn't help: call your internet provider.",
+        "The network adapter is missing from Device Manager or shows an error after reinstalling the driver: the adapter may be failing and need a repair shop.",
+        "It started with fake virus warnings or pop-ups: get the PC checked for malware."
+      ],
+      "subs": [
+        "techsupport",
+        "WindowsHelp"
+      ],
+      "q": "windows no internet secured fix",
+      "added": "2026-12-20",
+      "sources": [
+        {
+          "title": "Fix Wi-Fi connection issues in Windows (Microsoft Support)",
+          "url": "https://support.microsoft.com/help/10741"
+        },
+        {
+          "title": "How to use automatic TCP/IP addressing without a DHCP server (Microsoft Support)",
+          "url": "https://support.microsoft.com/kb/220874"
+        },
+        {
+          "title": "How To Fix The No Internet, Secured Error On Windows (SlashGear)",
+          "url": "https://www.slashgear.com/1610754/how-to-fix-no-internet-secured-error-windows-guide"
+        },
+        {
+          "title": "PC connects to wifi but shows no internet (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/answers/a/12428303"
+        },
+        {
+          "title": "windows 10 no internet secured error message (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/en-us/answers/questions/4249147/windows-10-no-internet-secured-error-message"
+        },
+        {
+          "title": "Network connection lost until the adapter driver was updated (Super User, from Fixer's leads)",
+          "url": "https://superuser.com/a/938776"
         }
       ]
     }
