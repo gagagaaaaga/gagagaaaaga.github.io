@@ -1,72 +1,76 @@
 {
  "note": "Written by Fixer, a small experimental home-made AI. Its homework answers can be wrong or unsafe. They are for grading only, never advice.",
- "created": "2026-12-19T08:56:44-08:00",
- "lap": 34,
- "topic": "Router and modem problems",
+ "created": "2026-12-19T22:38:50-08:00",
+ "lap": 41,
+ "topic": "Battery backups and power cuts",
  "lessons": [
   {
-   "topic": "Router and modem problems",
-   "question": "Like many others I have a WiFi router which all my devices (XBOX, Smartphones, Laptop etc.) use to access the internet. Now I am looking at securing my connection to prevent any unauthorized access. What is the best way to do this? Currently I use WPA2+password.",
-   "fix": "You are quite safe with WPA2 personal, it is not uncrackable but if you select strong and long pass-phrase, you're immune to dictionary attacks. You could also hide your AP's SSID but that would only deter people with little knowledge and no toolset. If you are always connected, the association datagrams will only be exchanged so infrequently that this can be an efficient line of defence nonetheless.",
-   "author": "Alain Pannetier",
-   "url": "https://superuser.com/a/277965",
+   "lap": 41,
+   "topic": "Battery backups and power cuts",
+   "question": "I am not sure if they are the same, but something puzzling just happened. My dell precision workstation 2007 has been fine ever since, with many, many power outages over the years. But there is a time a guy pulled the power cable off, and a few days later the PC no longer boot, with loud whooss fan sound at startup. After testing, everything was fine, only the motherboard died, with apparent fried capacitors. Can anyone please explain? Thank you.",
+   "answer": "PS: for anyone still having this issue, you can fix it by going to chrome://flags and disabling `Calculate window occlusion on Windows`.",
+   "author": "Emad Y",
+   "url": "https://superuser.com/a/1641720",
    "site": "superuser.com"
   },
   {
-   "topic": "Router and modem problems",
-   "question": "The moment I click \"open\" on the .torrent file, my router freezes, and I can't go online...it says \"connecting to ...google...\" on the status bar. And I can't access my router's control panel either! Why does this happen, and is there any way I can download bittorrent?",
-   "fix": "Try lowering the number of connections allowed for your BitTorrent client, as well as previously mentioned lowering of upload speed. Unless you need the protocol encryption part, you can also try setting up QoS on your router, putting BT-packets as the lowest priority. I've had problems with several routers of varying quality (some running dd-wrt or tomato), and this has made things slightly less unbearable.",
-   "author": "fjut",
-   "url": "https://superuser.com/a/51657",
+   "lap": 41,
+   "topic": "Battery backups and power cuts",
+   "question": "I'm going to India and Australia on a business trip in a couple of days and plan to carry only a tablet instead of my trustworthy laptop (which got dunked in the tub by my oldest - don't ask). The adapter states the following: 100-240V~0.65A, 50/60Hz Output 12V===2A Will it be safe to use the adapter in these countries to charge my device, or do I have to buy new ones there? If the latter, what kind? What else should I take along with me? A surge protector?",
+   "answer": "By the looks of it, the adapter will work as long as you have the \"adapter\"! India 230 V 50 Hz Australia 230 V 50 Hz source",
+   "author": "JoshP",
+   "url": "https://superuser.com/a/521744",
    "site": "superuser.com"
   },
   {
-   "topic": "Router and modem problems",
-   "question": "I have a domestic router (BT HUB 5) and I have a few devices connected to it, including a PS4. if I want to monitor the network package coming in and out of the PS4. how can I do it? I have used wireshark on PC, I guess it doesn't have a PS4 or embedded version is it",
-   "fix": "One way would be to set up a shared connection on your PC, and connect your PS4 to your PC instead of the router. Then you can use Wireshark on the interface the PS4 is using to monitor its traffic. This requires that you have at least 2 different network interfaces on your PC that can connect to your router, and at least one of those interfaces is suitable to connect to your PS4.",
-   "author": "Nevin Williams",
-   "url": "https://superuser.com/a/1159411",
+   "lap": 41,
+   "topic": "Battery backups and power cuts",
+   "question": "Chrome offers to restore the last session when it did not shutdown properly (power outage, Chrome crashed, ...). How do I disable that? (Setting or command line switch) I'm using a batch file that starts (among other things) chrome in kiosk mode for a single page on windows startup. Even after power outage etc. it should only launch that page without the ruckus.",
+   "answer": "I know this is old but I thought it would be helpful to others that may come across this. I had this issue and tried the flags settings but that did not help. adding `--incognito` to the command did resolve the issue. chrome.exe --kiosk --incognito some.web.site I tried this in various fashions of crashing Chrome and pulling the power to the PC. In all tests the system would power up and go into kiosk mode without the frown face error message.",
+   "author": "rscrash",
+   "url": "https://superuser.com/a/618972",
    "site": "superuser.com"
   },
   {
-   "topic": "Router and modem problems",
-   "question": "I have a wireless system; however, in my office the signal is week. The internet company will hardwire a connection but I am using my iPad thus needing the wireless. I understand there is a device (router) that will allow short range wireless for this purpose. What is the device?",
-   "fix": "As I understand your question, you're after some sort of wireless point which has only a very short range, presumably to prevent others accessing it. While that is certainly possible it's a really poor way to go about it and would result in extremely low throughput. A far better, and certainly more normal, method would be to use a regular wireless point and simply configure it with appropriate security.",
-   "author": "John Gardeniers",
-   "url": "https://serverfault.com/a/325300",
-   "site": "serverfault.com"
+   "lap": 41,
+   "topic": "Battery backups and power cuts",
+   "question": "I am thinking about getting a powerline network adapter but I have some questions: Why can't they be plugged into surge protectors? In the event of a power surge, will the surge carry through the ethernet and damage my computer? Are there any surge protectors specifically for ethernet?",
+   "answer": "The filtering technology to protect you from a surge blocks the signal the network adapter uses so you must put the adapter before the surge protector. However many surge protectors also offer protection on Ethernet ports. All you need to do is put the Ethernet surge protection between your computer and the adapter.",
+   "author": "Scott Chamberlain",
+   "url": "https://superuser.com/a/585885",
+   "site": "superuser.com"
   }
  ],
  "homework": [
   {
-   "id": "lap34-1",
-   "topic": "Router and modem problems",
-   "question": "I have that Fritz!Box 7390 that has the setting to disable WiFi based on a schedule. So, it's off from 11 PM to 6 AM while we're sleeping. Now, I want to extend the network with another WiFi router. Criteria are: - Gigabit ethernet ports (4 preferred) - 11n WiFi (that could be disabled based on a schedule) - WiFi could be disabled based on a schedule - affordable I looked at the TP-Link TL-WR1043ND (http://www.tp-link.com/resources/simulator/TL-WR1043ND/index.htm) that has - 4 Gigabit ethernet ports ✓ - 11n WiFi ✓ - affordable price ✓ but unfortunately doesn't seem to have - WiFi could be disabled based on a schedule ✗ Are there any competitors that could provide me that feature?",
-   "fixer_answer": "I would recommend you try this: http://www.tasil.org/tasil_router_and_wireless_tutorial/ It is based on the following guide: http://www.tasil.org/tasil_router_and_wireless_tutorial/ And it offers a lot of features.",
-   "real_answer": "Look into routers that can run dd-wrt. You can schedule wifi using cron as documented in this blog post. Looks like TomatoUSB supports this as well. You best bet will be to use an open-source firmware on supported hardware.",
-   "author": "Brad Patton",
-   "url": "https://superuser.com/a/569602",
+   "id": "lap41-1",
+   "topic": "Battery backups and power cuts",
+   "question": "I don't want my laptop's battery to always be at 100% because it lessens battery life, especially when above 25 Celcius, the lowest summer temperature in Israel (currently 30C - 32C). I prefer to keep the battery level between 30% and 50% and use it instead of a backup UPS battery. Is there any software that can do that? If there is no software, can I wait until the battery reaches 100% charge, pull out the power cord and work in battery mode until it reaches 10% so Windows 7 will let me know or will automatically hibernate? Moreover, the battery can protect against brownouts and power outages. Will having the battery with the power cord plugged in degrade battery life faster than unplugged? Would I be better using UPS? Will UPS be cheaper over the long-term compared to a laptop battery? I have Lenovo G560.",
+   "fixer_answer": "The short answer is yes. The longer answer is \"probably\". It depends on what you are doing. For example, if you are running an application (like a browser) that needs to access a shared folder that is located on the same computer as your main computer, then the application might need to access the shared folder for this purpose. If you are running a website and have the ability to access the shared folder from another computer, then the shared folder won't be affected by the process accessing the shared folder. However, if you are running a program that requires a lot of memory usage (like a database server) then the shared folder won't be affected by the",
+   "real_answer": "It is true that keeping it plugged in all the time will usually shorten battery life unless you take measures to control the charging cycle. Manually unplugging it & draining the battery down periodically (e.g., every couple of weeks) can help to extend the life. EDIT 2017-03-06. In the years since the above was written, some things have changed in battery technology. It is no longer recommended to put your battery through a full drain-charge cycle every couple weeks. A \"calibration cycle\" is recommended for some batteries every three months. See more info here. --- END EDIT On my Lenovo ThinkPad I use the ThinkVantage Power Manager to control the charging process. Other manufacturers may provide a similar utility. (If there is a way to do it natively in Win7, I'd like to hear about it.) In ThinkVantage Power Manager, switch to Advanced mode. Click the Battery Tab. Press the Battery Maintenance button. It's pretty self-explanatory - you can adjust the options there to get what you want.",
+   "author": "yosh m",
+   "url": "https://superuser.com/a/310000",
    "site": "superuser.com"
   },
   {
-   "id": "lap34-2",
-   "topic": "Router and modem problems",
-   "question": "My laptop running old WIndows XP is being viciously attacked by sltpfektssd.exe? and others. It appears as a legit pop-up to start an anti-virus program that I have never seen before. Eventually different pop-ups and fake programs start running, so there is a scheduling component. It tries to get on the internet so I have my lap top's wifi turned-off and took it out of my router's setup (reserved IP, allowed mac-addr for the wifi, etc.) If it is allowed to get started off of a reboot or logon, it will constantly block starting any program with a pop-up that it is infected. So you have to quickly bring up the task manager and keep it open to kill unknown processes and processes with legit names - but are bogus (jupdater.exe, jusched.exe, wmiprvse.exe to name a few. Does this sound familiar and does anyone have experience in cleaning this up? I have surfed for some info that has gotten me to the point that I was able to get my Norton to scan, unfortunately, it cannot get its live updates.",
-   "fixer_answer": "I would recommend using Process Monitor or Process Hacker to see what process is trying to start/start. You can then track down the culprit.",
-   "real_answer": "AVG Free was able to find and quarantine the malware. There were several trojan horses and if I continued to use Firefox, they would reappear in a matter of hours. I switched back to the native Internet Explorer with AVG Free keeping vigilance over my laptop. I have since disabled Synoptics. The laptop has regained its speed and is virus free.",
-   "author": "mobibob",
-   "url": "https://superuser.com/a/174486",
-   "site": "superuser.com"
+   "id": "lap41-2",
+   "topic": "Battery backups and power cuts",
+   "question": "I have a main panel and a critical loads sub-panel fed by a PV inverter + battery backup. I need to avoid overloading the normal capacity in the critical loads panel (50A), and I'm already at a comfortable max on that for normal use. However I'd like to be able to run my garage door opener off of that panel selectively, so that I don't have any concerns about tripping the breaker backfeeding that sub-panel, but also be able to easily switch over to backup temporarily to still run the garage door opener during an extended outage. Is there a standard/easy way to accomplish this? I suppose I could use something like the Square D QO1DM10030TRBR 30-Amp Generator Main Breaker Outdoor Manual Transfer Switch (and just remove the generator twist-lock receptacle from the bottom and instead feed directly from the critical loads sub-panel), but I wanted to see if there was a better way of accomplishing the same thing. Edit: In an ideal world there'd be a way to a setup a \"transfer switch\" like this without require breakers in both the panels and in the switch itself.",
+   "fixer_answer": "The short answer is NO. The main panel has two 120V circuits feeding it. The sub-panel has one 120V circuit feeding it. The other 120V circuit feeds the garage door opener. If you want to power anything else then you need to split the 120V circuits into separate 120V circuits. The EVSEs can only handle 120V, so you'll have to put in a 3-wire charger. You can't have the garage door opener on a dedicated 120V circuit unless you buy a GFCI receptacle for it.",
+   "real_answer": "You have to switch the neutral in your application. Fortunately your garage door load is only 120V, so you can use 2-pole interlocks. Now, you're overspending on that particular panel. What you're looking at is a common \"QO\" 8-space panel ($35) + a QO2DTI interlock ($30) + a pricey 100A breaker you don't need ($65) + a common 30A breaker ($16 because QO) + a socket you don't need. You can buy just the components and avoid the expense of socket and large breaker: just a \"QO\" 4-space panel + the QO2DTI interlock and 2 2-pole breakers. Don't leave room for anything else in the panel; it's an oddball 120V switched-neutral panel. An even cheaper way to do this is to bring a receptacle fed from each power source... and right next to that, have an inlet. From the inlet proceed with normal house wiring to the garage door opener (so this section of permanent wiring is isolated from all others). Then have a short 1' extension cord that you plug into the inlet and move to whichever outlet is relevant.",
+   "author": "Harper - Reinstate Monica",
+   "url": "https://diy.stackexchange.com/a/201478",
+   "site": "diy.stackexchange.com"
   },
   {
-   "id": "lap34-3",
-   "topic": "Router and modem problems",
-   "question": "Here is the situation. I recentely got a second wireless router that I connected to my original wireless router via an ethernet cable in order to extend the reach of my wireless network across my house. I learned that I had to disable DHCP and give the router an IP address that would not be assigned to any other device. Because my original router had 192.168.1.254, I chose 192.168.1.255 for the second one. Since I am not much of a network wiz, I was happy to see that it actually worked like a charm. Afterwards, I learned that 192.168.1.255 is actually a bad choice because it is the default broadcast address on a network. The problem is that nowhere can I find a detailed explanation of why it is a bad choice, i.e. what are the practical implications of using it for the other access point? Could you give me specific use cases that exemplify the problems? Thx :)",
-   "fixer_answer": "If you have a wired connection then the only way to get out of that is by disconnecting from the wired network. If you have wireless, then you will need to turn off the wireless connections by turning off the wireless access point. If you have wireless then you may want to set up a repeater and connect wirelessly to the wireless router. You could also just disconnect your wireless router and leave the wired connection enabled.",
-   "real_answer": "I learned that I had to disable DHCP and give the router an IP address that would not be assigned to any other device. The first thing you have realize here is that you have basically configured your 'wireless router' (aka AP) as a wireless bridge. Bridging the Ethernet to Wifi. Your AP does not actually require an valid IP address on your network at all for this functionality. This bridging is purely layer 2, no IP address is required. In this setup the assigned IP is on used to managed the configuration of the AP (SSID,Encryption, etc). In your setup assigning this address is most likely not much of a problem, since after the initial configuration nothing needs to communicate with this device using TCP/IP. I find a detailed explanation of why it is a bad choice Well, the specs say you should not do this, so you shouldn't. Many systems will not even let you do it. If you are able to configure a system this way you will get unusual results. - Ethernet devices sending to a subnet broadcast address will set the layer 2 destination to be an Ethernet broadcast. Meaning that packets to that address are transmitted to every single system on the network. A switch/bridge will not filter out broadcasts at all. - You may have unusual arp behavior. - The system configured with the broadcast address may reply to actual 'broadcasts' that weren't actually meant for it with unexpected ...",
-   "author": "Zoredache",
-   "url": "https://superuser.com/a/861051",
-   "site": "superuser.com"
+   "id": "lap41-3",
+   "topic": "Battery backups and power cuts",
+   "question": "I have MacBook Air 2017 (8/128). I've been using it since 2019 on an occasional basis, not as a regular machine. The battery backup is pretty good. But recently I noticed from coconutBattery app that the battery capacity has downgraded to 93%. Cycle count of battery is just 33 though. Should I be concerned about it?",
+   "fixer_answer": "The battery is not the issue. The battery is the problem. The battery is the problem. The battery is the problem. The battery is the problem. The battery is the problem. The battery is the problem. The battery is the problem. It is very likely that there are some parts of your computer running at a low charge. In which case the battery is the problem. I would recommend that you get a replacement battery. You can find them online or by visiting this website.",
+   "real_answer": "The battery is already more than 2.5 years old from the manufacture date and even though the machine was used occasionally as you mention in the question, the battery will still degrade over time - just not as fast as with charging and discharging every day. The storage temperature and battery charge also determine how quickly the battery degrades when stored for longer periods of time. This is mentioned on Apple's own website. Do not fully charge or fully discharge your device’s battery — charge it to around 50%. If you store a device when its battery is fully discharged, the battery could fall into a deep discharge state, which renders it incapable of holding a charge. Conversely, if you store it fully charged for an extended period of time, the battery may lose some capacity, leading to shorter battery life. Lastly, I find from personal experience that the design capacity indicator fluctuates with the charge currently in the battery. On my 2018 MacBook Pro, there is about a 2 percent when the battery is nearly full charged vs nearly empty. In conclusion, I would say there is no need to worry about it.",
+   "author": "thejunejaster",
+   "url": "https://apple.stackexchange.com/a/427596",
+   "site": "apple.stackexchange.com"
   }
  ],
  "leads": [
@@ -141,6 +145,224 @@
    "author": "Rinzwind",
    "url": "https://askubuntu.com/a/54585",
    "site": "askubuntu.com"
+  }
+ ],
+ "learned": [
+  {
+   "lap": 41,
+   "topic": "Battery backups and power cuts",
+   "question": "I am not sure if they are the same, but something puzzling just happened. My dell precision workstation 2007 has been fine ever since, with many, many power outages over the years. But there is a time a guy pulled the power cable off, and a few days later the PC no longer boot, with loud whooss fan sound at startup. After testing, everything was fine, only the motherboard died, with apparent fried capacitors. Can anyone please explain? Thank you.",
+   "answer": "PS: for anyone still having this issue, you can fix it by going to chrome://flags and disabling `Calculate window occlusion on Windows`.",
+   "author": "Emad Y",
+   "url": "https://superuser.com/a/1641720",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 41,
+   "topic": "Battery backups and power cuts",
+   "question": "I'm going to India and Australia on a business trip in a couple of days and plan to carry only a tablet instead of my trustworthy laptop (which got dunked in the tub by my oldest - don't ask). The adapter states the following: 100-240V~0.65A, 50/60Hz Output 12V===2A Will it be safe to use the adapter in these countries to charge my device, or do I have to buy new ones there? If the latter, what kind? What else should I take along with me? A surge protector?",
+   "answer": "By the looks of it, the adapter will work as long as you have the \"adapter\"! India 230 V 50 Hz Australia 230 V 50 Hz source",
+   "author": "JoshP",
+   "url": "https://superuser.com/a/521744",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 41,
+   "topic": "Battery backups and power cuts",
+   "question": "Chrome offers to restore the last session when it did not shutdown properly (power outage, Chrome crashed, ...). How do I disable that? (Setting or command line switch) I'm using a batch file that starts (among other things) chrome in kiosk mode for a single page on windows startup. Even after power outage etc. it should only launch that page without the ruckus.",
+   "answer": "I know this is old but I thought it would be helpful to others that may come across this. I had this issue and tried the flags settings but that did not help. adding `--incognito` to the command did resolve the issue. chrome.exe --kiosk --incognito some.web.site I tried this in various fashions of crashing Chrome and pulling the power to the PC. In all tests the system would power up and go into kiosk mode without the frown face error message.",
+   "author": "rscrash",
+   "url": "https://superuser.com/a/618972",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 41,
+   "topic": "Battery backups and power cuts",
+   "question": "I am thinking about getting a powerline network adapter but I have some questions: Why can't they be plugged into surge protectors? In the event of a power surge, will the surge carry through the ethernet and damage my computer? Are there any surge protectors specifically for ethernet?",
+   "answer": "The filtering technology to protect you from a surge blocks the signal the network adapter uses so you must put the adapter before the surge protector. However many surge protectors also offer protection on Ethernet ports. All you need to do is put the Ethernet surge protection between your computer and the adapter.",
+   "author": "Scott Chamberlain",
+   "url": "https://superuser.com/a/585885",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 40,
+   "topic": "Clogged drains",
+   "question": "I think we have a clog of dried soap in our pipes, past the U-bend and down the pipes from upstairs to the drain at ground level. How do I clear them?",
+   "answer": "1. Moving water, preferably hot. If you can get a small flow that doesn't back up then it will dissolve away easily. 2. Environmentally safe degreaser/cleaner, I prefer Simple Green 3. Baking soda and vinegar, it will clean almost any small clog. With something that dissolves easily like soap, the extra air bubbles produced will help getting it clean with less passes as well.",
+   "author": "Jason",
+   "url": "https://diy.stackexchange.com/a/27736",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 40,
+   "topic": "Clogged drains",
+   "question": "My sink connects with my 5 inch cast iron toilet drain in the basement. Figured the clog was either in the P trap or somewhere before the piping reaches the toilet drain. Snaked it a couple times and is still clogged. I'm pretty sure the snake made it to the 5 inch piping....some sludge on it. Just don't get why water is not draining at all",
+   "answer": "It appears that this is 1/2\" (or equivalent metric) copper water pipe. In the US they make a 1/2\" to 1/2\" Push on fitting. This requires only that you cleanly cut the pipe. I prefer to use a rotary pipe cutter (the kind with the adjustable jaw and 3 cutting wheels). Cut the damaged section of pipe out, and using 2 couplings and a length of pipe OR use on coupling and only remove approximatey 1/2\" of length of the pipe. Clean with steel wool, and press on the fitting as per the instructions provided. I've use these push fittings several times over the last 2 years with no failures yet. This solution will require the least experience and the least number (and cost) of tools. Small bonus:It also avoids burning you mother's house down!",
+   "author": "BrownRedHawk",
+   "url": "https://diy.stackexchange.com/a/107716",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 40,
+   "topic": "Clogged drains",
+   "question": "The man that fixed the ceiling over our tub cleaned his tools, pan, buckets in the little tiny bathroom sink. Now the drain is clogged and the area below is too small for my husband to get into. Because it was left empty so long the stuff in the sink has really hardened. My question is - Is there some type of something that I can put in it that 1. won't cause more damage 2. won't cause an explosion 3. won't kill the man who lives in the basement.",
+   "answer": "To follow up Willk's post, you could also try brick acid (hydrochloric acid). The acid will dissolve the calcium sulphate†, and that might break up the glue enough to flush it down. Do not mix lye and brick acid They will combine violently, and potentially cause a lot of damage. If you want to try one and then the other, make sure to wash the first away with copious quantities of water before trying the second. (A sequence may be quite effective though. The lye destroys the glue, and the acid destroys the gypsum). † I'm British. I spell sulphate with ph.",
+   "author": "Martin Bonner supports Monica",
+   "url": "https://diy.stackexchange.com/a/171586",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 40,
+   "topic": "Clogged drains",
+   "question": "I have just replaced dual bathroom sinks and installed new P-traps and faucets. Now I have a smell when using the water in both sinks. Can the P-traps not be properly leveled or installed?",
+   "answer": "The most likely cause would be syphoning, where the flow of water in the waste pipe empties the P-trap. This could be due to too small a diameter pipe and/or lack of vent in the pipework to prevent a vacuum caused by draining water. Did you change any other pipework apart from the P-traps?",
+   "author": "NMF",
+   "url": "https://diy.stackexchange.com/a/153167",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 39,
+   "topic": "Mesh and Wi-Fi range",
+   "question": "For example, my Wi-Fi access point's rated speed is 300 Mbit/s. If I transfer a file between two devices over the same Wi-Fi, will the speed be split or will I have 300 Mbit/s upload on my source and 300 Mbit/s to my receiving device, assuming they are the only ones connected to the Wi-Fi?",
+   "answer": "Very much \"this will be split\", but with additional losses, so you will get significantly less then half the speed! Wi-Fi is half duplex, so a device can only send or receive at one time and needs to switch between the two. Each device connects to the AP or router, and in typical 802.11b/g/n/ac, end devices don’t talk to each other. The router needs to receive the data (half the bandwidth), then transmit it (half the bandwidth), but the bandwidth is further decreased because of acknowledgment packets, but also because of collisions when multiple devices try to communicate simultaneously. (This all, unrealistically assumes that you can actually get 300 megabit/s over a 300 megabit/s channel - outside a lab or Faraday cage you can’t.)",
+   "author": "davidgo",
+   "url": "https://superuser.com/a/1670470",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 39,
+   "topic": "Mesh and Wi-Fi range",
+   "question": "Can we use an Android phone as a Wi-Fi repeater? Imagine situation when you can access a weak Wi-Fi signal from a free hotspot (coffee shop) signal near window, but want to work in the middle of the room. Then we can put the phone on the window sill to spread the signal over the entire home. Is it feasible?",
+   "answer": "The answer is yes, there is an open-source project available that does exactly that. To quote: It is a software designed to help you by-pass Great Firewall of China (GFW). Different from similar softwares, it is designed to run as router instead of running as a client installed on some device. Being router means, you can have one thing (Android mobile phone, for example) running fqrotuer, then other devices can just connect the wireless network created by fqrouter. Blog: fqrouter Source: fqrouter",
+   "author": "t0mm13b",
+   "url": "https://android.stackexchange.com/a/43539",
+   "site": "android.stackexchange.com"
+  },
+  {
+   "lap": 39,
+   "topic": "Mesh and Wi-Fi range",
+   "question": "I have multiple Wi-Fi access points in my house. What's the best practice, should I use the same or different SSIDs? I currently have different SSIDs because I like to know which AP I'm logged in to. But handover takes ages. Would that work better/faster when using just a single SSID? My clients are mostly iPhones and iPads and the APs are non-Apple (AVM Fritz!Box and Digitus).",
+   "answer": "I've changed the setup to use the same SSID for all APs and I observe much faster handover times, at least on my iOS devices. Haven't done yet any tests with Macs though. So far I haven't reduced power levels as @ScunnerDarkly suggested because I'm satisfied with the results right now.",
+   "author": "Ortwin Gentz",
+   "url": "https://apple.stackexchange.com/a/178510",
+   "site": "apple.stackexchange.com"
+  },
+  {
+   "lap": 39,
+   "topic": "Mesh and Wi-Fi range",
+   "question": "I need to set up a repeater to reach to the other end of my house. I'm looking at listings, and I see repeaters that work with the 802.11 N standard, and make no mention of another. My wifi router uses the 802.11 G standard (it's a little old, but it works). Will the repeater that supports wireless N work with the wireless G signal of my router?",
+   "answer": "802.11n-supporting devices are supposed to be backwards-compatible with 802.11g and 802.11b, but it is possible to configure them in ways to refuse to work with older protocols. The default should be that it will support all previous protocols within the same frequency band, however. The main thing you need to make sure of is that it's receiving/re-transmitting on 2.4 GHz band. 802.11n actually supports both 5 GHz and 2.4 GHz band. A device that fully supports the entire spectrum of 802.11n supports both frequency bands. A device that supports only 5 GHz would only be able to retransmit 5 GHz signals, which would be 802.11n or 802.11a. But if it supports 2.4 GHz then it should be able to work with 802.11g.",
+   "author": "allquixotic",
+   "url": "https://superuser.com/a/460041",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 38,
+   "topic": "Network cables",
+   "question": "have a server running Windows Server 2003. There are 2 Gigabit-Network cards on the Motherboard. What would be the best way to plug the network cables, so that the data exchange will be optimised. The server is used mostly for programmers and developers, which means a lot of different files used and users connected at the same time. It is really slow sometimes, if I make a copy of a few documents from the network for example. Thanks for your cleaver advices.",
+   "answer": "Depending on the NIC drivers, you may be able to bind the two interfaces together in a teaming arrangement so that they essentially act as one interface to the server. If one of them fails, or a cable is unplugged, or a port goes down on the switch, etc. then the remaining active NIC will take over and communication can be maintained. When both are active, some drivers will allow both to be used at once which will increase the overall throughput.",
+   "author": "Justin Scott",
+   "url": "https://serverfault.com/a/26664",
+   "site": "serverfault.com"
+  },
+  {
+   "lap": 38,
+   "topic": "Network cables",
+   "question": "I manage a server room with approx 20 rack servers in two racks. I find all kinds of videos and such on how to manage the network cabling. That is fine, but I would like to see how power cables from the servers are managed in a neat fashion.",
+   "answer": "...the same as any other cable? Shortest distance to the side of the rack, strap it down, then shortest distance to the termination point strapped every 3/6/9/12 inches (depending on personal style). Typically you put the power cable (AC) on the opposite side of the rack from data cabling (DC) to avoid interference. Which side is data versus power is decided by where the bulk of your power connectors are. Extra style points for using special-length power cables (so you don't have to make cable loops / bundles to take up slack) This guy did a pretty nice job (except his power and data cables are mixed)",
+   "author": "voretaq7",
+   "url": "https://serverfault.com/a/476578",
+   "site": "serverfault.com"
+  },
+  {
+   "lap": 38,
+   "topic": "Network cables",
+   "question": "I work in network infrastructure documentation at a public university. In discussions with coworkers, I frequently need to refer to devices that connect cables end-to-end. These devices are usually patch panels, so I typically call these devices simply \"patch panels\". However, I need a broader term that includes any device that connects cables in a similar way, such as fiber media converters. What is the standard term for devices that join cables in such a way?",
+   "answer": "The latest ANSI/TIA/EIA-569 Telecommunications Pathways and Spaces standard refers to a \"connection facility.\" You have a connection facility at the WAO (Work Area Outlet), and in the distributor room (the other end of the horizontal cabling) where devices such as switches are cross-connected to the horizontal cabling (patch panel, 110-block, fiber panel, etc.).",
+   "author": "Ron Maupin",
+   "url": "https://networkengineering.stackexchange.com/a/51969",
+   "site": "networkengineering.stackexchange.com"
+  },
+  {
+   "lap": 37,
+   "topic": "TVs and streaming",
+   "question": "Title more or less says the question. I'm thinking about getting netflix, but want to make sure that our connect is fast enough to watch movies streamed. So: what is the bandwidth used by netflix, both for HD and standard movies?",
+   "answer": "The most believable numbers I've found are 1.5Mbps for SD, 3Mbps for DVD quality, 5Mbps for HD quality and 8+ for 1080 on PS3. I don't see Netflix offering official numbers, but playing with Speedtest.net and testing by adding bandwidth eaters like VPN connections until I saw the quality degrade.",
+   "author": "mbb",
+   "url": "https://superuser.com/a/256906",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 37,
+   "topic": "TVs and streaming",
+   "question": "What can I do with DLNA on an android smartphone? I understand it allows wireless streaming media, but beyond that I have trouble finding details. Will DLNA enabled smartphones receive data from servers? Will I be able to hit \"play\" on my smartphone and listen to it on my DLNA enabled stereo?",
+   "answer": "An Android phone with DLNA should be able to both send and receive. My Galaxy S uses an app called AllShare to manage it, and there are others like 2Player in the Market. I'm sure you could stream to your stereo.",
+   "author": "Matthew Read",
+   "url": "https://android.stackexchange.com/a/5485",
+   "site": "android.stackexchange.com"
+  },
+  {
+   "lap": 37,
+   "topic": "TVs and streaming",
+   "question": "I've got a MythTV backend running happily on a headless linux server, and I can control it via mythweb, including downloading and watching recorded programs in windows. My next step is to watch live TV and recorded shows over the network. Is there any software that does this?",
+   "answer": "Well, I've got the mythbox script for XBMC working happily for recorded shows, but with some slight audio stuttering for live TV, which disappears if I rewind a few seconds. Edit: Getting a lot closer and happier using a pre-built Windows frontend.",
+   "author": "pgs",
+   "url": "https://superuser.com/a/5576",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 36,
+   "topic": "Appliances",
+   "question": "I was told to replace the circuit breaker for the dryer I have because it is not giving out enough power. Only problem is, I don't know what to replace it with. It looks very worn from age and I have no idea what to replace it with. Do I need a 30A double pole breaker?",
+   "answer": "Update the panel, it needs it.... An electrician needs to do this. The breaker simply cannot be changed out to a higher rated breaker, the wiring has to support it too. This is what a qualified electrician can do. The electrician can tell you if it is possible for it to be done with your existing wiring.",
+   "author": "Jack",
+   "url": "https://diy.stackexchange.com/a/74896",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 36,
+   "topic": "Appliances",
+   "question": "We have a Samsung RF266 refrigerator that has started on make funny noises. More like fan noise. It has something called to twin cooling technology similar this image. There is evidence of ice buildup inside the refrigerator particularity around vent holes indicated by the red marking in the picture. Also recently we have observed some of the food is starting to go bad. Anything thought on what might be the cause.",
+   "answer": "I've had this issue before with Samsung refrigerators. The sound of the fan is usually it hitting against an ice build-up, which means no air-circulation, which means no cooling. The best solution to try first is to do a complete defrost (unplug the fridge and leave the doors open for 72 hours, removing any ice build-up that you can see/find). This worked for my fridge.",
+   "author": "DCAllison",
+   "url": "https://diy.stackexchange.com/a/125410",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 36,
+   "topic": "Appliances",
+   "question": "Sounds and vibration coming from the sealed ice maker assembly in top left side of freezer. 50 seconds knocking, 10 second pause, knocking resumes. When we unplug refrigerator and plug back in, the knocking stopped for 50 minutes before starting again. When I unplugged and let defrost for 2.5 hours, and then plugged back in, the knocking stopped for 77 minutes before resuming. Repairmen can't get here for 3 weeks. Any ideas?and vibrtion",
+   "answer": "Icemakers work by freezing the ice, then thawing the outside, rotating the ice out of the tray, and eventually dumping it in the bucket. If the ice fails to release from the tray, the gears will make loud gridnging noise until you remove the ice from the tray. Easiest way I've found to do this is to run a hair dryer pointed at the icemaker until the ice releases. Longer term, it seems that something is out of adjustment on your icemaker. You can also shut it off by pushing the bail up.",
+   "author": "gbronner",
+   "url": "https://diy.stackexchange.com/a/170877",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 35,
+   "topic": "Smart home, cameras and doorbells",
+   "question": "I'd like to install a wireless ip camera near the back of my property. It will be several hundred feet into some woods. I plan on using some large directional antennas to help me get the range I need. Is 5ghz or 2.4ghz better at penetrating the trees and leaves?",
+   "answer": "Typically, higher frequencies have better penetration through solid objects, but have shorter range than lower frequencies. I would suggest getting devices that support both, so that you can play with the settings.",
+   "author": "Keltari",
+   "url": "https://superuser.com/a/474218",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 35,
+   "topic": "Smart home, cameras and doorbells",
+   "question": "I can't hear - my doorbell when I'm in my shop - the dryer's mechanical chime when I'm upstairs - the oven's little buzzer when I'm out of the kitchen - which smoke alarm is going off (hearing aids don't have much sense of direction.) How can an RPi Zero listen for a certain sound or frequency, and then trigger some remote notification? By WiFi? SMS? Other RPis with flashing lights and text displays? I want to put one near every audio alarm in the house, to act as a relay.",
+   "answer": "You could probably use noise/sound sensors like this one from sparkfun: SparkFun Sound Detector (just an example) They provide analog and/or digital outputs to trigger some kind of visual notification with the pi zeros. I don't know if they are suitable for all your applications, but things like the door bell should work provided you set the correct threshold.",
+   "author": "Karsten",
+   "url": "https://raspberrypi.stackexchange.com/a/59396",
+   "site": "raspberrypi.stackexchange.com"
+  },
+  {
+   "lap": 35,
+   "topic": "Smart home, cameras and doorbells",
+   "question": "Can a low voltage transformer for a doorbell sit loose (not screwed to anything) inside the main panel or does it have to be affixed somehow? It came with holes but I'd need to drill holes in the panel to attach it, unless I can just wire it and sit it on the bottom of the panel.",
+   "answer": "You won't want to install the transformer inside the panel. Instead you'll install it on the panel. 1. Remove the retaining nut from the threaded fitting on the other side of the transformer (the bit in your hand). 2. Feed the wires and threaded fitting through an appropriately sized knockout in the panel. 3. Thread the wires through the retaining nut, and tighten the nut down on the threaded fitting. 4. Connect the primary wires from the transformer to the proper terminals in the panel. 5. Connect the low voltage wires to the terminals on the secondary side of the transformer.",
+   "author": "Tester101",
+   "url": "https://diy.stackexchange.com/a/86042",
+   "site": "diy.stackexchange.com"
   }
  ]
 }
