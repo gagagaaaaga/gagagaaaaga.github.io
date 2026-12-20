@@ -159,5 +159,5 @@ For an **update** to an existing guide, add to `updates` instead:
 4. Merge it (squash) once the check passes, as your scheduled task's instructions say. If the
    merge is refused, leave the pull request open with a note saying what blocked it.
 
-One report card, Fixer's lessons from one lap, and one topic per session. Keep the session short and stop when the pull
+One report card, up to 4 of Fixer's lessons, and one topic per session. Keep the session short and stop when the pull
 request is merged.
