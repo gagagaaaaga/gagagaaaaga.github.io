@@ -655,7 +655,7 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
   function agentBoxHTML() {
     return `
       <section class="agent" aria-labelledby="agent-h">
-        <div class="agent-head"><span class="agent-ico" aria-hidden="true">🤖</span><div><h2 id="agent-h">${AGENT_TITLE}</h2><p>Fixer and the research agent work as one. Fixer learns from real fixes on the home PC and tells the research agent what it learned. The research agent checks it and publishes it here.</p></div></div>
+        <div class="agent-head"><span class="agent-ico" aria-hidden="true">🤖</span><div><h2 id="agent-h">${AGENT_TITLE}</h2><p>Fixer and the research agent work as one team. Fixer learns from real fixes on the home PC and tells the research agent what it learned. The research agent checks it and publishes it here.</p></div></div>
         <div class="agent-part" id="fixer-part">${fixerHTML()}</div>
         <div class="agent-part">${taughtHTML(3)}</div>
         <div class="agent-part">${researchHTML()}</div>
@@ -669,7 +669,7 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
     return `
       <p class="crumb"><a href="#/">Home</a> › AI agent</p>
       <h1>🤖 ${AGENT_TITLE}</h1>
-      <p class="lead">Fixer and the research agent work as one. <strong>Fixer</strong>, a small home-made AI, studies real problems and the answers that fixed them, lap after lap, on the home PC, and tells the research agent what it learned. The <strong>research agent</strong> checks those lessons and Fixer's homework against trusted sources, studies one problem a day in manufacturers' help pages, safety sources and real people's threads, and writes a guide in plain language with its sources listed.</p>
+      <p class="lead">Fixer and the research agent work as one team, though they're still two separate programs. <strong>Fixer</strong>, a small home-made AI, studies real problems and the answers that fixed them, lap after lap, on the home PC, and tells the research agent what it learned. The <strong>research agent</strong> checks those lessons and Fixer's homework against trusted sources, studies one problem a day in manufacturers' help pages, safety sources and real people's threads, and writes a guide in plain language with its sources listed.</p>
       <section class="agent"><div class="agent-part first" id="fixer-part" data-report="0">${fixerHTML(false)}</div></section>
       <p class="caution">AI-researched guides are labelled <span class="ai-tag">AI-learned</span>. They follow strict safety rules and are checked automatically before they appear, but always read the safety notes, and call a pro if a step involves electricity, gas or anything you're unsure about.</p>
       ${agent.status === "loading" ? `<p class="muted">Loading…</p>` : !d ? `<p class="muted">Couldn't load the agent's notes right now.</p>` : `

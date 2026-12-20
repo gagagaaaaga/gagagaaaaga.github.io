@@ -44,6 +44,8 @@ RED_FLAGS = [
     (re.compile(r"\b(adjust|loosen|unwind|wind|replace) (the )?(torsion )?spring", re.I), "garage door spring work"),
     (re.compile(r"\b(tighten|loosen|disconnect|cut|cap) (the )?gas (line|pipe|fitting)\b", re.I), "gas line work"),
     (re.compile(r"\bwhile (it'?s |it is )?(still )?(on|live|energi[sz]ed|plugged in)\b", re.I), "working on something live"),
+    # Some accepted answers in Fixer's reading suggest acid for clogged drains.
+    (re.compile(r"\b(hydrochloric|muriatic|sulfuric|sulphuric) acid\b", re.I), "using strong acid"),
 ]
 
 errors, warnings = [], []
