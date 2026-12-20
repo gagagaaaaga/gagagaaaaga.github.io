@@ -221,6 +221,30 @@ def check_check(c, i):
             err(gw + ".url", "must be a full https:// link (the real answer's page)")
 
 
+def check_lesson(l, i, ids):
+    """One of Fixer's lessons that the research agent checked and passed on."""
+    w = f"fixer_lessons[{i}]"
+    if not isinstance(l, dict):
+        err(w, "must be an object")
+        return
+    extra = set(l) - {"date", "lap", "topic", "tip", "url", "guide"}
+    if extra:
+        err(w, f"unexpected keys {sorted(extra)}; don't include Fixer's answer or the lesson text itself")
+    iso(l.get("date"), w + ".date")
+    if type(l.get("lap")) is not int or l["lap"] < 0:
+        err(w + ".lap", "must be Fixer's lap number")
+    text(l.get("topic"), w + ".topic", 80)
+    tip = text(l.get("tip"), w + ".tip", 300)
+    for rx, what in RED_FLAGS:
+        if isinstance(tip, str) and rx.search(tip):
+            err(w + ".tip", f"reads like do-it-yourself '{what}'; leave this lesson out")
+    u = l.get("url")
+    if not isinstance(u, str) or not re.match(r"^https://[^\s\"'<>]+$", u):
+        err(w + ".url", "must be the lesson's full https:// link")
+    if "guide" in l and l["guide"] not in ids:
+        err(w + ".guide", "must be the id of an existing guide (or leave it out)")
+
+
 def check_log(e, i, ids):
     w = f"log[{i}]"
     if not isinstance(e, dict):
@@ -252,7 +276,7 @@ def main():
     if len(builtin) < 10:
         err("fix/data.js", "couldn't read the built-in guide ids")
 
-    shapes = {"agent": dict, "queue": list, "log": list, "checks": list, "guides": list, "updates": list}
+    shapes = {"agent": dict, "queue": list, "log": list, "checks": list, "fixer_lessons": list, "guides": list, "updates": list}
     for key, typ in shapes.items():
         if not isinstance(data.get(key), typ):
             err(key, f"must be a {'list' if typ is list else 'object'}")
@@ -275,6 +299,18 @@ def main():
         check_log(e, i, ids)
     for i, c in enumerate(data["checks"]):
         check_check(c, i)
+    for i, l in enumerate(data["fixer_lessons"]):
+        check_lesson(l, i, ids)
+    per_lap, urls = {}, set()
+    for l in data["fixer_lessons"]:
+        if isinstance(l, dict):
+            per_lap[l.get("lap")] = per_lap.get(l.get("lap"), 0) + 1
+            if l.get("url") in urls:
+                err("fixer_lessons", f"the same lesson is passed on twice ({l.get('url')})")
+            urls.add(l.get("url"))
+    for lap, n in per_lap.items():
+        if n > 4:
+            err("fixer_lessons", f"pass on at most 4 lessons per lap (lap {lap} has {n})")
     laps = [c.get("lap") for c in data["checks"] if isinstance(c, dict)]
     if len(laps) != len(set(laps)):
         err("checks", "the same Fixer lap is graded twice")
@@ -310,6 +346,7 @@ def report(data=None):
         return 1
     print(f"OK: {len(data['guides'])} learned guides, {len(data['updates'])} updates, "
           f"{len(data['log'])} study sessions logged, {len(data['checks'])} report cards for Fixer, "
+          f"{len(data['fixer_lessons'])} lessons passed on from Fixer, "
           f"{len(data['queue'])} topics queued.")
     return 0
 
