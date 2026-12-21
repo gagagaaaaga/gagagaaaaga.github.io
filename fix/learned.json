@@ -79,6 +79,14 @@
       "cat": "net"
     },
     {
+      "topic": "Laptop says plugged in, not charging",
+      "cat": "net"
+    },
+    {
+      "topic": "Powerline adapters won't connect or keep dropping",
+      "cat": "net"
+    },
+    {
       "topic": "Smart thermostat says no power to the R or C wire",
       "cat": "hvac"
     },
@@ -157,6 +165,15 @@
       "result": "added",
       "guide": "windows-no-internet",
       "summary": "When only one Windows PC shows “No internet, secured”, a VPN app is a common cause, and a 169.254 address means the PC never got an address from the router."
+    },
+    {
+      "date": "2026-12-21",
+      "topic": "Laptop battery wearing out from being plugged in all the time",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "laptop-battery-plugged-in",
+      "summary": "Most laptop makers have a charge-limit setting (Lenovo Conservation mode, Dell Primarily AC Use, HP Maximize My Battery Health, Mac Charge Limit) that keeps an always-plugged-in battery below full, and heat matters as much as charging."
     }
   ],
   "checks": [
@@ -223,6 +240,38 @@
           "url": "https://superuser.com/a/861051"
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "lap": 41,
+      "handoff": "2026-12-19T22:38:50-08:00",
+      "summary": "Fixer got 0 of 3 right. All three answers were off the question, and one repeated itself. It should study laptop battery care (charge limits, normal wear) and leave home wiring questions to an electrician.",
+      "grades": [
+        {
+          "id": "lap41-1",
+          "topic": "Battery backups and power cuts",
+          "question": "How do you keep a laptop that's always plugged in from sitting at 100% charge and wearing out its battery?",
+          "mark": "wrong",
+          "note": "Turn on the maker's charge-limit setting, such as Conservation mode in Lenovo Vantage, Primarily AC Use in Dell Power Manager, or Maximize My Battery Health on HP business laptops. Keep the laptop cool, and use a real battery backup (UPS) for other gear.",
+          "url": "https://superuser.com/a/310000"
+        },
+        {
+          "id": "lap41-2",
+          "topic": "Battery backups and power cuts",
+          "question": "How can one circuit be switched between a solar battery backup panel and the main panel during an outage?",
+          "mark": "wrong",
+          "note": "This needs a licensed electrician. Moving a circuit between two power sources takes a proper transfer switch or interlock so power can't feed back into the lines, so don't wire it yourself.",
+          "url": "https://diy.stackexchange.com/a/201478"
+        },
+        {
+          "id": "lap41-3",
+          "topic": "Battery backups and power cuts",
+          "question": "Is it a problem that a rarely used MacBook's battery has dropped to 93% capacity after only 33 charge cycles?",
+          "mark": "wrong",
+          "note": "No. Batteries lose a little capacity with age and heat even when rarely used, so 93% is normal and doesn't need a replacement. For long storage, leave it at about half charge in a cool place.",
+          "url": "https://apple.stackexchange.com/a/427596"
+        }
+      ]
     }
   ],
   "fixer_lessons": [
@@ -240,6 +289,13 @@
       "tip": "For weak Wi-Fi in one room, plug a wireless access point into the router with an Ethernet cable and give it the same secure settings. A wireless extender also works, but it halves the speed.",
       "url": "https://serverfault.com/a/325300",
       "guide": "slow-wifi"
+    },
+    {
+      "date": "2026-12-21",
+      "lap": 41,
+      "topic": "Battery backups and power cuts",
+      "tip": "Plug powerline network adapters straight into a wall outlet, not into a power strip or surge protector. Surge strips, especially filtered ones, can block the adapter's signal.",
+      "url": "https://superuser.com/a/585885"
     }
   ],
   "guides": [
@@ -571,6 +627,121 @@
         {
           "title": "Network connection lost until the adapter driver was updated (Super User, from Fixer's leads)",
           "url": "https://superuser.com/a/938776"
+        }
+      ]
+    },
+    {
+      "id": "laptop-battery-plugged-in",
+      "cat": "net",
+      "icon": "🔋",
+      "title": "Laptop battery wearing out from being plugged in all the time",
+      "summary": "Your laptop stays on the charger every day, and now the battery holds less charge, the battery health number keeps dropping, or you want to stop that from happening.",
+      "urgency": "whenever",
+      "difficulty": "Easy",
+      "time": "5–15 min",
+      "aliases": [
+        "laptop always plugged in",
+        "battery health dropping",
+        "limit battery charge 80",
+        "conservation mode",
+        "battery charge limit",
+        "stop charging at 80",
+        "optimized battery charging",
+        "laptop battery wear",
+        "smart charging windows",
+        "primarily ac use",
+        "maximize my battery health",
+        "swollen laptop battery"
+      ],
+      "safety": [
+        "If the laptop case bulges, the trackpad lifts, or the bottom no longer sits flat, the battery may be swollen. Unplug the charger, stop using it, and don't press, puncture or pry on it. Contact the maker or a repair shop about a replacement.",
+        "Use the charger that came with the laptop or one from the maker, not a cheap unbranded one."
+      ],
+      "checks": [
+        "Look for a heart on the Windows battery icon, or 'Charging On Hold' or 'Charged to Limit' on a Mac. That means a charge limit is already on and the battery not going to 100% is normal.",
+        "Is the laptop hot? A laptop on a bed, couch or blanket runs hotter, and heat wears batteries out fastest.",
+        "Does the case bulge or the trackpad feel raised? Stop and see the safety note."
+      ],
+      "steps": [
+        [
+          "Turn on the charge limit (Lenovo)",
+          "Open the Lenovo Vantage app, go to the power or battery settings, and turn on Conservation mode. It stops charging short of full (about 80% or lower, depending on the model) for laptops that stay plugged in."
+        ],
+        [
+          "Turn on the charge limit (Dell)",
+          "Open Dell Power Manager (or the battery section of the My Dell or Dell Optimizer app) and pick Primarily AC Use, or Custom to choose your own start and stop levels."
+        ],
+        [
+          "Turn on the charge limit (HP)",
+          "On many HP business laptops the setting is in the BIOS, called Battery Health Manager. Choose Maximize My Battery Health to cap charging at 80%. Other brands often have a similar setting in their own app or the BIOS; check the maker's support site."
+        ],
+        [
+          "Mac: check the battery settings",
+          "Open System Settings, Battery, then the info button next to Charging or Battery Health. Keep Optimized Battery Charging on. On newer Apple silicon Macs you can also set a Charge Limit between 80% and 100%."
+        ],
+        [
+          "Keep it cool",
+          "Use it on a hard, flat surface so the vents stay clear, and don't leave it in a hot car or in direct sun. Shut it down before putting it in a bag."
+        ],
+        [
+          "Storing it for a while",
+          "If you won't use the laptop for weeks, charge it to about half, shut it down, and keep it somewhere cool. Don't store it empty or at 100%."
+        ],
+        [
+          "Check the battery health",
+          "Windows makers include a battery health check in their app, and on a Mac it's under System Settings, Battery. If it says the battery needs service, plan a replacement through the maker or a repair shop."
+        ]
+      ],
+      "tips": [
+        "People who keep a laptop docked all day say turning on the maker's charge limit (often 80%, or 50 to 60% on some apps) was the simplest fix, and that the laptop then works normally on the charger.",
+        "A battery that stops at 60% or 80% isn't broken. A charge-limit mode is usually on, and turning it off in the same app lets it charge to full before a trip.",
+        "Batteries lose a few percent of capacity in the first years even with few charge cycles. That's normal aging, not a reason to replace the battery.",
+        "Advice online is mixed. You don't need to drain the battery to empty every few weeks; makers now handle that by occasionally charging to full on their own.",
+        "A laptop battery isn't a battery backup for the rest of your gear. Use a small UPS for the modem and router if power cuts are the worry."
+      ],
+      "pro": [
+        "The battery or case is bulging, hot to the touch, or smells odd.",
+        "The battery health check says to replace or service the battery.",
+        "The battery is glued in or hard to reach: have the maker or a repair shop replace it rather than prying it out."
+      ],
+      "subs": [
+        "laptops",
+        "techsupport"
+      ],
+      "q": "laptop always plugged in battery charge limit",
+      "added": "2026-12-21",
+      "sources": [
+        {
+          "title": "About Optimized Battery Charging and Charge Limit on Mac (Apple)",
+          "url": "https://support.apple.com/102338"
+        },
+        {
+          "title": "Conservation mode (Lenovo user guide)",
+          "url": "https://download.lenovo.com/pccbbs/pubs/ip5_pro/html_en/en/intro_battery_mode_conservation.html"
+        },
+        {
+          "title": "How to Improve the Performance of a Dell Laptop Battery (Dell)",
+          "url": "https://www.dell.com/support/kbdoc/en-rw/000123091"
+        },
+        {
+          "title": "HP Battery Health Manager (HP)",
+          "url": "https://support.hp.com/document/c06179452"
+        },
+        {
+          "title": "Use Smart charging in Windows (Microsoft)",
+          "url": "https://support.microsoft.com/windows/use-smart-charging-in-windows-2ac1b4ba-6027-410a-b80e-f6767d867002"
+        },
+        {
+          "title": "Handling swollen Lithium-ion batteries (Dell)",
+          "url": "https://www.dell.com/support/manuals/en-us/dell/swollenbattery"
+        },
+        {
+          "title": "Charging laptop battery to 80% max when plugged in all the time (Eleven Forum)",
+          "url": "https://www.elevenforum.com/t/charging-laptop-battery-to-80-max-when-plugged-in-all-the-time.10114/post-334894"
+        },
+        {
+          "title": "Battery at 100% plugged in vs 40-80% (Tom's Guide forum)",
+          "url": "https://forums.tomsguide.com/threads/battery-at-100-plugged-in-vs-having-it-from-40-80-charging-all-the-time.417485/post-1789990"
         }
       ]
     }
