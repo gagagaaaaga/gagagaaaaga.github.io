@@ -1,8 +1,8 @@
 {
  "note": "Written by Fixer, a small experimental home-made AI. Its homework answers can be wrong or unsafe. They are for grading only, never advice.",
- "created": "2026-12-19T22:38:50-08:00",
- "lap": 41,
- "topic": "Battery backups and power cuts",
+ "created": "2026-12-20T09:24:53-08:00",
+ "lap": 42,
+ "topic": "Router and modem problems",
  "lessons": [
   {
    "lap": 41,
@@ -43,61 +43,37 @@
  ],
  "homework": [
   {
-   "id": "lap41-1",
-   "topic": "Battery backups and power cuts",
-   "question": "I don't want my laptop's battery to always be at 100% because it lessens battery life, especially when above 25 Celcius, the lowest summer temperature in Israel (currently 30C - 32C). I prefer to keep the battery level between 30% and 50% and use it instead of a backup UPS battery. Is there any software that can do that? If there is no software, can I wait until the battery reaches 100% charge, pull out the power cord and work in battery mode until it reaches 10% so Windows 7 will let me know or will automatically hibernate? Moreover, the battery can protect against brownouts and power outages. Will having the battery with the power cord plugged in degrade battery life faster than unplugged? Would I be better using UPS? Will UPS be cheaper over the long-term compared to a laptop battery? I have Lenovo G560.",
-   "fixer_answer": "The short answer is yes. The longer answer is \"probably\". It depends on what you are doing. For example, if you are running an application (like a browser) that needs to access a shared folder that is located on the same computer as your main computer, then the application might need to access the shared folder for this purpose. If you are running a website and have the ability to access the shared folder from another computer, then the shared folder won't be affected by the process accessing the shared folder. However, if you are running a program that requires a lot of memory usage (like a database server) then the shared folder won't be affected by the",
-   "real_answer": "It is true that keeping it plugged in all the time will usually shorten battery life unless you take measures to control the charging cycle. Manually unplugging it & draining the battery down periodically (e.g., every couple of weeks) can help to extend the life. EDIT 2017-03-06. In the years since the above was written, some things have changed in battery technology. It is no longer recommended to put your battery through a full drain-charge cycle every couple weeks. A \"calibration cycle\" is recommended for some batteries every three months. See more info here. --- END EDIT On my Lenovo ThinkPad I use the ThinkVantage Power Manager to control the charging process. Other manufacturers may provide a similar utility. (If there is a way to do it natively in Win7, I'd like to hear about it.) In ThinkVantage Power Manager, switch to Advanced mode. Click the Battery Tab. Press the Battery Maintenance button. It's pretty self-explanatory - you can adjust the options there to get what you want.",
-   "author": "yosh m",
-   "url": "https://superuser.com/a/310000",
+   "id": "lap42-1",
+   "topic": "Router and modem problems",
+   "question": "I have already seen a lot of questions similar to this one, but none of their solutions worked for me. My issue is very similar to this. I bought a new laptop, Lenovo Yoga 15 with Windows 8.1, and have been running VMware with one guest, Ubuntu 14, for a few days with no problem. Then one day after starting it up (out of sleep mode) Windows shows as connected to the VMware network, and the internet does not work. I disabled the adapter it was connected to and everything worked fine again. Next time I started my computer up, it was the same problem, but this time disabling the adapter did not fix it. When I disabled all the adapters Windows shows the \"connections available\" icon, but when I try to connect to my home wifi all it says is \"Can't connect to the network\". I've reset the router, same problem, but I am able to connect to my phone's hotspot wifi network. I've uninstalled VMware, reinstalled it, did a repair, nothing. I've uninstalled and reinstalled all the network adapters under Device Manager, still nothing. Does anyone have a solution for this?",
+   "fixer_answer": "This is a known bug in the latest VMware Workstation 7.0.2 build 1703. It seems that there are some issues with the VMware Workstation 7.0.2 builds that can be fixed by installing the latest version of VMware Workstation 7.0.2 and then patching the older version. This will also affect your existing VMware Workstation Player versions that are installed from the repository and that will cause problems if you upgrade to the latest version.",
+   "real_answer": "Well after struggling a few days with this, somehow a combination of resetting the router and turning off it's password, plus downloading and installing new drivers seemed to do the trick. Note - the VMWare virtual adapters are now completely gone, but I still have a network connection in my vm somehow.",
+   "author": "Niel",
+   "url": "https://superuser.com/a/932539",
    "site": "superuser.com"
   },
   {
-   "id": "lap41-2",
-   "topic": "Battery backups and power cuts",
-   "question": "I have a main panel and a critical loads sub-panel fed by a PV inverter + battery backup. I need to avoid overloading the normal capacity in the critical loads panel (50A), and I'm already at a comfortable max on that for normal use. However I'd like to be able to run my garage door opener off of that panel selectively, so that I don't have any concerns about tripping the breaker backfeeding that sub-panel, but also be able to easily switch over to backup temporarily to still run the garage door opener during an extended outage. Is there a standard/easy way to accomplish this? I suppose I could use something like the Square D QO1DM10030TRBR 30-Amp Generator Main Breaker Outdoor Manual Transfer Switch (and just remove the generator twist-lock receptacle from the bottom and instead feed directly from the critical loads sub-panel), but I wanted to see if there was a better way of accomplishing the same thing. Edit: In an ideal world there'd be a way to a setup a \"transfer switch\" like this without require breakers in both the panels and in the switch itself.",
-   "fixer_answer": "The short answer is NO. The main panel has two 120V circuits feeding it. The sub-panel has one 120V circuit feeding it. The other 120V circuit feeds the garage door opener. If you want to power anything else then you need to split the 120V circuits into separate 120V circuits. The EVSEs can only handle 120V, so you'll have to put in a 3-wire charger. You can't have the garage door opener on a dedicated 120V circuit unless you buy a GFCI receptacle for it.",
-   "real_answer": "You have to switch the neutral in your application. Fortunately your garage door load is only 120V, so you can use 2-pole interlocks. Now, you're overspending on that particular panel. What you're looking at is a common \"QO\" 8-space panel ($35) + a QO2DTI interlock ($30) + a pricey 100A breaker you don't need ($65) + a common 30A breaker ($16 because QO) + a socket you don't need. You can buy just the components and avoid the expense of socket and large breaker: just a \"QO\" 4-space panel + the QO2DTI interlock and 2 2-pole breakers. Don't leave room for anything else in the panel; it's an oddball 120V switched-neutral panel. An even cheaper way to do this is to bring a receptacle fed from each power source... and right next to that, have an inlet. From the inlet proceed with normal house wiring to the garage door opener (so this section of permanent wiring is isolated from all others). Then have a short 1' extension cord that you plug into the inlet and move to whichever outlet is relevant.",
-   "author": "Harper - Reinstate Monica",
-   "url": "https://diy.stackexchange.com/a/201478",
-   "site": "diy.stackexchange.com"
+   "id": "lap42-2",
+   "topic": "Router and modem problems",
+   "question": "Let us say, i have two computers (hosts) A and B. Where A has been assigned an IP address of 192.168.1.10/24 and host B has been assigned an IP address of 192.168.2.11/24. And both of them has been connected to each other over a Ethernet cross-over cable. Now I see that both the computers can't communicate with each other! Ping fails from either sides. I am simulating this using Cisco Packet Tracer. Could someone explain why there is a problem here? Why can't two hosts communicate here? To give more clarity to the question i am adding the visualization. Default gateway address is set to 192.168.1.1 and 192.168.2.1 respectively on host A and host B PS: After seeing lot of answer my fellow community members' response, i would like to make it clear that - I understand placing a router between the 2 hosts would make it work. However I was looking for a technical reason why the networked system with the above mentioned topology fail to work! I was looking at what are all the protocol that are triggered in this scenario for the communication between the hosts A and B and which protocol would fail and for what reason.",
+   "fixer_answer": "It's not that the router is broken. It's just that you're trying to connect two different networks together. The router doesn't know how to route packets across different routers. It knows how to do it by sending packets to a single destination. The router will need to be able to tell the router where to send packets to. This is called a routing table. When the router receives a packet it's configured to send it out. This includes the destination address as well as the source address. If you want to send packets to a specific destination then use the destination address. If the destination address isn't specified then the router will send it out. It",
+   "real_answer": "Well, figured out the problem with this topology - WHY part of the question. When the host A identifies that the destination IP address 192.168.2.2/24 is in a different network (since its own (source) IP address is 192.168.1.2/24). It decides to send the data through the default gateway (DG). Host A has been statically configured to reach DG at 192.168.1.1 (even though it doesn't physically exists). Now host A tries to find the MAC of DG by sending an ARP request (to forward the Ethernet frame). Since there is no DG, there won't be an ARP reply. Hence host A can't even take the first step of forwarding the data to the DG and as a result host A can't reach host B at all in this case.",
+   "author": "Deepak",
+   "url": "https://networkengineering.stackexchange.com/a/49223",
+   "site": "networkengineering.stackexchange.com"
   },
   {
-   "id": "lap41-3",
-   "topic": "Battery backups and power cuts",
-   "question": "I have MacBook Air 2017 (8/128). I've been using it since 2019 on an occasional basis, not as a regular machine. The battery backup is pretty good. But recently I noticed from coconutBattery app that the battery capacity has downgraded to 93%. Cycle count of battery is just 33 though. Should I be concerned about it?",
-   "fixer_answer": "The battery is not the issue. The battery is the problem. The battery is the problem. The battery is the problem. The battery is the problem. The battery is the problem. The battery is the problem. The battery is the problem. It is very likely that there are some parts of your computer running at a low charge. In which case the battery is the problem. I would recommend that you get a replacement battery. You can find them online or by visiting this website.",
-   "real_answer": "The battery is already more than 2.5 years old from the manufacture date and even though the machine was used occasionally as you mention in the question, the battery will still degrade over time - just not as fast as with charging and discharging every day. The storage temperature and battery charge also determine how quickly the battery degrades when stored for longer periods of time. This is mentioned on Apple's own website. Do not fully charge or fully discharge your device’s battery — charge it to around 50%. If you store a device when its battery is fully discharged, the battery could fall into a deep discharge state, which renders it incapable of holding a charge. Conversely, if you store it fully charged for an extended period of time, the battery may lose some capacity, leading to shorter battery life. Lastly, I find from personal experience that the design capacity indicator fluctuates with the charge currently in the battery. On my 2018 MacBook Pro, there is about a 2 percent when the battery is nearly full charged vs nearly empty. In conclusion, I would say there is no need to worry about it.",
-   "author": "thejunejaster",
-   "url": "https://apple.stackexchange.com/a/427596",
-   "site": "apple.stackexchange.com"
+   "id": "lap42-3",
+   "topic": "Router and modem problems",
+   "question": "My PC has a total of 4 NICs, 2 wired Gigabit Ethernet network cards and also 2 wireless network cards. (One Broadcom with proprietary drivers and Ralink with open source software, which works much better than Broadcom.) My cellphone can share its connection wirelessly to my PC, but I also have a wired Internet connection. So I have multiple Internet connections to access the Internet. How can I merge 2 or more connections together and balance them to enjoy one unified Internet experience that it is the sum of all Internet connections connected to it. For example if I have a modem with an Internet connection of 1024kB/s and another one that offers 512kB/s and one small one that offers 128kB/s, after load balancing and merging all connections (Bonding or Teaming), I could download at a speed of 1664kB/s using all 3 Internet connections as one for example. This question has always intrigued me.",
+   "fixer_answer": "This is not possible in Windows 7, but you can do this easily on Linux: 1. Open a terminal (Ctrl+Alt+T) 2. Type `sudo apt-get install btsync` 3. Enter your password and hit enter 4. In the terminal type `dd [link removed] 5. Hit enter 6. Close the terminal and restart your computer 7. Open a new tab (Ctrl+Shift+F) 8. Click Network and Sharing Center 9. Click Change Adapter Settings... 10. Click Change Adapter Settings... 11. Click",
+   "real_answer": "I do something like that at work using Ubuntu 11.04. We run the Shorewall firewall configuration tool, which besides being excellent at its job, provides some rudimentary multiple ISP routing tools which might fit your needs. You can find some docs about it here: http://www.shorewall.net/MultiISP.html What it comes down to though, is you can't use multiple ISPs for a single connection... things aren't that simple. The best you can do is try to direct new connections evenly between the different providers. It is a complex problem. You will probably end up beating your head against the wall (I certainly did) before you are done debugging every problem. So, as other posters have suggested, you might be wise to carefully consider how strong your desire is.",
+   "author": "trognanders",
+   "url": "https://askubuntu.com/a/102373",
+   "site": "askubuntu.com"
   }
  ],
  "leads": [
-  {
-   "for": "Windows says “No internet, secured” or “Unidentified network”",
-   "question": "I'm using an ethernet cord to connect to my internet and it has been working well until Thursday morning when I turned on my laptop (Windows 8) to see a yellow triangle sign in the bottom right hand corner, in front of the ethernet connected symbol. Since then I haven't been able been able to access the internet from my computer. When I hover over it, it says that it is an \"Unidentified network\" and there is \"No internet access\". I've run the Windows 8 troubleshooting and it says that ...",
-   "answer": "It seems you are still having trouble pinpointing the problem. In your situation, I would boot a Knoppix disc and carefully monitor the kernel log (`dmesg`) for any errors about \"eth0\". At best, this would lead to you finding out that the current ethernet adapter has malfunctioned and that there is nothing wrong with your windows. If the network card is fine, on the other hand, then there could be a problem with either your DHCP client or the statically configured IP. A possible error is that your network interface is receiving the same IP as another device in your network, causing it to be invalid. Notably though, previous windows would detect such errors and report them specifically. Another possible error is that some other utility configures some part of the network (or all) ...",
-   "author": "Ярослав Рахматуллин",
-   "url": "https://superuser.com/a/567018",
-   "site": "superuser.com"
-  },
-  {
-   "for": "Windows says “No internet, secured” or “Unidentified network”",
-   "question": "We have a small home network with 2 PCs and an assortment of mobile devices. Recently, the newer of the PCs froze and needed a restart. However, since the reboot, it won't connect to the internet. Mousing over the networking icon on the start bar yields the text \"Unidentified Network. No internet access\". We have tried numerous things. We have restarted the PC and the router numerous times. I have disabled and re-enabled the static IP multiple times and it doesn't work in either case. ...",
-   "answer": "Given that your pc gets a 169.254.x.x address means it cannot receive an IP from the DHCP server. This can have several meanings. 1. The DHCP server is not working properly or it cannot hand out any leases because the range is full. 2. The PC does not make contact with this particular DHCP server. This is likely due to a cable problem. If another DHCP server were to steal the lease, it would not give a 169.254.x.x address but likely a 192.168.1.x or 10.0.x.x address. We have to rule out 2 which is easier to do first. At the back of the computer, where the Network cable is plugged in, the plug itself has 2 diagnostic LEDs. A green and yellow one. They should be active indicating there's a connection to whatever it leads to. If the LEDs are not giving any light, then either the ...",
-   "author": "LPChip",
-   "url": "https://superuser.com/a/1099108",
-   "site": "superuser.com"
-  },
-  {
-   "for": "Windows says “No internet, secured” or “Unidentified network”",
-   "question": "Today I was connected to internet provider, which provides 100 Mbit/s Ethernet. The connection process is very simple. I just plug RJ-45 to my laptop, and everythink has worked. My provider has DHCP, so I got some DNS and other typical stuff automatically. I have one problem. Internet works pretty good for 5 minutes after starting Windows 10. Then I see yellow sign in tray and \"No network access - unidentified network\". Note, that this internet provider is not first for this laptop. ...",
-   "answer": "I was able to fix it. I was using an old driver from Jan. 2013, though Windows Update did not find any new version. I installed this (NetLink® 57xx (x64) - 15.6.0.10), which is from July 2013. After that, the connection is not lost anymore.",
-   "author": "mnkypete",
-   "url": "https://superuser.com/a/938776",
-   "site": "superuser.com"
-  },
   {
    "for": "Modem or gateway light blinking orange, amber or red",
    "question": "I've never had this issue before, but just recently I had to get a new Ethernet cable, because my old one had broken. So I bought a new one, and now when I connect my modem and router to gain Wi-Fi, the power light on my router blinks orange, and I can only connect to the Internet through modem to PC. I tried doing a hard reset onto my router, and still nothing. I also tried going to the router IP (192.168.0.1), and it won't open up the site. This is really frustrating, because I just ...",
@@ -116,11 +92,11 @@
   },
   {
    "for": "Modem or gateway light blinking orange, amber or red",
-   "question": "I am trying to set up internet access with a Linksys WRT54G router (DD-WRT, set as a AP) and a Motorola/Arris SB6121 cable modem which uses WOW!. The problem is that the router can’t connect to the Internet via the cable modem. At the top of the router management page, the router always reports: WAN: disabled The signal lights on the cable modem are all OK (blue) except the last one (internet), which is a blinking orange/yellow. The computer can see the router management page, but not ...",
-   "answer": "If I connect the router directly to the computer, then internet connection works fine, and I can see the modem management page (`192.168.100.1`). In my experience, all cable modems from all cable ISPs are tied to a computer/devices MAC address when initially setup and then need to be reset to allow any new MAC addresses to connect to that modem. Which means, when you state you can connect the cable modem directly to the computer and you can connect it’s because the Motorola/Arris SB6121 modem is tied to that MAC address. So what you need to do is connect to the cable modem and reset it and disconnect the Ethernet cable right away from your system the second you do that. And then when the modem fully resets, go and connect the modem to your Linksys WRT54G router. According to ...",
-   "author": "Giacomo1968",
-   "url": "https://superuser.com/a/964607",
-   "site": "superuser.com"
+   "question": "On the front of my IBM System p5 9133-55A there is an orange exclamation/alert light that is lit, and a green LCD display that shows: 01 N V=F T I tried finding something in the documentation, but could not locate anything. How do I track down what this means?",
+   "answer": "Connect to HMC or ASMI and see what they say. You will get error description there, which may be comprehensible (e.g. a fan died somewhere) or utterly cryptic (\"there's no detailed description for error code XXXXX\"). If it's not something that you can resolve (e.g. \"No AC detected for PSU 1\", resolvable by re-plugging a loose cable), then call support. Anyhow, there is no error code on the LCD display, so it seems that machine is currently happily running. Edit: Decoding of the panel hieroglyphs: `01` -- Function Code 01. Function description: 1. Display the currently selected initial program load (IPL) type (and logical key mode on some system types). 2. Display the currently selected IPL speed override for the next IPL. `N` -- System is booted in normal mode. `V=F` -- Boot ...",
+   "author": "Paweł Brodacki",
+   "url": "https://serverfault.com/a/315312",
+   "site": "serverfault.com"
   },
   {
    "for": "Two devices with the same IP address (IP address conflict)",
@@ -145,9 +121,60 @@
    "author": "Rinzwind",
    "url": "https://askubuntu.com/a/54585",
    "site": "askubuntu.com"
+  },
+  {
+   "for": "Fiber box (ONT) shows a red LOS or alarm light",
+   "question": "The Optical Network Unit (ONU) and the Optical Network Terminal (ONT) GEEPONs can both connect with an Optical Network Terminal (OLT) via fiber cables in order to achieve an Optical Distributed Network. I've read on different forums that both the ONU and ONT are able to achieve this requirement equally, but since they are both manufactured by the same provider, what really differentiates them?",
+   "answer": "ONU is the IEEE term while ONT is the ITU-T term. Both mean the same thing.",
+   "author": "Zac67",
+   "url": "https://networkengineering.stackexchange.com/a/49492",
+   "site": "networkengineering.stackexchange.com"
+  },
+  {
+   "for": "Fiber box (ONT) shows a red LOS or alarm light",
+   "question": "I'm a junior network/sys admin, and I'm stuck (and my seniors aren't sure what to do). I have a VSP 7000 switch which is a core switch. And a 4850 GTS switch which is like access switch. The switches are in different rooms. We believe we have the right patch panels for the fibre, can see the light coming out from an angle. Problem is: - when we connect the fibre on each switch into the transceiver, no link lights come on (aka port is down). It shows an orange box around the port (for ...",
+   "answer": "By default there is no limitation on the status of the ports. They should be administratively enabled by default. Additional thoughts: - Check that the ports are not administratively disabled (show int x/y). - Verify that the SFP on both sides are the same (multimode/singlemode of the same type/wavelength) - Ensure that switch to switch connection is allowed (on port 10 on one side and 49 on the other) disable bpdu-filtering: conf t int eth 10 (or 49 on the other switch) no spanning bpdu-filter enable",
+   "author": "Tom",
+   "url": "https://serverfault.com/a/693458",
+   "site": "serverfault.com"
+  },
+  {
+   "for": "Fiber box (ONT) shows a red LOS or alarm light",
+   "question": "My questions are on the bottom, feel free to skip my debugging story if you're in a hurry. Story I started to check a network spanning tree status. All switches are connected on fiber, through SFP ports with transceivers. By chance, I've stumbled upon a situation that confused me. Let me picture the situation for you guys: I found that a switch was indicating that one of its SFP ports was down. It should be up. I checked the other link counterpart switch, and the corresponding SFP ...",
+   "answer": "For the same fiber, one switch on one end was saying the link was up, and the other switch on the other and was saying the same link was down. That happens when Switch A (Rx) receives a signal from Switch B (Tx), but Switch B (Rx), for whatever reason (bad fiber, bad SFP, dirt/dust, etc.) does not receive a good signal from Switch A (Tx). Switch A would show the link up, but Switch B would show the link down. Does a SFP port LED indicator goes on if the transceiver receives packets? Or when the transceiver receives AND transmits packets? That depends on the switch. Some switches have a solid link light, while others will have both transmit and receive lights that flash as traffic is sent and received, and some switches may have other ways, such as a single light that flashes for ...",
+   "author": "Ron Maupin",
+   "url": "https://networkengineering.stackexchange.com/a/63353",
+   "site": "networkengineering.stackexchange.com"
   }
  ],
  "learned": [
+  {
+   "lap": 42,
+   "topic": "Router and modem problems",
+   "question": "I have a cable modem which is also a wireless router. I have this modem in my bedroom and the signal is strong in there, but when I go to another room of the house, the signal goes weak. Even in some rooms, the signal is so weak that I cannot have a nice connection, so my Internet connects and disconnects every 30 secs. How can I amplify my wireless signal? Should I buy some powerful router? Or there is some wireless amplifier stuffs ?",
+   "answer": "You can use something like this wi-fi booster: http://www.radiolabs.com/products/wireless/wifi-booster.php You just plug it straight into the router in place of the antenna that is currently there. You can also try a wireless repeater: http://www.amazon.com/Blurex-Wireless-N-300Mbps-Repeater-Extender/dp/B0078PY0E2/ref=sr_1_3?ie=UTF8&qid=1343149806&sr=8-3&keywords=wifi+repeater This will take the existing wi-fi connection and extend the usable range of the wireless connection.",
+   "author": "nathpilland",
+   "url": "https://superuser.com/a/453049",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 42,
+   "topic": "Router and modem problems",
+   "question": "I have a program that uses a server's port 1099 but my computer cannot connect (times out). The PC having the trouble is running Windows 7. I have disabled Windows Firewall, the antivirus, and the router has all ports open. Still I cannot connect to the server. I am using telnet 1099 but cannot connect. Meanwhile, other PCs, on another network can connect with no problem. Appreciate any tips for troubleshooting.",
+   "answer": "By default a client should not have any problem connecting to a remote server, regardless of the port. From the sound of things it seems more like a Router or Firewall on your network connection may either be blocking on restricting the connection. I would check your router for any rules or restrictions in place.",
+   "author": "Brent Pabst",
+   "url": "https://serverfault.com/a/414043",
+   "site": "serverfault.com"
+  },
+  {
+   "lap": 42,
+   "topic": "Router and modem problems",
+   "question": "When i bought the internet service from ISP I got a box through which I connect to Internet. It acts also as a wireless AP and I connect my several devices through it. On the other end it connects with the ISP infrastructure through cable technology (box from other ISP connects through DSL). Is this box a router/switch/modem/wirelessAP and how can I tell?",
+   "answer": "It’s all of those. It has all of those functions in one box. There’s not a single term to perfectly identify all the functionality in such a device, but if you tell people you have a “DOCSIS home gateway”, they’ll know it at least has a DOCSIS modem and NAT gateway router functionality, and they’ll probably assume it has the WI-Fi AP functionality and the LAN side switch, since those features are expected of multifunction home gateway routers.",
+   "author": "Spiff",
+   "url": "https://superuser.com/a/1263619",
+   "site": "superuser.com"
+  },
   {
    "lap": 41,
    "topic": "Battery backups and power cuts",
@@ -173,15 +200,6 @@
    "answer": "I know this is old but I thought it would be helpful to others that may come across this. I had this issue and tried the flags settings but that did not help. adding `--incognito` to the command did resolve the issue. chrome.exe --kiosk --incognito some.web.site I tried this in various fashions of crashing Chrome and pulling the power to the PC. In all tests the system would power up and go into kiosk mode without the frown face error message.",
    "author": "rscrash",
    "url": "https://superuser.com/a/618972",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 41,
-   "topic": "Battery backups and power cuts",
-   "question": "I am thinking about getting a powerline network adapter but I have some questions: Why can't they be plugged into surge protectors? In the event of a power surge, will the surge carry through the ethernet and damage my computer? Are there any surge protectors specifically for ethernet?",
-   "answer": "The filtering technology to protect you from a surge blocks the signal the network adapter uses so you must put the adapter before the surge protector. However many surge protectors also offer protection on Ethernet ports. All you need to do is put the Ethernet surge protection between your computer and the adapter.",
-   "author": "Scott Chamberlain",
-   "url": "https://superuser.com/a/585885",
    "site": "superuser.com"
   },
   {
@@ -212,15 +230,6 @@
    "site": "diy.stackexchange.com"
   },
   {
-   "lap": 40,
-   "topic": "Clogged drains",
-   "question": "I have just replaced dual bathroom sinks and installed new P-traps and faucets. Now I have a smell when using the water in both sinks. Can the P-traps not be properly leveled or installed?",
-   "answer": "The most likely cause would be syphoning, where the flow of water in the waste pipe empties the P-trap. This could be due to too small a diameter pipe and/or lack of vent in the pipework to prevent a vacuum caused by draining water. Did you change any other pipework apart from the P-traps?",
-   "author": "NMF",
-   "url": "https://diy.stackexchange.com/a/153167",
-   "site": "diy.stackexchange.com"
-  },
-  {
    "lap": 39,
    "topic": "Mesh and Wi-Fi range",
    "question": "For example, my Wi-Fi access point's rated speed is 300 Mbit/s. If I transfer a file between two devices over the same Wi-Fi, will the speed be split or will I have 300 Mbit/s upload on my source and 300 Mbit/s to my receiving device, assuming they are the only ones connected to the Wi-Fi?",
@@ -246,15 +255,6 @@
    "author": "Ortwin Gentz",
    "url": "https://apple.stackexchange.com/a/178510",
    "site": "apple.stackexchange.com"
-  },
-  {
-   "lap": 39,
-   "topic": "Mesh and Wi-Fi range",
-   "question": "I need to set up a repeater to reach to the other end of my house. I'm looking at listings, and I see repeaters that work with the 802.11 N standard, and make no mention of another. My wifi router uses the 802.11 G standard (it's a little old, but it works). Will the repeater that supports wireless N work with the wireless G signal of my router?",
-   "answer": "802.11n-supporting devices are supposed to be backwards-compatible with 802.11g and 802.11b, but it is possible to configure them in ways to refuse to work with older protocols. The default should be that it will support all previous protocols within the same frequency band, however. The main thing you need to make sure of is that it's receiving/re-transmitting on 2.4 GHz band. 802.11n actually supports both 5 GHz and 2.4 GHz band. A device that fully supports the entire spectrum of 802.11n supports both frequency bands. A device that supports only 5 GHz would only be able to retransmit 5 GHz signals, which would be 802.11n or 802.11a. But if it supports 2.4 GHz then it should be able to work with 802.11g.",
-   "author": "allquixotic",
-   "url": "https://superuser.com/a/460041",
-   "site": "superuser.com"
   },
   {
    "lap": 38,
