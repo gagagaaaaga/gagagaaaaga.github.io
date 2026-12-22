@@ -8,7 +8,8 @@ their document, provision, printed page number, PDF page number and a link.
 
 Output: ../data/chunks.json (read by embed.mjs, then by the website).
 
-Run:  python3 build_corpus.py            (downloads into ./sources/)
+Run:  pip install pdfplumber wordfreq
+      python3 build_corpus.py            (downloads into ./sources/)
 """
 from __future__ import annotations
 
@@ -17,9 +18,13 @@ import json
 import re
 import sys
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 import pdfplumber
+from wordfreq import zipf_frequency
+
+from scan_fixes import FIXES, SPLIT_WORDS
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "sources"
@@ -46,6 +51,7 @@ SOURCES = [
         "file": "STATUTE-78-Pg241.pdf",
         "kind": "statute",
         "first_stat_page": 241,
+        "column_width": 312,
         "page_label": "78 Stat. {n}",
         "start": r"Public Law 88-352",
         "titles": {"I": "Voting Rights", "II": "Public Accommodations", "III": "Desegregation of Public Facilities",
@@ -64,6 +70,7 @@ SOURCES = [
         "file": "STATUTE-79-Pg437.pdf",
         "kind": "statute",
         "first_stat_page": 437,
+        "column_width": 312,
         "page_label": "79 Stat. {n}",
         "start": r"^Public Law 89-110$",
         "stop": r"Approved August 6, 1965",
@@ -77,11 +84,12 @@ SOURCES = [
         "file": "STATUTE-104-Pg327.pdf",
         "kind": "statute",
         "first_stat_page": 327,
+        "column_width": 303,
         "page_label": "104 Stat. {n}",
         "start": r"Public Law 101-336",
         "titles": {"I": "Employment", "II": "Public Services", "III": "Public Accommodations",
                    "IV": "Telecommunications", "V": "Miscellaneous Provisions"},
-        "stop": r"LEGISLATIVE HISTORY",
+        "stop": r"^Approved July 26, 1990|LEGISLATIVE HISTORY",
     },
     {
         "id": "declaration",
@@ -114,12 +122,41 @@ def download(src: dict) -> Path:
 
 
 def clean(text: str) -> str:
+    """Tidy the characters of one line."""
     text = text.replace("\u2018\u2018", "\u201c").replace("\u2019\u2019", "\u201d")
-    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)    # re-join words split across lines
-    text = re.sub(r"\s*\n\s*", " ", text)
     text = re.sub(r"\bS ECTION\b", "SECTION", text)
-    text = re.sub(r"\s{2,}", " ", text)
-    return text.strip()
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def is_word(w: str) -> bool:
+    return zipf_frequency(w.lower(), "en") >= 1.5
+
+
+def line_break(left: str, right: str, scanned: bool) -> tuple[int, str]:
+    """How to join two printed lines: (characters to drop from the left line, separator).
+
+    A word split over two lines is put back together ("free-" + "dom"), while a real
+    hyphen is kept ("labor-" + "management"). The scanner that read the Statutes at Large
+    often lost the hyphen completely ("de" + "fined"), so for scans we also join two
+    fragments when together they make a word and at least one is not a common word itself.
+    """
+    a = re.search(r"([A-Za-z]+)(-?)$", left)
+    b = re.match(r"[A-Za-z]+", right)
+    if not a or not b:
+        return 0, " "
+    x, hyphen, y = a.group(1), a.group(2), b.group(0)
+    if hyphen:
+        if y[0].isupper() and not x.isupper():
+            return 0, ""
+        return (1, "") if is_word(x + y) or not (is_word(x) and is_word(y)) else (0, "")
+    if not scanned or (y[0].isupper() and not x.isupper()):
+        return 0, " "
+    if (x.lower(), y.lower()) in SPLIT_WORDS:
+        return 0, ""
+    rare = min(zipf_frequency(x.lower(), "en"), zipf_frequency(y.lower(), "en"))
+    if is_word(x + y) and rare < 3.3:
+        return 0, ""
+    return 0, " "
 
 
 # ---------------------------------------------------------------- Constitution
@@ -175,11 +212,20 @@ def constitution_sections(path: Path, src: dict):
     note_cur = {}
     for pn, printed, kind, line in constitution_lines(path, src):
         if kind == "note":
+            if printed == "11":
+                continue   # only the signers' names, in small capitals that do not extract
+            # Small capitals in the notes lose all but their first letter.
+            line = re.sub(r"^[\u201c\u2018]+S ?\.? ?(?=\d)", "\u201cSection ", line)
+            line = re.sub(r"^[\u201c\u2018\"]+A( T)?( ?\u2014\.?)?$", "\u201cArticle \u2014", line)
+            if re.fullmatch(r"(?:[A-Z] ?[.,]? ?)+", line):
+                continue
             # Notes are attached to whatever provision is current on that page.
             k = f"notes-p{printed}"
             nc = note_cur.get(k)
             if nc is None:
-                nc = {"label": f"Editor's notes and ratification history (page {printed})",
+                # Pages 29-31 print proposed amendments that did not become part of the Constitution.
+                nc = {"label": "Proposed amendment, not part of the Constitution" if part == "unratified"
+                      else f"Editor's notes and ratification history (page {printed})",
                       "key": k, "kind": "note", "lines": []}
                 note_cur[k] = nc
                 sections.append(nc)
@@ -194,7 +240,7 @@ def constitution_sections(path: Path, src: dict):
             start("Amendments: introduction", "amendments-intro", "text")
         elif line.startswith("PROPOSED AMENDMENTS TO THE CONSTITUTION NOT"):
             part = "unratified"
-            start("Proposed amendments not ratified by the States", "unratified", "text")
+            start("Proposed amendments, not part of the Constitution", "unratified", "text")
 
         m = re.match(r"^ARTICLE \[?([IVX]+)\.?\]?\.?\s*(\d+)?$", line)
         if m and part == "constitution":
@@ -217,6 +263,8 @@ def constitution_sections(path: Path, src: dict):
             roman = [r for r, v in ROMAN.items() if v == int(n)][0]
             start(f"Amendment {roman}, Section {m.group(1)}", f"{base}-sec-{m.group(1)}", "text")
             line = m.group(2)
+        line = line.replace("INWITNESSwhereofWehavehereuntosubscribedourNames", "In witness whereof We have hereunto subscribed our Names")
+        line = line.replace("G . WASHINGTON", "Go. WASHINGTON").replace("Presid . and", "Presidt. and")
         if part == "constitution" and article == "VII" and line.startswith("done in Convention"):
             start("Article VII: signing and attestation", "signers", "text")
         if line.startswith("PROPOSAL AND RATIFICATION"):
@@ -229,23 +277,40 @@ def constitution_sections(path: Path, src: dict):
 
 # ---------------------------------------------------------------- Statutes
 
+def fix_scan(line: str, doc: str, page: int, used: set) -> str:
+    """Correct known misreadings (scan_fixes.py) and "(bX2)" style misread brackets."""
+    for i, (where, wrong, right) in enumerate(FIXES[doc]):
+        if where in (None, page) and wrong in line:
+            line = line.replace(wrong, right)
+            used.add(i)
+    # ")(" was often read as a capital X: 304(bX4) is 304(b)(4), 4.1.7(lXa) is 4.1.7(1)(a).
+    fix = lambda m: m.group(0).replace("(lX", "(1X").replace("X", ")(")
+    line = re.sub(r"\((?:[a-zA-Z0-9]{1,3}X)+[a-zA-Z0-9]{1,4}\)", fix, line)
+    return line
+
+
 def statute_lines(path: Path, src: dict):
     """Keep only the main text column; margin notes on scanned Statutes at Large pages are dropped."""
-    started = False
+    started, used = False, set()
     with pdfplumber.open(path) as pdf:
         for i, page in enumerate(pdf.pages):
             words = page.extract_words(extra_attrs=["size"])
-            # Margin notes ("Equal access.", "42 USC 12101") are printed in 7-8pt type
-            # outside the text column. Find the column from the larger body type, then
-            # keep only whole words inside it.
-            body = sorted([w for w in words if w["size"] >= 8.05], key=lambda w: w["x0"])
+            # Margin notes ("Equal access.", "42 USC 12101") sit just outside the text
+            # column. The column is justified and always the same width, so its right edge
+            # is where most full lines end, and its left edge is one column width back.
+            body = [w for w in words if w["size"] >= 8.05]
             if len(body) < 10:
                 continue
-            xs0 = sorted(w["x0"] for w in body)
-            xs1 = sorted(w["x1"] for w in body)
-            L = xs0[int(len(xs0) * 0.01)]
-            R = xs1[int(len(xs1) * 0.99) - 1]
-            keep = [w for w in words if w["size"] >= 7.6 and w["x0"] >= L - 3 and w["x1"] <= R + 3]
+            ends = {}
+            for w in body:
+                ends.setdefault(round(w["top"] / 6), []).append(w["x1"])
+            votes = Counter(round(max(e) / 3) * 3 for e in ends.values() if len(e) >= 5)
+            R = votes.most_common(1)[0][0]
+            L = R - src["column_width"]
+            # Allow a little slack for crooked scans; a long word that runs over the edge is
+            # still body text when it clearly starts inside the column.
+            keep = [w for w in words if w["size"] >= 7.6 and w["x0"] >= L - 6
+                    and (w["x1"] <= R + 6 or w["x0"] <= R - 10)]
             keep.sort(key=lambda w: (w["top"], w["x0"]))
             rows = []
             for w in keep:
@@ -259,8 +324,8 @@ def statute_lines(path: Path, src: dict):
             if lines and re.search(r"STAT|PUBLIC LA", lines[0]):
                 lines = lines[1:]   # running head
             for line in lines:
-                s = line.strip()
-                if not s:
+                s = fix_scan(line.strip(), src["id"], stat_page, used)
+                if not s or not re.search(r"\w", s):
                     continue
                 if not started:
                     if re.search(src["start"], s):
@@ -268,7 +333,9 @@ def statute_lines(path: Path, src: dict):
                     else:
                         continue
                 if re.search(src["stop"], s):
-                    yield i + 1, src["page_label"].format(n=stat_page), "text", s
+                    unused = [f for k, f in enumerate(FIXES[src["id"]]) if k not in used]
+                    if unused:
+                        raise SystemExit(f"scan_fixes.py entries that match nothing: {unused}")
                     return
                 yield i + 1, src["page_label"].format(n=stat_page), "text", s
 
@@ -279,12 +346,10 @@ def statute_sections(path: Path, src: dict):
     cur = {"label": "Preamble and short title", "key": "intro", "kind": "text", "lines": []}
     sections.append(cur)
     for pn, printed, kind, line in statute_lines(path, src):
-        mt = re.match(r"^\S{0,12}\s?T?\s?I\s?T\s?L\s?E\s+([IVX]+)\s*[-—–]+\s*(.*)$", line)
-        # margin citations such as "42 USC 12111." can sit in front of a section heading
-        ms = re.match(r"^.{0,22}?\bSEC\.\s*(\d+)\.", line)
-        if not ms and src.get("titles"):
-            # OCR sometimes drops "SEC." from an all-caps heading like "102. DISCRIMINATION."
-            ms = re.match(r"^(\d{3,4})\.\s+[A-Z][A-Z ,]{5,}\.", line)
+        mt = re.match(r"^TITLE\s+([IVX]+)\s*[-—–]+\s*(.*)$", line)
+        # A heading inside quotation marks ("SEC. 102. ...) is the text of another law that
+        # this Act is amending, so it stays part of the section that quotes it.
+        ms = re.match(r"^SEC\.\s*(\d+)\.", line)
         if mt:
             title = mt.group(1)
             name = src.get("titles", {}).get(title, mt.group(2).title())
@@ -346,22 +411,31 @@ def declaration_sections(path: Path, src: dict):
 
 def chunk_section(sec: dict):
     """Split one provision into ~CHUNK_CHARS pieces on sentence boundaries, keeping page spans."""
-    pieces = []   # (text, pdf_page, printed_page) per sentence-ish unit
-    for pn, printed, line in sec["lines"]:
-        pieces.append((line, pn, printed))
-    # Join lines into running text while remembering which page each character came from.
+    # Join lines into running text, remembering exactly which page each character is on.
     text, owners = "", []
-    for line, pn, printed in pieces:
-        add = line if not text else ("\n" + line)
-        text += add
-        owners += [(pn, printed)] * len(add)
-    text_clean = clean(text)
-    if not text_clean:
+    for pn, printed, raw in sec["lines"]:
+        line = clean(raw)
+        if not line:
+            continue
+        if text:
+            drop, sep = line_break(text, line, sec.get("scanned", False))
+            if drop:
+                text, owners = text[:-drop], owners[:-drop]
+            line = sep + line
+        text += line
+        owners += [(pn, printed)] * len(line)
+    if not text:
         return []
-    # map clean text positions approximately back to page owners (proportional)
-    ratio = len(owners) / max(1, len(text_clean))
-    sentences = re.split(r"(?<=[.;:])\s+(?=[A-Z\u201c(])", text_clean)
-    chunks, buf, start = [], "", 0
+    sentences = re.split(r"(?<=[.;:])\s+(?=[A-Z\u201c(])", text)
+    # A bare heading such as "SEC. 407." stays with the sentence it introduces.
+    merged = []
+    for s in sentences:
+        if merged and len(merged[-1]) < 40:
+            merged[-1] += " " + s
+        else:
+            merged.append(s)
+    sentences = merged
+    chunks = []
     pos = 0
     spans = []
     for s in sentences:
@@ -374,9 +448,8 @@ def chunk_section(sec: dict):
             size += len(spans[j][2]) + 1
             j += 1
         a, b = spans[i][0], spans[j - 1][1]
-        body = text_clean[a:b]
-        pages = sorted({owners[min(len(owners) - 1, int(k * ratio))] for k in range(a, b, 20)} |
-                       {owners[min(len(owners) - 1, int((b - 1) * ratio))]}, key=lambda x: x[0])
+        body = text[a:b]
+        pages = sorted(set(owners[a:b]), key=lambda x: x[0])
         chunks.append({"text": body, "pages": pages})
         if j >= len(spans):
             break
@@ -399,6 +472,8 @@ def main():
             sections = statute_sections(path, src)
         else:
             sections = declaration_sections(path, src)
+        for sec in sections:
+            sec["scanned"] = src["kind"] == "statute"
         n = 0
         for sec in sections:
             for c in chunk_section(sec):

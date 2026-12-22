@@ -24,7 +24,7 @@
   <h2>The pipeline at a glance</h2>
   <div class="flow">
     <div><b>1. Documents</b>Official PDFs from govinfo.gov and the National Archives transcript.</div>
-    <div><b>2. Processing</b>Text pulled page by page, notes and margins removed, split by Article / Section / Amendment / Title into 632 labeled chunks.</div>
+    <div><b>2. Processing</b>Text pulled page by page, notes and margins removed, split by Article / Section / Amendment / Title into 631 labeled chunks.</div>
     <div><b>3. Embeddings</b>Each chunk becomes 384 numbers with the bge-small-en-v1.5 model.</div>
     <div><b>4. Vector store</b>One file of vectors plus one file of chunk text and page labels, served as static files.</div>
     <div><b>5. Retrieval</b>Your question is embedded in your browser and compared with every chunk (meaning + guide + keywords).</div>
@@ -39,7 +39,9 @@
     <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/js/retrieve.js"><code>js/retrieve.js</code></a>: retrieval and ranking, shared by the website and the test script.</li>
     <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/js/app.js"><code>js/app.js</code></a>: the chat page, answer cards, citations and the optional Claude answer.</li>
     <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/data/guide.json"><code>data/guide.json</code></a>: the plain-English "what it means" and "why it's your right" explainers.</li>
-    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/pipeline/eval.mjs"><code>pipeline/eval.mjs</code></a>: asks 20 sample questions and checks each answer cites the right provision.</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/data/notes.json"><code>data/notes.json</code></a>: notes shown under a quote when that law has since been changed, repealed or limited by a court.</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/pipeline/scan_fixes.py"><code>pipeline/scan_fixes.py</code></a>: corrections for letters the government's scans misread.</li>
+    <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/pipeline/eval.mjs"><code>pipeline/eval.mjs</code></a>: asks 51 sample questions and checks each answer cites the right provision and shows the right explainer.</li>
     <li><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/rights/pipeline/make_audio.py"><code>pipeline/make_audio.py</code></a>: reads the transcript aloud with Kokoro, an open-source voice model, to make the recording above.</li>
   </ul>
   <pre>cd rights/pipeline
@@ -50,6 +52,7 @@ node eval.mjs             # check retrieval on sample questions
 python3 make_audio.py     # optional: remake the voice recording</pre>
 
   <h2>Transcript</h2>
+  <p class="muted small">The recording was made before the latest corrections. There are now 631 chunks (it says 632) and 54 explainers (it says 33).</p>
   <div class="transcript">
       <p>Hi, and welcome to know dot your dot rights dot. In the next few minutes I&#x27;ll explain how this site answers a question like &quot;Can the police search my car?&quot; and how it shows you exactly where the answer comes from. The technique is called R A G, which stands for retrieval augmented generation. I&#x27;ll walk through its four parts as they work in this app: document processing, embeddings, the vector database, and retrieval.</p>
       <p>First, the big idea. A plain chatbot answers from memory, and memory can be wrong. A RAG system works more like a careful student with an open book. Before it answers, it looks up the right pages in trusted documents, and then it builds the answer from those pages, so it can show you its sources. In this app the open book is five official documents: the United States Constitution with all of its amendments, published by the U.S. Government Publishing Office; the Declaration of Independence, from the National Archives; and three landmark civil rights laws, printed in the official Statutes at Large: the Civil Rights Act of 1964, the Voting Rights Act of 1965, and the Americans with Disabilities Act of 1990.</p>

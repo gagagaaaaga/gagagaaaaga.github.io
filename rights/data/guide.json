@@ -6,7 +6,7 @@
    "amend-1"
   ],
   "title": "Freedom of religion, speech, press, assembly and petition (First Amendment)",
-  "plain": "The government cannot set up an official religion or stop you from practicing your faith. It cannot punish you for what you say or publish, stop people from gathering peacefully, or stop you from complaining to the government and asking it to fix things.",
+  "plain": "The government (not private people or companies) cannot set up an official religion or stop you from practicing your faith. With narrow exceptions, such as true threats and inciting immediate violence, it cannot punish you for what you say or publish, stop people from gathering peacefully, or stop you from complaining to the government and asking it to fix things.",
   "why": "Many colonists came from places where the state ran the church and jailed people who worshipped differently. In England and the colonies, printers needed government permission and critics could be prosecuted for 'seditious libel' (the 1735 trial of New York printer John Peter Zenger is the famous example). The Declaration of Independence complains that the colonists' petitions 'have been answered only by repeated injury.' Ratified in 1791, the First Amendment protects the freedoms people need to govern themselves: to believe, speak, publish, meet and push back.",
   "questions": [
    "Do I have freedom of speech?",
@@ -14,8 +14,12 @@
    "Can the government ban my religion?",
    "Can I criticize the president?",
    "freedom of the press",
-   "Can I be arrested for what I post online?"
-  ]
+   "Can I be arrested for what I post online?",
+   "Can I burn the flag?",
+   "Can I record the police?",
+   "What is the first amendment?"
+  ],
+  "now": "The amendment names only Congress, but courts now apply it to state and local governments too. The Supreme Court held in Texas v. Johnson (1989) that burning the flag as a protest is protected speech. Lower federal courts have widely recognized a right to record police doing their job in public, as long as you do not interfere."
  },
  {
   "id": "amend-2",
@@ -31,7 +35,8 @@
    "gun rights",
    "right to bear arms",
    "militia"
-  ]
+  ],
+  "now": "In New York State Rifle & Pistol Association v. Bruen (2022) the Supreme Court held that the right includes carrying a handgun in public for self-defense, and that gun rules must fit the country's historical tradition of firearm regulation."
  },
  {
   "id": "amend-3",
@@ -41,7 +46,7 @@
   ],
   "title": "No soldiers in your home (Third Amendment)",
   "plain": "In peacetime the government cannot make you house soldiers without your consent. In wartime it can only do so in a way set by law.",
-  "why": "Britain's Quartering Acts (1765 and 1774) forced colonists to house and feed British troops. The Declaration of Independence lists 'For quartering large bodies of armed troops among us' as one of the King's abuses, so the founders wrote a specific protection for the privacy of the home.",
+  "why": "Britain's Quartering Acts (1765 and 1774) made the colonies house and supply British troops, in barracks, inns and empty buildings. Colonists resented paying for an army kept among them in peacetime. The Declaration of Independence lists 'For quartering large bodies of armed troops among us' as one of the King's abuses, so the founders made sure it could never reach into private homes.",
   "questions": [
    "Can soldiers live in my house?",
    "quartering troops"
@@ -61,8 +66,14 @@
    "Can police search my phone?",
    "Do police need a warrant to enter my house?",
    "search and seizure",
-   "privacy rights"
-  ]
+   "privacy rights",
+   "Can the police pull me over for no reason?",
+   "Can my school search my locker?",
+   "Can immigration agents enter my home?",
+   "Can ICE enter my home without a warrant?",
+   "Can I refuse a breathalyzer?"
+  ],
+  "now": "Much of this right is defined by court decisions. Police generally need a warrant to search a phone, even after an arrest (Riley v. California, 2014). A traffic stop needs a reason, such as a traffic violation or reasonable suspicion of a crime. Public school officials can search students with reasonable suspicion instead of a warrant (New Jersey v. T.L.O., 1985)."
  },
  {
   "id": "amend-5",
@@ -81,8 +92,15 @@
    "plead the fifth",
    "Can I be tried twice for the same crime?",
    "Can the government take my land?",
-   "due process"
-  ]
+   "due process",
+   "What are Miranda rights?",
+   "double jeopardy",
+   "What happens if I am arrested?",
+   "Can I be deported without a hearing?",
+   "Can they deport me without due process?",
+   "Can police take my cash or property?"
+  ],
+  "now": "Due process protects every \"person,\" including people who are not citizens. How much of a hearing someone facing deportation gets depends on their situation, and some people are removed through a fast process without seeing a judge, so talk to an immigration lawyer quickly."
  },
  {
   "id": "amend-6",
@@ -128,8 +146,10 @@
    "cruel and unusual punishment",
    "excessive bail",
    "Can bail be too high?",
-   "death penalty"
-  ]
+   "death penalty",
+   "Is the death penalty legal?"
+  ],
+  "now": "The Supreme Court has not held that the death penalty is always cruel and unusual. It has barred it for some people and crimes, such as people who were under 18 at the time of the crime (Roper v. Simmons, 2005). Many states have ended it by state law."
  },
  {
   "id": "amend-9",
@@ -183,15 +203,17 @@
    "amend-14-sec-5"
   ],
   "title": "Citizenship, due process and equal protection (Fourteenth Amendment)",
-  "plain": "Everyone born or naturalized in the United States is a citizen. No state may deny any person life, liberty or property without due process of law, or deny any person the equal protection of the laws. Courts have used this amendment to apply most of the Bill of Rights to state and local governments.",
+  "plain": "People born or naturalized in the United States, and 'subject to the jurisdiction thereof,' are citizens. No state may deny any person life, liberty or property without due process of law, or deny any person the equal protection of the laws. 'Any person' includes people who are not citizens. Courts have used this amendment to apply most of the Bill of Rights to state and local governments.",
   "why": "In Dred Scott v. Sandford (1857) the Supreme Court said Black Americans could not be citizens. After the Civil War, Southern states passed 'Black Codes' to keep freed people in near-slavery. The 1868 amendment made the freed people citizens and required every state to treat people equally. It later supported decisions such as Brown v. Board of Education (1954), which ended legal school segregation.",
   "questions": [
    "equal protection",
    "Am I a citizen if I was born here?",
    "birthright citizenship",
    "Can a state discriminate against me?",
-   "due process"
-  ]
+   "due process",
+   "Do immigrants have rights?"
+  ],
+  "now": "In Trump v. Barbara (June 30, 2026) the Supreme Court held that children born in the United States are citizens even when their parents are here temporarily or unlawfully. There are narrow exceptions, such as the children of foreign diplomats."
  },
  {
   "id": "amend-15",
@@ -214,7 +236,7 @@
    "amend-19"
   ],
   "title": "Women's right to vote (Nineteenth Amendment)",
-  "plain": "The right to vote cannot be denied or limited because of sex.",
+  "plain": "Yes, women can vote. A citizen's right to vote cannot be denied or limited because of sex.",
   "why": "Women organized for the vote for more than seventy years, from the 1848 Seneca Falls Convention through decades of marches and protests. The amendment was ratified in 1920.",
   "questions": [
    "Can women vote?",
@@ -265,7 +287,8 @@
    "habeas corpus",
    "ex post facto",
    "Can I be punished for something that was legal when I did it?"
-  ]
+  ],
+  "now": "This section limits the federal government. Article I, Section 10 also bars states from passing bills of attainder and ex post facto laws."
  },
  {
   "id": "art-3-sec-2",
@@ -295,7 +318,8 @@
    "Do I need a religion to run for office?",
    "supremacy clause",
    "What is the highest law?"
-  ]
+  ],
+  "now": "The Supreme Court held in Torcaso v. Watkins (1961) that states cannot require a religious test for public office either."
  },
  {
   "id": "art-4-sec-2",
@@ -332,14 +356,15 @@
    "rights"
   ],
   "title": "Unalienable rights and government by consent (Declaration of Independence)",
-  "plain": "The Declaration says all people are created equal and have rights that cannot be taken away, including life, liberty and the pursuit of happiness. Governments exist to secure those rights and get their power from the consent of the governed.",
+  "plain": "The Declaration says that 'all men are created equal' and have rights that cannot be taken away, including life, liberty and the pursuit of happiness. Governments exist to secure those rights and get their power from the consent of the governed.",
   "why": "This is the philosophical answer to 'why do we have rights.' Drawing on thinkers like John Locke, the founders argued rights are not gifts from the government; people have them by nature, and government's job is to protect them. When a government destroys those rights, the people may change it. The Constitution and the Bill of Rights were later written to put that idea into practice.",
   "questions": [
    "Why do we have rights?",
    "Where do our rights come from?",
    "life liberty and the pursuit of happiness",
    "all men are created equal"
-  ]
+  ],
+  "now": "The Declaration explains why Americans believe in rights, but it is not a law you can enforce in court. Enforceable rights come from the Constitution and from statutes. The words 'all men' were written while slavery was legal and women could not vote; later amendments and laws widened who is protected."
  },
  {
   "id": "declaration-grievances",
@@ -348,7 +373,7 @@
    "grievances"
   ],
   "title": "The colonists' complaints that shaped the Bill of Rights (Declaration of Independence)",
-  "plain": "The long list of grievances against King George III names the abuses the colonists suffered: taxes without consent, troops quartered in homes, standing armies, trials without juries, judges controlled by the King, and petitions ignored.",
+  "plain": "The long list of grievances against King George III names the abuses the colonists suffered: taxes without consent, troops quartered among them, standing armies, trials without juries, judges controlled by the King, and petitions ignored.",
   "why": "Many rights in the Bill of Rights answer a specific complaint here. Quartering troops led to the Third Amendment, denial of jury trials to the Sixth and Seventh, and ignored petitions to the First. Reading this list explains why those rights were written down.",
   "questions": [
    "Why was the Bill of Rights written?",
@@ -371,8 +396,11 @@
    "Can a restaurant refuse to serve me because of my race?",
    "Can a hotel turn me away?",
    "segregation",
-   "public accommodation discrimination"
-  ]
+   "public accommodation discrimination",
+   "Can I be kicked out of a hotel because I am Muslim?"
+  ],
+  "now": "Title II does not list sex, disability, sexual orientation or most retail stores. Disability is covered by the ADA, and many state and city laws cover more places and more people.",
+  "main": "sec-201"
  },
  {
   "id": "cra-title-7",
@@ -392,8 +420,16 @@
    "job discrimination",
    "Can my boss pay me less because I am a woman?",
    "retaliation at work",
-   "EEOC"
-  ]
+   "EEOC",
+   "Can I be fired for being gay?",
+   "Can I be fired for being pregnant?",
+   "Can I sue my boss for discrimination?",
+   "Can I wear a hijab or religious clothing at work?",
+   "My boss is sexually harassing me",
+   "My boss touched me"
+  ],
+  "now": "The text quoted here is from 1964 and Title VII has been changed since. It now covers employers with 15 or more employees, including state and local governments. A 1978 law made clear that sex discrimination includes pregnancy. In Bostock v. Clayton County (2020) the Supreme Court held that firing someone for being gay or transgender is sex discrimination.",
+  "main": "sec-703"
  },
  {
   "id": "cra-title-6",
@@ -408,7 +444,8 @@
   "questions": [
    "Can a school discriminate against me because of my race?",
    "federal funding discrimination"
-  ]
+  ],
+  "main": "sec-601"
  },
  {
   "id": "cra-title-4",
@@ -440,9 +477,9 @@
   "questions": [
    "Can I be stopped from voting because of my race?",
    "literacy test",
-   "voting discrimination",
-   "Who can vote?"
-  ]
+   "voting discrimination"
+  ],
+  "now": "The text quoted here is from 1965 and much has changed. Literacy tests are now banned everywhere in the country, with no end date (52 U.S.C. 10501). In Shelby County v. Holder (2013) the Supreme Court struck down the formula in Section 4(b), so the advance approval of voting changes in Section 5 is not in effect unless a court orders it. Congress ended the federal examiners in 2006. Congress rewrote Section 2 in 1982 to cover discriminatory results, but in Louisiana v. Callais (April 29, 2026) the Court made claims against voting maps much harder to win: they now need evidence supporting a strong inference of intentional racial discrimination."
  },
  {
   "id": "ada-title-1",
@@ -459,7 +496,9 @@
    "What rights do people with disabilities have at work?",
    "reasonable accommodation",
    "Can I be fired for my disability?"
-  ]
+  ],
+  "now": "The text quoted here is from 1990. The ADA Amendments Act of 2008 made the definition of 'disability' broader than the one in the 1990 text. Employers with 15 or more employees are covered.",
+  "main": "sec-102"
  },
  {
   "id": "ada-title-2",
@@ -476,7 +515,9 @@
   "questions": [
    "Does the city bus have to be accessible?",
    "government services disability"
-  ]
+  ],
+  "now": "The text quoted here is from 1990. The ADA Amendments Act of 2008 made the definition of 'disability' broader than the one in the 1990 text.",
+  "main": "sec-202"
  },
  {
   "id": "ada-title-3",
@@ -493,7 +534,9 @@
    "Does a store have to have a ramp?",
    "Can a restaurant refuse my service animal?",
    "accessibility business"
-  ]
+  ],
+  "now": "The text quoted here is from 1990. The ADA Amendments Act of 2008 made the definition of 'disability' broader than the one in the 1990 text. Federal rules under the ADA say businesses must generally allow trained service dogs.",
+  "main": "sec-302"
  },
  {
   "id": "ada-findings",
@@ -502,12 +545,13 @@
    "sec-2"
   ],
   "title": "Why the ADA was passed: Congress's findings (ADA Section 2)",
-  "plain": "Section 2 lists Congress's findings: that some 43 million Americans had a physical or mental disability, that society had historically isolated and segregated them, and that they had no legal way to fight disability discrimination.",
+  "plain": "Section 2 lists Congress's findings: that some 43 million Americans had a physical or mental disability, that society had historically isolated and segregated them, and that they often had no legal way to fight disability discrimination.",
   "why": "This section is Congress's own explanation of why the right exists: to give people with disabilities equality of opportunity, full participation, independent living and economic self-sufficiency.",
   "questions": [
    "Why was the ADA passed?",
    "disability rights history"
-  ]
+  ],
+  "now": "These findings were edited in 2008: Congress removed the '43,000,000' figure and the 'discrete and insular minority' finding because courts had used them to read the law too narrowly."
  },
  {
   "id": "ada-retaliation",
@@ -520,6 +564,351 @@
   "why": "Rights are only real if people can use them without fear, so the law protects those who speak up.",
   "questions": [
    "Can I be punished for filing a disability complaint?"
+  ]
+ },
+ {
+  "id": "art-2-sec-1",
+  "doc": "constitution",
+  "keys": [
+   "art-2-sec-1"
+  ],
+  "title": "Who can be President (Article II, Section 1)",
+  "plain": "The President must be a natural born citizen, at least 35 years old, and have lived in the United States for at least 14 years. The President is chosen by electors from each state for a four-year term.",
+  "why": "The founders had just broken away from a king. They wanted a leader chosen for a limited time, and one whose loyalty was to the United States and not to a foreign power.",
+  "questions": [
+   "Who can be president?",
+   "How old do you have to be to be president?",
+   "How is the president elected?",
+   "Can an immigrant become president?"
+  ],
+  "now": "The way electors vote was changed by the Twelfth Amendment (1804), and the Twenty-second Amendment (1951) limits a President to being elected twice.",
+  "kind": "rule"
+ },
+ {
+  "id": "impeachment",
+  "doc": "constitution",
+  "keys": [
+   "art-2-sec-4"
+  ],
+  "title": "Impeaching and removing a President (Article II, Section 4)",
+  "plain": "The President, Vice President and other civil officers can be removed for treason, bribery, or 'other high Crimes and Misdemeanors.' The House votes to impeach (accuse), and the Senate holds the trial. Conviction needs two thirds of the Senators present.",
+  "why": "Under a king there was no lawful way to remove a ruler who abused power. Impeachment gives the people's representatives a peaceful way to do it, and the two-thirds rule keeps it from being used over ordinary disagreements.",
+  "questions": [
+   "How is the president impeached?",
+   "Can the president be removed from office?",
+   "high crimes and misdemeanors"
+  ],
+  "kind": "rule"
+ },
+ {
+  "id": "amend-16",
+  "doc": "constitution",
+  "keys": [
+   "amend-16"
+  ],
+  "title": "Federal income tax (Sixteenth Amendment)",
+  "plain": "Congress can tax incomes, from any source, without dividing the tax among the states by population. This is the constitutional basis for the federal income tax.",
+  "why": "In 1895 the Supreme Court struck down a federal income tax because it was not divided among the states by population. This amendment, ratified in 1913, removed that obstacle.",
+  "questions": [
+   "Do I have to pay income tax?",
+   "Is income tax legal?",
+   "Why do we pay taxes?"
+  ],
+  "kind": "rule"
+ },
+ {
+  "id": "amend-17",
+  "doc": "constitution",
+  "keys": [
+   "amend-17"
+  ],
+  "title": "Voters elect their Senators (Seventeenth Amendment)",
+  "plain": "Each state has two Senators, elected directly by the people of that state for six years.",
+  "why": "The original Constitution had state legislatures choose Senators, which led to deadlocks and claims of bribery. This amendment, ratified in 1913, gave the choice to voters.",
+  "questions": [
+   "How do senators get elected?",
+   "How long is a senator's term?",
+   "Who elects senators?"
+  ],
+  "kind": "rule"
+ },
+ {
+  "id": "amend-21",
+  "doc": "constitution",
+  "keys": [
+   "amend-21",
+   "amend-18"
+  ],
+  "title": "Prohibition and its repeal (Eighteenth and Twenty-first Amendments)",
+  "plain": "Alcohol is legal under the Constitution. The Eighteenth Amendment banned making and selling alcohol starting in 1920, and the Twenty-first Amendment repealed that ban in 1933. States can still regulate or restrict alcohol.",
+  "why": "Prohibition was meant to reduce the harm caused by drinking, but it was widely ignored and fed organized crime. The Eighteenth is the only amendment that has ever been repealed.",
+  "questions": [
+   "Is alcohol legal?",
+   "What was Prohibition?",
+   "Can I drink alcohol at 18?",
+   "drinking age"
+  ],
+  "now": "The drinking age is set by state law, not the Constitution. It is 21 in every state, because a 1984 federal law cuts highway money for states that allow a lower age.",
+  "kind": "rule"
+ },
+ {
+  "id": "amend-22",
+  "doc": "constitution",
+  "keys": [
+   "amend-22"
+  ],
+  "title": "Two-term limit for Presidents (Twenty-second Amendment)",
+  "plain": "No one can be elected President more than twice. Someone who has served more than two years of another President's term can be elected only once.",
+  "why": "George Washington set a tradition of serving two terms. Franklin D. Roosevelt was elected four times, and after his death Congress and the states wrote the tradition into the Constitution, in 1951, so no one could hold the office indefinitely.",
+  "questions": [
+   "Can the president serve three terms?",
+   "How many terms can a president serve?",
+   "presidential term limits"
+  ],
+  "kind": "rule"
+ },
+ {
+  "id": "amend-25",
+  "doc": "constitution",
+  "keys": [
+   "amend-25"
+  ],
+  "title": "When a President dies, resigns or cannot serve (Twenty-fifth Amendment)",
+  "plain": "If the President dies, resigns or is removed, the Vice President becomes President. It also lets the President hand over power for a time, and lets the Vice President and a majority of the Cabinet declare that the President cannot do the job.",
+  "why": "The original text was unclear about what happened when a President died or became too ill to serve. After President Kennedy was assassinated in 1963, Congress wrote clear rules, ratified in 1967.",
+  "questions": [
+   "What happens if the president dies?",
+   "Who takes over if the president is sick?",
+   "25th amendment cabinet"
+  ],
+  "kind": "rule"
+ },
+ {
+  "id": "gap-abortion",
+  "doc": "constitution",
+  "keys": [],
+  "title": "Abortion is not covered by these documents",
+  "plain": "None of the documents on this site mention abortion. In Dobbs v. Jackson Women's Health Organization (2022) the Supreme Court held that the Constitution does not give a right to abortion, and overturned Roe v. Wade. The rules now come mainly from each state.",
+  "why": "Look up your own state's current law, because it varies widely and changes often. A legal aid office or a health provider in your state can tell you what applies today.",
+  "questions": [
+   "Do I have a right to an abortion?",
+   "Is abortion legal?",
+   "Roe v. Wade"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-marriage",
+  "doc": "constitution",
+  "keys": [
+   "amend-14-sec-1"
+  ],
+  "title": "Marriage is not mentioned in these documents",
+  "plain": "The Constitution's text does not mention marriage. The Supreme Court held in Loving v. Virginia (1967) and Obergefell v. Hodges (2015) that the Fourteenth Amendment protects the right to marry, including for interracial and same-sex couples.",
+  "why": "Licenses, divorce and custody are handled by state law. Your county clerk has the marriage license rules, and a family lawyer or legal aid office can help with divorce.",
+  "questions": [
+   "Can I marry someone of the same sex?",
+   "Is gay marriage legal?",
+   "Can I get a divorce?",
+   "interracial marriage",
+   "child custody"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-healthcare",
+  "doc": "constitution",
+  "keys": [],
+  "title": "There is no general right to health care in these documents",
+  "plain": "The Constitution does not say that people have a right to health care. Programs such as Medicare, Medicaid and the rule that emergency rooms must screen and stabilize people come from other federal laws that are not on this site.",
+  "why": "For coverage, start with HealthCare.gov or your state's Medicaid office.",
+  "questions": [
+   "Do I have a right to healthcare?",
+   "free medical care",
+   "Can a hospital turn me away?",
+   "health insurance"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-education",
+  "doc": "civil-rights-act-1964",
+  "keys": [
+   "sec-601",
+   "sec-407"
+  ],
+  "title": "The Constitution does not mention education",
+  "plain": "The Supreme Court held in San Antonio v. Rodriguez (1973) that education is not a right guaranteed by the federal Constitution. State constitutions and laws provide for free public schools. What federal law does say is that public schools cannot discriminate because of race, color or national origin.",
+  "why": "Look at your state's constitution or department of education. For discrimination at school, see Titles IV and VI of the Civil Rights Act of 1964 below.",
+  "questions": [
+   "Do I have a right to an education?",
+   "right to go to school",
+   "Is school free?"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-housing",
+  "doc": "constitution",
+  "keys": [],
+  "title": "Renting and eviction are not covered by these documents",
+  "plain": "Rules about rent, repairs, deposits and eviction come from state and local law. A separate federal law, the Fair Housing Act of 1968, bans housing discrimination because of race, color, religion, sex, disability, family status or national origin. It is not on this site.",
+  "why": "Search for your state's landlord and tenant law, or contact a local legal aid office quickly, because eviction deadlines are short.",
+  "questions": [
+   "Can my landlord evict me?",
+   "tenant rights",
+   "Can my landlord raise my rent?",
+   "housing discrimination",
+   "security deposit",
+   "Can my landlord refuse to rent to me because I am Black?",
+   "Can a landlord discriminate against me?"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-work-pay",
+  "doc": "constitution",
+  "keys": [],
+  "title": "Pay, hours and time off are not covered by these documents",
+  "plain": "The minimum wage and overtime come from the Fair Labor Standards Act and state laws, which are not on this site. Federal law does not require private employers to give paid vacation. The laws on this site cover discrimination at work, not wages.",
+  "why": "The U.S. Department of Labor (dol.gov) and your state labor office explain wage rules and take complaints.",
+  "questions": [
+   "What is the minimum wage?",
+   "How many vacation days do I get?",
+   "overtime pay",
+   "sick leave",
+   "Can my boss make me work weekends?",
+   "My employer has not paid me"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-age",
+  "doc": "civil-rights-act-1964",
+  "keys": [
+   "sec-703"
+  ],
+  "title": "Age discrimination is covered by a different law",
+  "plain": "The Civil Rights Act of 1964 does not list age. A separate federal law, the Age Discrimination in Employment Act of 1967, protects workers who are 40 or older. It is not on this site.",
+  "why": "The Equal Employment Opportunity Commission (eeoc.gov) handles these complaints, and there are deadlines for filing one.",
+  "questions": [
+   "Can I be fired because I am too old?",
+   "age discrimination at work",
+   "I was not hired because of my age"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-felon-vote",
+  "doc": "constitution",
+  "keys": [
+   "amend-14-sec-2"
+  ],
+  "title": "Voting after a conviction depends on your state",
+  "plain": "The Constitution lets states take away the vote because of a crime: Section 2 of the Fourteenth Amendment mentions 'participation in rebellion, or other crime.' Some states restore the vote after prison, some after parole or probation, and some require an extra step.",
+  "why": "Check vote.gov or your state election office before you register or vote.",
+  "questions": [
+   "Can felons vote?",
+   "Can I vote with a criminal record?",
+   "Can I vote from jail?"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-private",
+  "doc": "constitution",
+  "keys": [
+   "amend-1"
+  ],
+  "title": "The Constitution limits the government, not private companies",
+  "plain": "The First Amendment stops the government from censoring you. It does not stop a private company, website, employer or homeowners association from setting its own rules about speech. Other laws, such as the civil rights laws on this site, do limit private businesses, but for discrimination and not for speech.",
+  "why": "Read the company's own rules, or your association's, and check your state's law, which sometimes adds protection.",
+  "questions": [
+   "Can Facebook delete my posts?",
+   "Can a private company censor me?",
+   "Can my HOA stop me from flying a flag?",
+   "Can my boss fire me for what I say online?",
+   "Can my boss read my emails?",
+   "Does the First Amendment apply to private companies?",
+   "Does the First Amendment apply to Facebook or Twitter?"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "gap-era",
+  "doc": "constitution",
+  "keys": [
+   "amend-19",
+   "amend-14-sec-1"
+  ],
+  "title": "Equal rights for women: what the Constitution says",
+  "plain": "The Constitution does not have a clause that bans all sex discrimination. The Equal Rights Amendment would have added one, but it has not been certified as part of the Constitution. The Nineteenth Amendment protects the right to vote regardless of sex, the Supreme Court has read the Fourteenth Amendment to limit sex discrimination by the government, and the Civil Rights Act of 1964 bans it at work.",
+  "why": "For work, see Title VII of the Civil Rights Act. For the vote, see the Nineteenth Amendment.",
+  "questions": [
+   "Do women have equal rights?",
+   "Equal Rights Amendment",
+   "Is there equal rights for men and women in the Constitution?"
+  ],
+  "kind": "gap"
+ },
+ {
+  "id": "who-can-vote",
+  "doc": "constitution",
+  "keys": [
+   "amend-15",
+   "amend-19",
+   "amend-24",
+   "amend-26"
+  ],
+  "title": "Who can vote (Fifteenth, Nineteenth, Twenty-fourth and Twenty-sixth Amendments)",
+  "plain": "The Constitution does not have one sentence that says who can vote. Instead, a set of amendments lists reasons you cannot be turned away: your race (Fifteenth), your sex (Nineteenth), not paying a poll tax in a federal election (Twenty-fourth), and your age once you are 18 (Twenty-sixth). States set most of the other rules, such as how and when to register.",
+  "why": "At first the states decided who could vote, and most allowed only white men, often only those who owned property. Each of these amendments was won by people who had been shut out.",
+  "questions": [
+   "Who can vote?",
+   "Do I have the right to vote?",
+   "Am I allowed to vote?"
+  ]
+ },
+ {
+  "id": "gap-voter-id",
+  "doc": "constitution",
+  "keys": [],
+  "kind": "gap",
+  "title": "Voter ID rules depend on your state",
+  "plain": "These documents do not say whether you need to show ID to vote. States set most of those rules, they are different from state to state, and they can change between elections.",
+  "why": "Your state or county election office lists what to bring, and vote.gov links to each state's rules. If you do not have the right ID, ask about a free ID or a provisional ballot.",
+  "questions": [
+   "Do I need ID to vote?",
+   "voter ID",
+   "How do I register to vote?"
+  ]
+ },
+ {
+  "id": "gap-debt",
+  "doc": "constitution",
+  "keys": [],
+  "kind": "gap",
+  "title": "Being jailed over debt is not covered by these documents",
+  "plain": "None of these documents has a rule about being jailed for owing money. In general you cannot be jailed just for owing an ordinary debt such as a credit card or medical bill, but ignoring a court order can lead to arrest, and child support and court fines follow different rules.",
+  "why": "Look at your state's constitution and laws. If you have been sued over a debt or have a court date, do not ignore it, and ask a legal aid office for help.",
+  "questions": [
+   "Can I be jailed for debt?",
+   "Can I go to jail for not paying my bills?",
+   "debt collectors"
+  ]
+ },
+ {
+  "id": "gap-title-ix",
+  "doc": "civil-rights-act-1964",
+  "keys": [],
+  "kind": "gap",
+  "title": "Title IX usually means a different law, from 1972",
+  "plain": "When people say \"Title IX\" they almost always mean Title IX of the Education Amendments of 1972, which bans sex discrimination in schools and programs that get federal money. That law is not one of the documents here. The Civil Rights Act of 1964 has its own Title IX, but it is about court procedure.",
+  "why": "Look for Title IX at 20 U.S.C. 1681, or ask your school for its Title IX coordinator. The U.S. Department of Education takes complaints.",
+  "questions": [
+   "What is Title IX?",
+   "Title 9",
+   "girls sports in school"
   ]
  }
 ]
