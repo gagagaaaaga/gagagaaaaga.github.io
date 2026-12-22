@@ -7,10 +7,6 @@
   },
   "queue": [
     {
-      "topic": "Modem or gateway light blinking orange, amber or red",
-      "cat": "net"
-    },
-    {
       "topic": "Two devices with the same IP address (IP address conflict)",
       "cat": "net"
     },
@@ -84,6 +80,14 @@
     },
     {
       "topic": "Powerline adapters won't connect or keep dropping",
+      "cat": "net"
+    },
+    {
+      "topic": "Internet goes out when it rains or after a storm (bad outside line)",
+      "cat": "net"
+    },
+    {
+      "topic": "Wired connection stuck at 100 Mbps (slow Ethernet port or bad cable)",
       "cat": "net"
     },
     {
@@ -174,6 +178,15 @@
       "result": "added",
       "guide": "laptop-battery-plugged-in",
       "summary": "Most laptop makers have a charge-limit setting (Lenovo Conservation mode, Dell Primarily AC Use, HP Maximize My Battery Health, Mac Charge Limit) that keeps an always-plugged-in battery below full, and heat matters as much as charging."
+    },
+    {
+      "date": "2026-12-22",
+      "topic": "Modem or gateway light blinking orange, amber or red",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "modem-light-orange-red",
+      "summary": "Blinking orange on a cable box usually means it's still looking for a signal, so wait 15 minutes, then check for an outage and loose cables; if a new box blinks the same way, suspect the line outside."
     }
   ],
   "checks": [
@@ -270,6 +283,38 @@
           "mark": "wrong",
           "note": "No. Batteries lose a little capacity with age and heat even when rarely used, so 93% is normal and doesn't need a replacement. For long storage, leave it at about half charge in a cool place.",
           "url": "https://apple.stackexchange.com/a/427596"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "lap": 42,
+      "handoff": "2026-12-20T09:24:53-08:00",
+      "summary": "Fixer got 0 of 3 right. It blamed the wrong thing for a laptop that couldn't join home Wi-Fi, and missed the main point on the other two. It should study Wi-Fi drivers and how home network addresses work.",
+      "grades": [
+        {
+          "id": "lap42-1",
+          "topic": "Router and modem problems",
+          "question": "Why can't a Windows laptop with virtual machine software join the home Wi-Fi when it still joins a phone hotspot?",
+          "mark": "wrong",
+          "note": "Restart the router, make Windows forget the home network, then join it again. If that fails, install the latest Wi-Fi driver from the laptop maker. Keep a password on your Wi-Fi. Use Windows network reset last, because it removes virtual machine and VPN network settings.",
+          "url": "https://superuser.com/a/932539"
+        },
+        {
+          "id": "lap42-2",
+          "topic": "Router and modem problems",
+          "question": "Why can't two computers joined by one cable talk when their addresses are 192.168.1.x and 192.168.2.x?",
+          "mark": "wrong",
+          "note": "With the usual 255.255.255.0 mask, those are two separate networks, so each computer tries to send through a router that isn't there. Give both addresses on the same network, or put a router between them.",
+          "url": "https://networkengineering.stackexchange.com/a/49223"
+        },
+        {
+          "id": "lap42-3",
+          "topic": "Router and modem problems",
+          "question": "Can several internet connections be merged so a download runs at their combined speed?",
+          "mark": "wrong",
+          "note": "Not with ordinary load balancing. A router with two internet inputs can spread different connections across both lines or use one as a backup, but one download still runs at the speed of a single line.",
+          "url": "https://askubuntu.com/a/102373"
         }
       ]
     }
@@ -742,6 +787,145 @@
         {
           "title": "Battery at 100% plugged in vs 40-80% (Tom's Guide forum)",
           "url": "https://forums.tomsguide.com/threads/battery-at-100-plugged-in-vs-having-it-from-40-80-charging-all-the-time.417485/post-1789990"
+        }
+      ]
+    },
+    {
+      "id": "modem-light-orange-red",
+      "cat": "net",
+      "icon": "🚨",
+      "title": "Modem or gateway light is blinking orange, amber or red",
+      "summary": "The light on your internet box is orange, amber, yellow or red instead of its normal color, and the internet may be out, slow or dropping.",
+      "urgency": "soon",
+      "difficulty": "Easy",
+      "time": "15–40 min",
+      "aliases": [
+        "modem blinking orange",
+        "gateway blinking orange",
+        "orange light on modem",
+        "amber light",
+        "red light on router",
+        "red light on modem",
+        "yellow light on router",
+        "xfinity blinking orange",
+        "att gateway blinking red",
+        "broadband light red",
+        "verizon router red light",
+        "modem blinking orange and green",
+        "downstream light blinking"
+      ],
+      "safety": [
+        "If the box is very hot, smells burnt or is smoking, stop using it. Unplug it at the wall only if you can do that safely. If you see fire or heavy smoke, get out and call 911.",
+        "Never look into the end of a fiber cable or its socket. The light can hurt your eyes even though you can't see it.",
+        "If a line is down or hanging outside, stay well away and don't touch it. It could be a power line. Call the power company, or 911."
+      ],
+      "checks": [
+        "Which light is it? On the front, orange or red is about the internet connection. On the back, next to a network cable, orange often just means a slower wired speed.",
+        "Is the internet still working? If so, the box may only be updating. Leave it plugged in and wait.",
+        "Turn off Wi-Fi on your phone and check your provider's app or website for an outage."
+      ],
+      "steps": [
+        [
+          "Match the light to your box",
+          "Colors differ by brand. Xfinity: steady red means no internet, and orange or green blinking usually means it's still connecting. AT&T BGW320: slow blinking red means no connection, fast blinking red means a network problem, and slow blinking amber is an update. Verizon Fios: steady yellow means no internet. For other boxes, search the model number on the label plus “lights”."
+        ],
+        [
+          "Give it 15 minutes",
+          "After a restart or during an update, the box can blink orange, or orange and green, for a while. Leave it plugged in for about 15 minutes. Cutting the power during an update can cause trouble."
+        ],
+        [
+          "Check for an outage",
+          "Use mobile data to open your provider's app or outage page. If there's an outage, nothing in your house needs fixing. Wait for it to end."
+        ],
+        [
+          "If it's red, check for heat",
+          "On some boxes red means too hot. Stand it on a hard, flat surface with open space around it, away from heaters and out of cabinets. Don't stack it on other gear."
+        ],
+        [
+          "Tighten the cables",
+          "For cable internet, turn the round screw-on connector by hand until it's snug, at the box and at the wall. For fiber, check the plug is pushed in and the cable isn't bent or damaged, but don't take it apart."
+        ],
+        [
+          "Restart it",
+          "Unplug the power from the box and wait one minute. If it has a backup battery, it may stay on, so use the restart button in the provider's app instead. Plug it back in and allow up to 15 minutes. If you have a separate router, restart that last."
+        ],
+        [
+          "Take out extra splitters",
+          "For cable internet, a splitter is a small metal box that divides one cable into two or more. Unplug the modem first. If you can reach the splitter easily, connect the wall cable straight to the modem, then plug the power back in."
+        ],
+        [
+          "Call the provider",
+          "If the light still isn't normal, tell them the color, whether it blinks, and what you tried. Ask them to check the signal to your box and the line outside. Ask if there's a charge before you book a visit."
+        ]
+      ],
+      "tips": [
+        "One person's box kept switching between orange and green, and a brand-new box did the same. A technician found the line outside had failed and replaced it. If a swap doesn't help, ask for a line check.",
+        "When every wall outlet in the house gives the same orange light, the experienced people on provider forums say to suspect the line outside or a cable that was never connected at the street.",
+        "If only the light by a network port is orange and speeds are fine, it's usually normal. On some Xfinity gateways, the fastest port blinks orange when a slower device is plugged in.",
+        "On many Netgear cable modems, a steady amber Downstream or Upstream light means it found only one channel (one lane of signal). It may still work, but slowly or with drops. Check for loose cables and splitters.",
+        "Don't hold down the reset button as a first try. A full reset can wipe your Wi-Fi name and password. A plain restart is safer.",
+        "If it blinks orange now and then but the internet never drops, note the times. That helps the provider look for a weak signal."
+      ],
+      "pro": [
+        "It's still red or blinking orange after a restart, the cables are snug, and there's no outage.",
+        "The line outside is cut, chewed, hanging or damaged by a storm. Let the provider repair it.",
+        "The box shows a hardware failure or keeps overheating with open space around it. The provider can replace a rented one."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "Comcast_Xfinity",
+        "ATTFiber"
+      ],
+      "q": "modem gateway blinking orange or red light fix",
+      "added": "2026-12-22",
+      "sources": [
+        {
+          "title": "Xfinity gateway lights (Xfinity Support)",
+          "url": "https://www.xfinity.com/support/articles/xfi-gateway-led-lights"
+        },
+        {
+          "title": "BGW320 gateway: what do the lights mean (AT&T)",
+          "url": "https://att.com/scmsassets/support/internet/bgw320_what-do-the-lights-mean_2024_english.pdf"
+        },
+        {
+          "title": "Gateway status lights (AT&T)",
+          "url": "https://att.com/support/article/internet/KM1172762"
+        },
+        {
+          "title": "Unable to access the internet: gateway lights (Rogers)",
+          "url": "https://www.rogers.com/support/internet/unable-to-access-the-internet-ignite-wifi-gateway"
+        },
+        {
+          "title": "What do the LEDs on my NETGEAR cable modem mean? (Netgear)",
+          "url": "https://kb.netgear.com/000060399/What-do-the-LEDs-on-my-NETGEAR-cable-modem-mean"
+        },
+        {
+          "title": "SVG2482AC: troubleshooting internet connectivity (Arris)",
+          "url": "https://arris.secure.force.com/consumers/articles/General_FAQs/SVG2482AC-Troubleshooting-Internet-Connectivity"
+        },
+        {
+          "title": "What does the yellow light on a Verizon router mean? (BGR)",
+          "url": "https://bgr.com/2220284/yellow-light-verizon-router-meaning/"
+        },
+        {
+          "title": "Blinks orange and then blinks green, then repeats (Xfinity forum)",
+          "url": "https://forums.xfinity.com/conversations/your-home-network/blinks-orange-and-then-blinks-green-then-repeats/6987e7bb72ef8e2381086f56"
+        },
+        {
+          "title": "No signal from coax (Xfinity forum)",
+          "url": "https://forums.xfinity.com/conversations/your-home-network/no-signal-from-coax/65275e5e96e42961f0820e67"
+        },
+        {
+          "title": "Blinking orange light on Xfinity modem/router (Xfinity forum)",
+          "url": "https://forums.xfinity.com/conversations/your-home-network/blinking-orange-light-on-xfinity-modemrouter/65f48c0e8b98bb082d0276cf"
+        },
+        {
+          "title": "XB8 frequently blinking amber/orange (Xfinity forum)",
+          "url": "https://forums.xfinity.com/conversations/your-home-network/xb8-frequently-blinking-amberorange/6893cd9dc3884e3415777eed"
+        },
+        {
+          "title": "Orange light on modem (Netgear forum)",
+          "url": "https://community.netgear.com/t5/Cable-Modems-Gateways/Orange-light-on-modem/td-p/2183957"
         }
       ]
     }
