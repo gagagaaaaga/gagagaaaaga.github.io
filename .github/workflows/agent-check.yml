@@ -1,0 +1,55 @@
+# Checks pull requests before they can merge. The research agent's may only change
+# fix/learned.json, and that file must pass agent/check_learned.py.
+#
+# pull_request_target makes GitHub use this file and the script from main, so a pull
+# request can't change its own check. Nothing from the pull request is ever run:
+# its learned.json is only read as text.
+name: agent-check
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+jobs:
+  agent-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      REPO: ${{ github.server_url }}/${{ github.repository }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+      BASE: ${{ github.event.pull_request.base.ref }}
+      TITLE: ${{ github.event.pull_request.title }}
+    steps:
+      - name: Get main and the pull request's changes
+        run: |
+          git clone --quiet --branch "$BASE" "$REPO" site
+          cd site
+          git fetch --quiet origin "refs/pull/$NUMBER/head"
+          git cat-file -e "$HEAD^{commit}"
+      - name: Check the changes
+        working-directory: site
+        run: |
+          changed=$(git diff --name-only --no-renames "origin/$BASE...$HEAD")
+          printf 'Changed files:\n%s\n' "$changed"
+          notebook=no; others=no
+          while IFS= read -r file; do
+            case "$file" in
+              "") ;;
+              fix/learned.json) notebook=yes ;;
+              *) others=yes ;;
+            esac
+          done <<< "$changed"
+          agent=no
+          shopt -s nocasematch
+          if [[ "$TITLE" == *"AI agent:"* ]]; then agent=yes; fi
+          if [[ $others == yes && ( $agent == yes || $notebook == yes ) ]]; then
+            echo "FAIL: the agent's pull requests may only change fix/learned.json, and changes to that file must come in a pull request of their own."
+            exit 1
+          fi
+          if [[ $notebook == yes ]]; then
+            git show "$HEAD:fix/learned.json" > fix/learned.json
+            python3 agent/check_learned.py
+          else
+            echo "OK: the agent's notebook isn't changed here."
+          fi

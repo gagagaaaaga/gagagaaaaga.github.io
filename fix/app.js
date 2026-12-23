@@ -372,7 +372,7 @@
         <p>A web page can only test the device it's open on. To check the router, the modem, and every device in the house (mesh points, printer, cameras, TV), run the small home monitor on any computer that stays on at home. It needs Python, nothing else.</p>
         <ol class="setup">
           <li>Download <a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/archive/refs/heads/main.zip">the site and monitor (zip)</a> and unzip it.</li>
-          <li>Open a terminal in the <code>monitor</code> folder and run <code>python3 home_monitor.py</code> (on Windows: <code>py home_monitor.py</code>).</li>
+          <li>Open a terminal in the <code>monitor</code> folder and run <code>python3 home_monitor.py --phones</code> (on Windows: <code>py home_monitor.py --phones</code>). Leave out <code>--phones</code> to use it on that computer only.</li>
           <li>Open the address it prints, like <code>http://192.168.1.23:8765</code>, on any phone or laptop on your Wi-Fi. Bookmark it.</li>
         </ol>
         <p class="muted small">Already running it somewhere else? <button class="link" data-act="set-monitor">Enter its address</button></p>`}

@@ -9,12 +9,14 @@ computer and the internet, plus any devices you list:
                                      \-> your devices (mesh points, printer, cameras, TV...)
 
 It turns the results into a plain-language diagnosis ("Router isn't responding",
-"Everything looks good") and serves it on a web page, so you can open it from
-any phone or laptop on the same Wi-Fi at http://<this-computer's-IP>:8765
+"Everything looks good") and serves it on a web page at http://localhost:8765.
+With --phones, any phone or laptop on the same Wi-Fi can open it too, at
+http://<this-computer's-IP>:8765
 
 Only the Python standard library is used, so there's nothing to install.
 
     python3 home_monitor.py                 # start the monitor and web page
+    python3 home_monitor.py --phones        # let phones on your Wi-Fi open it too
     python3 home_monitor.py --once          # run one check and print a report
     python3 home_monitor.py --simulate router-down   # demo a problem safely
 
@@ -42,7 +44,9 @@ from pathlib import Path
 VERSION = "1.0"
 HERE = Path(__file__).resolve().parent
 SITE_DIR = HERE.parent / "fix"          # the website, served from the same port
-ONLINE_GUIDES = "https://gagagaaaaga.github.io/fix/"
+ONLINE_SITE = "https://gagagaaaaga.github.io"   # the only other website allowed to read the status
+ONLINE_GUIDES = ONLINE_SITE + "/fix/"
+REUSE_SECONDS = 10                      # "Check again" reuses a result this fresh
 IS_WIN = platform.system() == "Windows"
 IS_MAC = platform.system() == "Darwin"
 
@@ -474,9 +478,20 @@ class Monitor:
     def __init__(self, interval, scenario=None):
         self.interval, self.scenario = interval, scenario
         self.lock = threading.Lock()
+        self.check_lock = threading.Lock()  # one check at a time
         self.status = None
         self.history = []          # incidents: {title, guide, level, start, end}
         self.log_path = HERE / "netdoctor-history.jsonl"
+
+    def recent(self, max_age):
+        """The latest result if it's fresh enough, otherwise a new check. Requests that
+        arrive during a check wait for it and share its result."""
+        with self.check_lock:
+            with self.lock:
+                status = self.status
+            if status and time.time() - status["checked_at"] < max_age:
+                return status
+            return self.run_once()
 
     def run_once(self):
         ev = simulated(self.scenario) if self.scenario else gather(load_config())
@@ -515,7 +530,7 @@ class Monitor:
     def loop(self):
         while True:
             try:
-                self.run_once()
+                self.recent(0)
             except Exception as e:  # keep monitoring no matter what
                 print("check failed:", e, file=sys.stderr)
             time.sleep(self.interval)
@@ -526,27 +541,50 @@ def make_handler(monitor):
 
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self, *a, **kw):
-            super().__init__(*a, directory=str(site or HERE), **kw)
+            super().__init__(*a, directory=str(site or SITE_DIR), **kw)
 
         def end_headers(self):
-            # Let the online copy of the site (gagagaaaaga.github.io) read the
-            # status when it's opened on this same computer.
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Private-Network", "true")
+            # Let the online copy of the site, and no other website, read the status.
+            self.send_header("Vary", "Origin")
+            if self.headers and self.headers.get("Origin") == ONLINE_SITE:
+                self.send_header("Access-Control-Allow-Origin", ONLINE_SITE)
+                self.send_header("Access-Control-Allow-Private-Network", "true")
             super().end_headers()
 
+        def host_ok(self):
+            """Answer only when asked for by this computer's own address, so another
+            website can't point its name here and read the answers."""
+            port = self.server.server_address[1]
+            mine = {"localhost", "127.0.0.1", self.connection.getsockname()[0]}
+            allowed = {f"{h}:{port}" for h in mine} | (mine if port == 80 else set())
+            if (self.headers.get("Host") or "").lower() in allowed:
+                return True
+            self.send_error(403, "Open this page by its address")
+            return False
+
+        def do_HEAD(self):
+            if not self.host_ok():
+                return
+            if not site:
+                self.send_error(404)
+                return
+            super().do_HEAD()
+
         def do_OPTIONS(self):
+            if not self.host_ok():
+                return
             self.send_response(204)
             self.send_header("Access-Control-Allow-Methods", "GET")
             self.end_headers()
 
         def do_GET(self):
+            if not self.host_ok():
+                return
             path = self.path.split("?")[0]
             if path in ("/api/status", "/api/check"):
-                if path == "/api/check" or monitor.status is None:
-                    monitor.run_once()
-                with monitor.lock:
-                    body = json.dumps(monitor.status).encode()
+                fresh = path == "/api/check" or monitor.status is None
+                status = monitor.recent(REUSE_SECONDS) if fresh else monitor.status
+                body = json.dumps(status).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Cache-Control", "no-store")
@@ -565,6 +603,9 @@ def make_handler(monitor):
                 self.send_response(302)
                 self.send_header("Location", ONLINE_GUIDES + "?monitor=" + f"http://{self.headers.get('Host')}")
                 self.end_headers()
+                return
+            if not site:  # never serve this folder: it holds your settings and history
+                self.send_error(404)
                 return
             super().do_GET()
 
@@ -588,13 +629,16 @@ def print_report(r):
 def main():
     ap = argparse.ArgumentParser(description="Watch your home network and explain what's wrong.")
     ap.add_argument("--port", type=int, default=8765)
-    ap.add_argument("--host", default="0.0.0.0", help="0.0.0.0 lets phones on your Wi-Fi open the page")
+    ap.add_argument("--host", default="127.0.0.1", help="network address to listen on (default: this computer only)")
+    ap.add_argument("--phones", action="store_true", help="let phones and laptops on your Wi-Fi open the page (same as --host 0.0.0.0)")
     ap.add_argument("--interval", type=int, default=30, help="seconds between checks")
     ap.add_argument("--once", action="store_true", help="run one check, print it, and exit")
     ap.add_argument("--json", action="store_true", help="with --once, print raw JSON")
     ap.add_argument("--simulate", choices=["ok", "router-down", "internet-down", "dns", "unstable", "device-offline", "weak-wifi"],
                     help="show a pretend problem (for demos and testing)")
     args = ap.parse_args()
+    if args.phones:
+        args.host = "0.0.0.0"
 
     mon = Monitor(args.interval, args.simulate)
     if args.once:
@@ -608,8 +652,14 @@ def main():
     server = ThreadingHTTPServer((args.host, args.port), make_handler(mon))
     ip = local_ip() or "localhost"
     print(f"Home Network Doctor is watching your network (every {args.interval}s).")
-    print(f"  On this computer:      http://localhost:{args.port}")
-    print(f"  On a phone on Wi-Fi:   http://{ip}:{args.port}")
+    if args.host in ("0.0.0.0", "127.0.0.1", "localhost"):
+        print(f"  On this computer:      http://localhost:{args.port}")
+    if args.host == "0.0.0.0":
+        print(f"  On a phone on Wi-Fi:   http://{ip}:{args.port}")
+    elif args.host in ("127.0.0.1", "localhost"):
+        print("  To open it on phones:  stop this and start it again with --phones")
+    else:
+        print(f"  Open:                  http://{args.host}:{args.port}")
     print("Press Ctrl+C to stop.\n")
     try:
         server.serve_forever()

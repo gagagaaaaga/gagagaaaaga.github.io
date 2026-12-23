@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@huggingface/ https://esm.sh; style-src 'self'; img-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://api.anthropic.com; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://api.anthropic.com; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>know.your.rights.</title>
 <meta name="description" content="Ask about your rights and laws in America. Answers explain the right, why it exists, and cite the official document, article and page.">
@@ -26,12 +26,11 @@
 
 <section id="settings" class="wrap settings" hidden>
   <h2>Optional: written answers from Claude</h2>
-  <p>By default every answer is built right here in your browser from the official text, with no server and no account. If you have your own Anthropic API key, Claude can also write a short answer that uses <em>only</em> the passages found below each question and cites them by number. Your key is sent only to Anthropic's API.</p>
+  <p>By default every answer is built right here in your browser from the official text, with no server and no account. If you have your own Anthropic API key, Claude can also write a short answer that uses <em>only</em> the passages found below each question and cites them by number. Your key is sent only to Anthropic's API, and this page forgets it when you close or reload it.</p>
   <label for="api-key">Anthropic API key</label>
   <input id="api-key" type="password" autocomplete="off" placeholder="sk-ant-...">
-  <label class="check"><input id="remember-key" type="checkbox"> Remember the key on this device</label>
   <div class="settings-actions">
-    <button type="button" id="save-key">Save</button>
+    <button type="button" id="save-key">Use this key</button>
     <button type="button" id="clear-key" class="secondary">Forget key</button>
     <span id="key-status" class="muted" aria-live="polite"></span>
   </div>

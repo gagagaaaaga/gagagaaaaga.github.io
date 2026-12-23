@@ -27,8 +27,10 @@ Every citation also gives the PDF page and links to `...pdf#page=N`.
 | --- | --- | --- |
 | www.govinfo.gov | the Constitution and the three Acts | run by the U.S. Government Publishing Office, the federal government's official publisher |
 | www.archives.gov | the Declaration of Independence | run by the National Archives, which keeps the original |
-| cdn.jsdelivr.net, huggingface.co | the search software and model, never legal text | widely used hosts of open-source software; versions are pinned where possible |
-| esm.sh, api.anthropic.com | only if you add your own Anthropic key | loads Anthropic's published library and sends the question to Anthropic |
+| huggingface.co | the search model, never legal text or code | widely used host of open-source models |
+| api.anthropic.com | only if you add your own Anthropic key | sends the question to Anthropic; the key stays in memory and is forgotten when the page closes |
+
+The search software itself is in `vendor/transformers/`, so no code runs from other websites.
 
 ## How it works (RAG)
 
@@ -73,7 +75,7 @@ the quoted passages are always the official text.
 
 ```
 cd rights/pipeline
-npm install
+npm ci                    # installs the exact versions in package-lock.json
 python3 build_corpus.py   # needs pdfplumber and wordfreq
 node embed.mjs
 node eval.mjs             # 51 sample questions; checks the provision cited and the explainer shown

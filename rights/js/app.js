@@ -6,8 +6,8 @@
 // 5. optional: send only those passages to Claude with the visitor's own API key
 import { search, buildBM25, buildGuideBM25, guideMap } from './retrieve.js';
 
-const TRANSFORMERS = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
-const ANTHROPIC_SDK = 'https://esm.sh/@anthropic-ai/sdk@0.137.0';
+const TRANSFORMERS = new URL('../vendor/transformers/', import.meta.url).href;
+const ANTHROPIC_API = 'https://api.anthropic.com/v1/messages?beta=true';
 const KEY_STORE = 'kyr-anthropic-key';
 
 const $ = (s) => document.querySelector(s);
@@ -17,7 +17,7 @@ let store = null;
 let meta = null;
 let embedder = null;     // null until the model is ready
 let embedFailed = false;
-let sessionKey = recall();
+let sessionKey = '';      // kept in memory only: closing or reloading the page forgets it
 const waiting = [];      // keyword-only answers to redo once the model is ready
 
 const EXAMPLES = [
@@ -31,13 +31,8 @@ const EXAMPLES = [
   'Can women vote? When did that start?',
 ];
 
-// Some browsers block storage (private windows, strict settings); the site works without it.
-function recall() {
-  try { return localStorage.getItem(KEY_STORE) || ''; } catch { return ''; }
-}
-function remember(key) {
-  try { if (key) localStorage.setItem(KEY_STORE, key); else localStorage.removeItem(KEY_STORE); return true; } catch { return !key; }
-}
+// Earlier versions could save the key in the browser. Delete any saved copy.
+try { localStorage.removeItem(KEY_STORE); } catch { /* storage is blocked, so nothing was saved */ }
 
 function setStatus(t) { statusEl.textContent = t; }
 
@@ -66,8 +61,9 @@ async function loadStore() {
 
 async function loadModel() {
   try {
-    const { pipeline, env } = await import(TRANSFORMERS);
+    const { pipeline, env } = await import(TRANSFORMERS + 'transformers.min.js');
     env.allowLocalModels = false;
+    env.backends.onnx.wasm.wasmPaths = TRANSFORMERS;
     embedder = await pipeline('feature-extraction', meta.model, { dtype: meta.dtype });
     setStatus(`Ready. Searching ${store.chunks.length} passages from ${new Set(store.chunks.map((c) => c.doc)).size} official documents.`);
   } catch (e) {
@@ -220,6 +216,23 @@ function renderAnswer(question, res, replaces) {
 }
 
 // ---------------------------------------------------------------- optional Claude answer
+async function askClaude(body) {
+  const res = await fetch(ANTHROPIC_API, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': sessionKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-beta': 'server-side-fallback-2026-07-01',
+      'anthropic-dangerous-direct-browser-access': 'true', // the visitor's own key, sent from their own browser
+    },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw Object.assign(new Error(data?.error?.message || 'request failed'), { status: res.status });
+  return data;
+}
+
 async function claudeAnswer(question, res, art) {
   if (!sessionKey) return;
   const box = art.querySelector('.ai');
@@ -234,12 +247,9 @@ async function claudeAnswer(question, res, art) {
   const explainer = g ? `Site explainer, ${res.confidence === 'clear' ? 'matching this question' : 'which may or may not fit this question'} (background, not official text):\n` +
     [g.title, g.plain, g.why, g.now && `What has changed since: ${g.now}`].filter(Boolean).join('\n') : '';
   try {
-    const { default: Anthropic } = await import(ANTHROPIC_SDK);
-    const client = new Anthropic({ apiKey: sessionKey, dangerouslyAllowBrowser: true });
-    const msg = await client.beta.messages.create({
+    const msg = await askClaude({
       model: 'claude-opus-5-5',
       max_tokens: 2000,
-      betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'low' },
       system: 'You answer questions about rights and laws in the United States for the know.your.rights. website. ' +
@@ -293,23 +303,18 @@ function initSettings() {
   const panel = $('#settings');
   const btn = $('#settings-btn');
   const keyIn = $('#api-key');
-  const keep = $('#remember-key');
   const status = $('#key-status');
-  keep.checked = !!recall();
-  keyIn.value = sessionKey;
-  status.textContent = sessionKey ? 'Claude answers are on.' : 'Claude answers are off.';
+  status.textContent = 'Claude answers are off.';
   btn.addEventListener('click', () => {
     panel.hidden = !panel.hidden;
     btn.setAttribute('aria-expanded', String(!panel.hidden));
   });
   $('#save-key').addEventListener('click', () => {
     sessionKey = keyIn.value.trim();
-    const saved = remember(keep.checked ? sessionKey : '');
-    status.textContent = !sessionKey ? 'Claude answers are off.'
-      : saved ? 'Saved. Claude answers are on.' : 'Claude answers are on, but this browser would not remember the key.';
+    status.textContent = sessionKey ? 'Claude answers are on until you close or reload this page.' : 'Claude answers are off.';
   });
   $('#clear-key').addEventListener('click', () => {
-    sessionKey = ''; keyIn.value = ''; remember('');
+    sessionKey = ''; keyIn.value = '';
     status.textContent = 'Key forgotten. Claude answers are off.';
   });
 }
