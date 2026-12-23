@@ -9,8 +9,10 @@ and how to fix it.
 python3 home_monitor.py            # Windows: py home_monitor.py  (pyw to run with no window)
 ```
 
-Then open the address it prints (like `http://192.168.1.23:8765`) on any phone or
-laptop on your Wi-Fi.
+Then open http://localhost:8765 on that computer. To open it on phones and laptops on
+your Wi-Fi too, start it with `--phones` and use the address it prints (like
+`http://192.168.1.23:8765`). Anyone on your Wi-Fi can then see the page, so use it only
+on a network you trust.
 
 ## What it checks, in order
 
@@ -51,6 +53,7 @@ The monitor only reads that file and serves it at `/api/agent`.
 --once                 run one check, print a report, exit
 --simulate router-down show a pretend problem (also: ok, internet-down, dns,
                        unstable, device-offline, weak-wifi)
+--phones               let phones and laptops on your Wi-Fi open the page
 --interval 30          seconds between checks
 --port 8765            web page port
 ```

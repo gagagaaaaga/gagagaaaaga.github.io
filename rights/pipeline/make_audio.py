@@ -25,6 +25,7 @@ Run:  pip install kokoro-onnx soundfile numpy   (and install ffmpeg)
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import subprocess
 import sys
@@ -40,11 +41,26 @@ HERE = Path(__file__).resolve().parent
 AUDIO = HERE.parent / "audio"
 MODEL_RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 MODEL_FILE, VOICES_FILE = "kokoro-v1.0.onnx", "voices-v1.0.bin"
+# Fingerprints of the files as published, recorded 2026-12-23. A download that doesn't match is refused.
+SHA256 = {
+    MODEL_FILE: "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+    VOICES_FILE: "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+}
 
 SENTENCE_PAUSE = 0.18   # seconds of silence after each sentence
 PARAGRAPH_PAUSE = 0.55  # extra silence after each paragraph
 # Text that reads badly aloud -> what the voice should say instead.
 SPOKEN_FIXES = {"Stat.": "Stat", "seven-oh-three": "seven oh three"}
+
+
+def check_file(path: Path, name: str) -> None:
+    """Stop unless the file is exactly the one we expect."""
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        while block := f.read(1 << 20):
+            digest.update(block)
+    if digest.hexdigest() != SHA256[name]:
+        sys.exit(f"{path} is not the expected file. Delete it and try again; if it still fails, don't use it.")
 
 
 def model_files(folder: Path) -> tuple[Path, Path]:
@@ -57,7 +73,10 @@ def model_files(folder: Path) -> tuple[Path, Path]:
             print(f"downloading {name} (first run only)", file=sys.stderr, flush=True)
             partial = path.with_name(name + ".part")
             urllib.request.urlretrieve(MODEL_RELEASE + name, partial)
+            check_file(partial, name)
             partial.rename(path)
+        else:
+            check_file(path, name)
         paths.append(path)
     return paths[0], paths[1]
 

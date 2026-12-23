@@ -1,17 +1,22 @@
 /* Keeps the site usable when the internet is down: the moment you need it most.
    Site files are served from the cache and refreshed in the background.
    Live status from the home monitor (/api/...) is never cached. */
-const CACHE = "homefix-v2";
+const CACHE = "homefix-v4";
 const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "learned.json", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    (async () => {
+      const old = (await caches.keys()).filter((k) => k.startsWith("homefix-") && k !== CACHE);
+      await Promise.all(old.map((k) => caches.delete(k)));
+      await self.clients.claim();
+      // Pages opened from the old copy reload once, so everyone moves to the new version now.
+      if (old.length) for (const c of await self.clients.matchAll({ type: "window" })) c.navigate(c.url).catch(() => {});
+    })()
   );
 });
 

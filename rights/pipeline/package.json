@@ -11,5 +11,9 @@
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1"
+  },
+  "overrides": {
+    "sharp": "^0.35.0",
+    "tar": "^8.0.2"
   }
 }
