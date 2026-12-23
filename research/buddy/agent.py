@@ -17,7 +17,7 @@ from typing import Callable
 from urllib.parse import urlparse
 
 from . import web
-from .llm import Claude, LLMError
+from .llm import Claude, LLMError, keep_inside, tagged
 
 MIN_SOURCES, MAX_SOURCES = 5, 10
 MAX_STEPS = 8
@@ -116,9 +116,9 @@ def describe(book: Notebook, steps_left: int) -> str:
     """The notebook as text: what Claude sees before each decision."""
     lines = [f"Today is {date.today():%B %d, %Y}.", f"Question: {book.question}", f"Steps left: {steps_left}",
              f"Searches done: {'; '.join(book.searches) or 'none'}", "", f"Sources read ({len(book.sources)}):"]
-    lines += [f"- {s.site}, {s.kind}, {s.published or 'no date'}: {escape(s.gist)}" for s in book.sources] or ["- none"]
+    lines += [f"- {s.site}, {s.kind}, {tagged('source', f"{s.published or 'no date'}: {s.gist}")}" for s in book.sources] or ["- none"]
     lines.append("\nResults:")
-    lines += [f"<result id={key} status=\"{item['status']}\">{escape(item['title'][:150])} | {escape(item['url'][:200])}</result>"
+    lines += [f"<result id={key} status=\"{escape(' '.join(item['status'].split()))}\">{escape(' '.join(item['title'].split())[:150])} | {escape(item['url'][:200])}</result>"
               for key, item in book.results.items()] or ["none yet"]
     return "\n".join(lines)
 
@@ -134,20 +134,34 @@ def site_of(url: str) -> str:
 def run_searches(llm: Claude, book: Notebook, queries: list[str], log: Log) -> None:
     queries = [query.strip() for query in queries if query.strip() and query.strip() not in book.searches][:3]
     known = {item["url"] for item in book.results.values()}
+
+    def attempt(query: str):
+        try:
+            return llm.search(query)
+        except LLMError as error:
+            return error
+
     with ThreadPoolExecutor(WORKERS) as pool:
-        for query, found in zip(queries, pool.map(llm.search, queries)):
-            book.searches.append(query)
-            fresh = [item for item in found if item["url"] not in known]
-            for item in fresh:
-                known.add(item["url"])
-                book.results[f"R{len(book.results) + 1}"] = {**item, "status": "unread"}
-            log(f"Searched \"{query}\": {count(len(fresh), 'new result')}")
+        outcomes = list(pool.map(attempt, queries))
+    if outcomes and not book.results and all(isinstance(outcome, LLMError) for outcome in outcomes):
+        raise outcomes[0]  # nothing to go on, and Claude itself is probably unreachable
+    for query, found in zip(queries, outcomes):
+        if isinstance(found, LLMError):
+            book.searches.append(f"{query} (failed)")
+            log(f"The search \"{query}\" failed, so carrying on without it: {found}")
+            continue
+        book.searches.append(query)
+        fresh = [item for item in found if item["url"] not in known]
+        for item in fresh:
+            known.add(item["url"])
+            book.results[f"R{len(book.results) + 1}"] = {**item, "status": "unread"}
+        log(f"Searched \"{query}\": {count(len(fresh), 'new result')}")
 
 
 def study(llm: Claude, question: str, url: str) -> tuple[web.Page, dict, list[tuple[str, str]], int]:
     """Open one page and take notes. Only quotes that are really in the page survive."""
     page = web.open_page(url)
-    notes = llm.ask(TAKE_NOTES, f"Question: {question}\n\n<page url=\"{escape(page.url)}\">\n{page.text[:PAGE_LIMIT]}\n</page>", NOTES, "low")
+    notes = llm.ask(TAKE_NOTES, f"Question: {question}\n\n<page url=\"{escape(page.url)}\">\n{keep_inside(page.text[:PAGE_LIMIT])}\n</page>", NOTES, "low")
     real = []
     for finding in notes["findings"][:8]:
         spot = web.find_quote(finding["quote"], page.text)
@@ -249,7 +263,7 @@ WRITE = """Write a research report that answers the question, using only the evi
 Write it as claims. Each claim is one sentence making one point, with "evidence" listing the ids whose quotes prove it.
 - A checker will read each claim beside its quotes and delete it if the quotes don't prove all of it. So never say more than the
   quotes do: keep "may", "in mice", "in 2019", "about"; don't turn a link into a cause; don't generalize from one group to everyone.
-- Every number must appear in a quote you cite. Don't calculate new ones.
+- Every number, in digits or in words, must appear in a quote you cite. Don't calculate new ones.
 - Cite several sources for one claim only if each of them supports it.
 - "short_answer": 2 to 4 claims that answer the question directly, including how settled it is.
 - "sections": 2 to 5, each comparing what different sources found. Headings are short neutral topics, never findings.
@@ -262,8 +276,8 @@ DRAFT = shape(short_answer=list_of(CLAIM), sections=list_of(shape(heading=TEXT, 
 def show_evidence(book: Notebook) -> str:
     parts = [f"Question: {book.question}"]
     for source in book.sources:
-        parts.append(f"\nSource {source.number}: {escape(source.title)} ({source.site}, {source.kind}, {source.published or 'no date'})")
-        parts += [f"<quote id={item.id}>{escape(item.quote, quote=False)}</quote> means: {escape(item.means, quote=False)}"
+        parts.append(f"\nSource {source.number}: {tagged('source', source.title)} ({source.site}, {source.kind}, {tagged('note', source.published or 'no date')})")
+        parts += [f"<quote id={item.id}>{escape(item.quote, quote=False)}</quote> means: {tagged('note', item.means)}"
                   for item in source.evidence]
     return "\n".join(parts)
 
@@ -273,5 +287,5 @@ def find_conflicts(llm: Claude, book: Notebook) -> list[dict]:
 
 
 def write_claims(llm: Claude, book: Notebook, conflicts: list[dict]) -> dict:
-    listed = "\n".join(f"- {c['topic']}: " + " / ".join(side["text"] for side in c["sides"]) for c in conflicts) or "none found"
-    return llm.ask(WRITE, f"{show_evidence(book)}\n\nConflicts between sources:\n{escape(listed, quote=False)}", DRAFT, "medium")
+    listed = "\n".join("- " + tagged("note", f"{c['topic']}: " + " / ".join(side["text"] for side in c["sides"])) for c in conflicts) or "none found"
+    return llm.ask(WRITE, f"{show_evidence(book)}\n\nConflicts between sources:\n{listed}", DRAFT, "medium")

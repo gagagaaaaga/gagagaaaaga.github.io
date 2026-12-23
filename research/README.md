@@ -37,7 +37,7 @@ That folder is never uploaded.
 The three checks:
 
 1. **The quote is real.** Code finds it word for word in the saved page text.
-2. **The numbers match.** Every number in the claim must be in a quote it cites.
+2. **The numbers match.** Every number in the claim, in digits or in words, must be in a quote it cites.
 3. **The quote proves the claim.** A separate Claude call judges the claim against the quote and the text around it, without seeing your question.
 
 ## What it can't promise
@@ -45,7 +45,13 @@ The three checks:
 - It proves that a source *says* something, not that the source is *right*.
 - The judge in check 3 is an AI and can make mistakes. Click through before relying on anything important.
 - Section headings, "Still unanswered" and the guesses about why sources differ are the agent's own words, not checked claims.
-- Sites that need a login or block automated readers are skipped.
+- Sites that need a login or block automated readers are skipped, and so is any page that takes over a minute to read.
+- Text a page hides through a separate style sheet can still be read as if it were visible.
+
+## Packages
+
+`requirements.txt` lists exact versions with their fingerprints, so an altered download is refused. To update them, change `requirements.in`
+if needed and run the command at the top of that file.
 
 ## Tests
 

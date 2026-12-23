@@ -14,10 +14,11 @@ from __future__ import annotations
 import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from decimal import Decimal
 from html import escape
 
 from .agent import TEXT, TEXTS, WORKERS, Log, Notebook, count, list_of, shape
-from .llm import Claude
+from .llm import Claude, tagged
 from .web import find_quote
 
 BATCH = 6       # claims per judge call: few enough that each one gets real attention
@@ -63,19 +64,36 @@ REFEREE = """Each item below shows statements from different sources that were f
 - "no conflict": they agree or are about different things"""
 RULINGS = shape(items=list_of(shape(id=TEXT, ruling={"type": "string", "enum": ["conflict", "different scope", "no conflict"]})))
 
-WORDS = {word: str(n) for n, word in enumerate(
-    "zero one two three four five six seven eight nine ten eleven twelve".split())}
+WORDS = {word: n for n, word in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen".split())}
+WORDS |= {word: 10 * n for n, word in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+SCALES = {"hundred": 100, "thousand": 1000, "million": 10**6, "billion": 10**9}
+NUMBER = re.compile(
+    r"(?P<digits>\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:[ -](?P<scale>hundred|thousand|million|billion)\b)?"
+    r"|\b(?P<word>(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[ -](?:one|two|three|four|five|six|seven|eight|nine)\b"
+    rf"|(?:{'|'.join(WORDS)})\b)(?:[ -](?P<word_scale>hundred|thousand|million|billion)\b)?", re.IGNORECASE)
+COUNTED = re.compile(rf"\b({'|'.join(WORDS)})(?= (?:[\w-]+ ){{0,2}}(?:studies|trials|reviews|sources|reports|papers|articles)\b)",
+                     re.IGNORECASE)
 
 
-def numbers(text: str) -> set[str]:
-    """Every number in the text, written one standard way: "1,200" and "1200.0" both become "1200"."""
+def numbers(text: str, generous: bool = False) -> set[str]:
+    """Every number in the text, written one standard way: "1,200", "1200.0" and "1.2 thousand" all become "1200".
+
+    Number words count too, so "nine in ten" needs a quote with both. "One" alone doesn't, since it is mostly
+    used for "one study". Generous is for quotes: it also lists "one", and "5" for "5 million" (as in "5 to 6 million").
+    """
     found = set()
-    for match in re.findall(r"\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?", text):
-        plain = match.replace(",", "")
-        if "." in plain:
-            plain = plain.rstrip("0").rstrip(".")
-        found.add(plain.lstrip("0") or "0")
-    return found
+    for match in NUMBER.finditer(text):
+        if match["digits"]:
+            value, scale = Decimal(match["digits"].replace(",", "")), match["scale"]
+        else:
+            value, scale = Decimal(sum(WORDS[word] for word in re.split("[ -]", match["word"].lower()))), match["word_scale"]
+            if value == 1 and not scale and not generous:
+                continue
+        values = {value * SCALES[scale.lower()] if scale else value} | ({value} if generous else set())
+        found |= {format(each, "f").rstrip("0").rstrip(".") if "." in format(each, "f") else format(each, "f") for each in values}
+    return {number.lstrip("0") or "0" for number in found}
 
 
 def check_by_code(claim: Claim, book: Notebook) -> str:
@@ -87,8 +105,10 @@ def check_by_code(claim: Claim, book: Notebook) -> str:
     if not real:
         return "It has no citation that exists."
     quotes = " ".join(known[key].quote for key in real)
-    spelled = {WORDS[word] for word in re.findall(r"[a-z]+", quotes.lower()) if word in WORDS}
-    missing = numbers(claim.text) - numbers(quotes) - spelled
+    # "Two trials found..." may count the sources it cites, which no single quote would say.
+    cited = len({known[key].source for key in real})
+    text = COUNTED.sub(lambda match: match[0] if WORDS[match[1].lower()] != cited else "", claim.text)
+    missing = numbers(text) - numbers(quotes, generous=True)
     if missing:
         return f"These numbers are not in the quotes it cites: {', '.join(sorted(missing))}."
     return ""
@@ -106,9 +126,9 @@ def in_context(book: Notebook, key: str) -> str:
 def show(claims: list[Claim], book: Notebook, with_problem: bool = False) -> str:
     parts = []
     for number, claim in enumerate(claims):
-        parts.append(f"\nClaim C{number}: {escape(claim.text, quote=False)}")
+        parts.append(f"\nClaim C{number}: {escape(' '.join(claim.text.split()), quote=False)}")
         if with_problem:
-            parts.append(f"Why it failed: {escape(claim.problem, quote=False)}")
+            parts.append(f"Why it failed: {tagged('note', claim.problem)}")
         parts += [in_context(book, key) for key in claim.evidence]
     return "\n".join(parts)
 
@@ -186,7 +206,7 @@ def verify(llm: Claude, book: Notebook, draft: dict, conflicts: list[dict], log:
     disputes = [d for d in disputes
                 if len(d["sides"]) > 1 and len({evidence[key].source for side in d["sides"] for key in side.evidence}) > 1]
     if disputes:
-        listed = "\n".join(f"\nItem D{n}:\n" + "\n".join(f"- {escape(side.text, quote=False)}\n  {in_context(book, side.evidence[0])}"
+        listed = "\n".join(f"\nItem D{n}:\n" + "\n".join(f"- {tagged('note', side.text)}\n  {in_context(book, side.evidence[0])}"
                                                           for side in d["sides"]) for n, d in enumerate(disputes))
         rulings = {r["id"]: r["ruling"] for r in llm.ask(REFEREE, listed, RULINGS, "medium")["items"]}
         for number, dispute in enumerate(disputes):

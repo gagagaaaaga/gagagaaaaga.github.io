@@ -7,18 +7,27 @@ from __future__ import annotations
 
 import io
 import ipaddress
+import json
 import logging
+import os
 import re
 import socket
+import subprocess
+import sys
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
 from urllib.request import getproxies
 
 import requests
 from bs4 import BeautifulSoup
-from bs4.element import PreformattedString
+from bs4.element import PreformattedString, Tag
 from pypdf import PdfReader
+from requests.adapters import HTTPAdapter
+from urllib3.connection import HTTPConnection, HTTPSConnection
+from urllib3.connectionpool import HTTPConnectionPool, HTTPSConnectionPool
+from urllib3.exceptions import ConnectTimeoutError, NewConnectionError
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)  # it prints a warning for every unusual font
 
@@ -28,11 +37,15 @@ HEADERS = {
     "Accept-Language": "en",
 }
 MAX_BYTES = 15_000_000
+MAX_HTML = 3_000_000
+MAX_TEXT = 300_000  # characters kept from one page
+TIME_LIMIT = 60  # seconds to download and read one page, start to finish
 MAX_REDIRECTS = 5
 PUBMED = re.compile(r"https?://(?:pubmed\.ncbi\.nlm\.nih\.gov|www\.ncbi\.nlm\.nih\.gov/pubmed)/(\d+)/?(?:[?#].*)?$")
 PUBMED_TEXT = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id={}&rettype=abstract&retmode=text"
 MIN_TEXT = 400  # characters; less than this is usually a cookie wall or an error page
 NOT_CONTENT = ["script", "style", "noscript", "template", "title", "svg", "iframe", "form", "button", "nav", "footer"]
+HIDDEN = re.compile(r"display:none|visibility:hidden|(?:opacity|font-size):0(?:\.0+)?(?![\d.])")
 BLOCKS = ["p", "div", "section", "article", "main", "header", "aside", "li", "ul", "ol", "dl", "dt", "dd",
           "table", "tr", "td", "th", "caption", "figcaption", "blockquote", "pre", "br", "hr",
           "h1", "h2", "h3", "h4", "h5", "h6"]
@@ -50,43 +63,103 @@ class Page:
     is_pdf: bool = False
 
 
+def public_addresses(name: str) -> list[str]:
+    """Look a website's name up, and refuse it if any answer isn't on the public internet."""
+    found = list(dict.fromkeys(info[4][0] for info in socket.getaddrinfo(name, None, type=socket.SOCK_STREAM)))
+    for address in found:
+        number = ipaddress.ip_address(address.split("%")[0])
+        number = getattr(number, "ipv4_mapped", None) or number
+        if not number.is_global or number.is_multicast:
+            raise PageError("points to a private network address")
+    return found
+
+
 def check_public(url: str) -> None:
     """Refuse anything that isn't an ordinary public website.
 
     Links come from the internet, so without this a page could point the agent at your
     router or another device on your home network.
     """
-    parts = urlparse(url)
-    if parts.scheme not in ("http", "https") or not parts.hostname:
+    if re.search(r"[\\\s\x00-\x1f\x7f]", url):
+        raise PageError("not a web link")  # programs disagree on which site such a link means
+    try:
+        parts = urlparse(url)
+        usable = parts.scheme in ("http", "https") and parts.hostname and "@" not in parts.netloc
+    except ValueError:
+        usable = False
+    if not usable:
         raise PageError("not a web link")
     try:
-        found = {info[4][0] for info in socket.getaddrinfo(parts.hostname, None)}
+        public_addresses(parts.hostname)
     except (socket.gaierror, UnicodeError):
         if getproxies().get(parts.scheme):
             return  # behind a proxy, and the proxy looks names up for us
         raise PageError("could not find that website") from None
-    if any(not ipaddress.ip_address(address.split("%")[0]).is_global for address in found):
-        raise PageError("points to a private network address")
+
+
+class PublicOnly:
+    """Connects only to an address that was just checked, so a name can't change its answer after the check."""
+
+    def _new_conn(self):
+        name = self._dns_host
+        try:
+            addresses = public_addresses(name)
+            for address in addresses:
+                self._dns_host = address  # the site's name is still what its certificate is checked against
+                try:
+                    return super()._new_conn()
+                except (ConnectTimeoutError, NewConnectionError):
+                    if address == addresses[-1]:
+                        raise
+        except (socket.gaierror, UnicodeError):
+            raise PageError("could not find that website") from None
+        finally:
+            self._dns_host = name
+
+
+class PublicHTTP(PublicOnly, HTTPConnection):
+    pass
+
+
+class PublicHTTPS(PublicOnly, HTTPSConnection):
+    pass
+
+
+class PublicHTTPPool(HTTPConnectionPool):
+    ConnectionCls = PublicHTTP
+
+
+class PublicHTTPSPool(HTTPSConnectionPool):
+    ConnectionCls = PublicHTTPS
+
+
+class PublicAdapter(HTTPAdapter):
+    def init_poolmanager(self, *args, **kwargs) -> None:
+        super().init_poolmanager(*args, **kwargs)
+        self.poolmanager.pool_classes_by_scheme = {"http": PublicHTTPPool, "https": PublicHTTPSPool}
 
 
 def download(url: str) -> tuple[str, str, str | None, bytes]:
     """Follow redirects one at a time, checking each stop. Returns (final url, type, charset, body)."""
-    for _ in range(MAX_REDIRECTS + 1):
-        check_public(url)
-        with requests.get(url, headers=HEADERS, timeout=(10, 25), stream=True, allow_redirects=False) as reply:
-            if reply.is_redirect:
-                url = urljoin(url, reply.headers["Location"])
-                continue
-            if reply.status_code != 200:
-                raise PageError(f"the site answered with error {reply.status_code}")
-            body = bytearray()
-            for piece in reply.iter_content(65536):
-                body += piece
-                if len(body) > MAX_BYTES:
-                    raise PageError("file is too large")
-            header = reply.headers.get("Content-Type", "").lower()
-            charset = re.search(r"charset=[\"']?([\w-]+)", header)
-            return url, header.split(";")[0].strip(), charset and charset[1], bytes(body)
+    with requests.Session() as session:
+        for scheme in ("http://", "https://"):
+            session.mount(scheme, PublicAdapter())
+        for _ in range(MAX_REDIRECTS + 1):
+            check_public(url)
+            with session.get(url, headers=HEADERS, timeout=(10, 25), stream=True, allow_redirects=False) as reply:
+                if reply.is_redirect:
+                    url = urljoin(url, reply.headers["Location"])
+                    continue
+                if reply.status_code != 200:
+                    raise PageError(f"the site answered with error {reply.status_code}")
+                header = reply.headers.get("Content-Type", "").lower()
+                body = bytearray()
+                for piece in reply.iter_content(65536):
+                    body += piece
+                    if len(body) > (MAX_HTML if "html" in header else MAX_BYTES):
+                        raise PageError("file is too large")
+                charset = re.search(r"charset=[\"']?([\w-]+)", header)
+                return url, header.split(";")[0].strip(), charset and charset[1], bytes(body)
     raise PageError("too many redirects")
 
 
@@ -95,20 +168,30 @@ def tidy(text: str) -> str:
     return "\n".join(line for line in lines if line)
 
 
+def is_hidden(tag: Tag) -> bool:
+    """Whether the page marks this part as not shown. Hiding done in a separate style sheet can't be seen from here."""
+    if tag.name in ("html", "body"):
+        return False  # some sites hide the whole page for a moment while it loads
+    return tag.has_attr("hidden") or bool(HIDDEN.search(re.sub(r"\s+", "", str(tag.get("style", ""))).lower()))
+
+
 def html_to_text(html: bytes | str, charset: str | None = None) -> tuple[str, str]:
     soup = BeautifulSoup(html, "html.parser", from_encoding=charset if isinstance(html, bytes) else None)
     title = tidy(soup.title.get_text()) if soup.title else ""
-    for tag in soup(NOT_CONTENT):
-        tag.decompose()
-    for hidden in soup.find_all(string=lambda text: isinstance(text, PreformattedString)):
-        hidden.extract()  # comments and other markup a reader never sees
-    for words in soup.find_all(string=re.compile("\n")):  # line breaks in the source mean nothing in HTML
-        if not words.find_parent("pre"):
-            words.replace_with(re.sub(r"\s+", " ", words))
-    for tag in soup.find_all(BLOCKS):
-        tag.insert_before("\n")
-        tag.append("\n")
-    return title.replace("\n", " "), tidy(soup.get_text())
+    parts: list[str] = []
+    waiting = [(soup, False)]  # what is still to be read, next item last; the flag means "inside <pre>"
+    while waiting:
+        node, as_typed = waiting.pop()
+        if isinstance(node, Tag):
+            if node.name in NOT_CONTENT or is_hidden(node):
+                continue
+            if node.name in BLOCKS:
+                parts.append("\n")
+                waiting.append(("\n", True))
+            waiting += [(child, as_typed or node.name == "pre") for child in reversed(node.contents)]
+        elif not isinstance(node, PreformattedString):  # comments and other markup a reader never sees
+            parts.append(node if as_typed else re.sub(r"\s+", " ", node))  # line breaks in the source mean nothing in HTML
+    return title.replace("\n", " "), tidy("".join(parts))
 
 
 def pdf_to_text(body: bytes) -> tuple[str, str]:
@@ -138,7 +221,7 @@ def open_pubmed(url: str, number: str) -> Page:
     return Page(url, paragraphs[1] if len(paragraphs) > 1 else "", text)
 
 
-def open_page(url: str) -> Page:
+def read_page(url: str) -> Page:
     """Download a link and return its readable text, or raise PageError saying why not."""
     try:
         pubmed = PUBMED.match(url)
@@ -149,9 +232,11 @@ def open_page(url: str) -> Page:
         if is_pdf:
             title, text = pdf_to_text(body)
         elif kind in ("text/html", "application/xhtml+xml", "text/plain", ""):
+            if len(body) > MAX_HTML:
+                raise PageError("file is too large")
             title, text = html_to_text(body, charset)
         else:
-            raise PageError(f"can't read this kind of file ({kind})")
+            raise PageError("can't read this kind of file")
     except PageError:
         raise
     except requests.RequestException as error:
@@ -160,7 +245,27 @@ def open_page(url: str) -> Page:
         raise PageError(f"could not read the file ({type(error).__name__})") from error
     if len(text) < MIN_TEXT:
         raise PageError("no readable text (it may need a login or block automated readers)")
-    return Page(tidy_link(url, final), title, text, is_pdf)
+    return Page(tidy_link(url, final), title[:300], text[:MAX_TEXT], is_pdf)
+
+
+def open_page(url: str) -> Page:
+    """read_page in a separate Python process, which is stopped if it takes too long.
+
+    A slow website or a page built to be hard to read can then only cost its own time limit.
+    """
+    quiet = {key: value for key, value in os.environ.items() if not key.startswith("ANTHROPIC_")}  # it needs no key
+    try:
+        done = subprocess.run([sys.executable, "-m", "buddy.web"], input=json.dumps(url).encode(), capture_output=True,
+                              cwd=Path(__file__).resolve().parent.parent, env=quiet, timeout=TIME_LIMIT)
+    except subprocess.TimeoutExpired:
+        raise PageError("took too long to read") from None
+    try:
+        answer = json.loads(done.stdout)
+    except ValueError:
+        raise PageError("could not read the file") from None
+    if "problem" in answer:
+        raise PageError(answer["problem"])
+    return Page(**answer)
 
 
 # --- Finding a quote inside a page ------------------------------------------------------
@@ -212,3 +317,11 @@ def link_to_quote(url: str, quoted: str, is_pdf: bool) -> str:
     part = lambda some: quote(" ".join(some), safe="").replace("-", "%2D")
     target = part(words) if len(words) <= 10 else f"{part(words[:5])},{part(words[-5:])}"
     return f"{url.split('#')[0]}#:~:text={target}"
+
+
+if __name__ == "__main__":  # the separate process started by open_page
+    try:
+        answer = asdict(read_page(json.loads(sys.stdin.buffer.read())))
+    except PageError as problem:
+        answer = {"problem": str(problem)}
+    sys.stdout.write(json.dumps(answer))  # plain ASCII, so it reads the same on every computer

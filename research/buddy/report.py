@@ -45,30 +45,36 @@ def cited_sources(claim, book: Notebook) -> list[int]:
     return sorted({evidence[key].source for key in claim.evidence})
 
 
+def plain(text: str) -> str:
+    """Text from the web or from Claude, on one line, with nothing in it that Markdown would turn into a link, picture or code."""
+    return re.sub(r"([\\`*_\[\]<>&~|#])", r"\\\1", " ".join(text.split()))
+
+
 def to_markdown(book: Notebook, result: dict) -> str:
-    say = lambda claim: f"{claim.text} " + "".join(f"[{n}]" for n in cited_sources(claim, book))
-    out = [f"# {book.question}", "", f"*{datetime.now():%B %d, %Y}. {len(book.sources)} sources read.*", ""]
+    say = lambda claim: f"{plain(claim.text)} " + "".join(f"[{n}]" for n in cited_sources(claim, book))
+    out = [f"# {plain(book.question)}", "", f"*{datetime.now():%B %d, %Y}. {len(book.sources)} sources read.*", ""]
     out += [f"> {note}\n" for note in warnings(book)]
     out += ["## Short answer", ""] + ([f"- {say(c)}" for c in result["answer"]] or ["No direct answer survived the source check."]) + [""]
     out += ["## Where sources conflict", ""]
     for dispute in result["conflicts"]:
-        out += [f"**{dispute['topic']}**", ""] + [f"- {say(side)}" for side in dispute["sides"]]
+        out += [f"**{plain(dispute['topic'])}**", ""] + [f"- {say(side)}" for side in dispute["sides"]]
         if dispute["ruling"] == "different scope":
             out += ["", SCOPE_NOTE]
-        out += ["", f"*Possible reason (the agent's guess, not from a source): {dispute['why']}*", ""]
+        out += ["", f"*Possible reason (the agent's guess, not from a source): {plain(dispute['why'])}*", ""]
     if not result["conflicts"]:
         out += [no_conflicts(book), ""]
     for section in result["sections"]:
-        out += [f"## {section['heading']}", ""] + [f"- {say(c)}" for c in section["claims"]] + [""]
+        out += [f"## {plain(section['heading'])}", ""] + [f"- {say(c)}" for c in section["claims"]] + [""]
     if result["gaps"]:
-        out += ["## Still unanswered", "", *[f"- {gap}" for gap in result["gaps"]], ""]
+        out += ["## Still unanswered", "", *[f"- {plain(gap)}" for gap in result["gaps"]], ""]
     out += ["## Sources and the exact words cited", ""]
     used = used_evidence(result)
     for source in book.sources:
-        out.append(f"{source.number}. [{re.sub(r'[][]', '', source.title)}](<{source.url}>), {source.site}, {source.kind}, {source.published or 'no date shown'}")
-        out += [f"   > {' '.join(item.quote.split())}\n" for item in source.evidence if item.id in used] or ["   Read, but not cited.\n"]
+        link = source.url.replace("<", "%3C").replace(">", "%3E")
+        out.append(f"{source.number}. [{plain(source.title)}](<{link}>), {source.site}, {source.kind}, {plain(source.published or 'no date shown')}")
+        out += [f"   > {plain(item.quote)}\n" for item in source.evidence if item.id in used] or ["   Read, but not cited.\n"]
     out += ["## How this was checked", "", check_summary(result), ""]
-    out += [f"- Removed: \"{claim.text}\" ({claim.problem})" for claim in result["removed"]]
+    out += [f"- Removed: \"{plain(claim.text)}\" ({plain(claim.problem)})" for claim in result["removed"]]
     return "\n".join(out) + "\n"
 
 
