@@ -1,5 +1,11 @@
 # gagagaaaaga.github.io
 
+## Research buddy: https://gagagaaaaga.github.io/research/
+
+An AI research agent in Python that runs on your own PC. It reads 5 to 10 sources, compares them, shows
+where they conflict, and removes any claim its cited source doesn't prove. The link is a spoken lesson on
+how it works. To set it up, see `research/README.md`.
+
 ## know.your.rights.: https://gagagaaaaga.github.io/rights/
 
 Ask about your rights and laws in America. Answers explain the right and why it exists,

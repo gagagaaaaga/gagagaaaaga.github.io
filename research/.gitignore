@@ -1,0 +1,5 @@
+# your questions and reports stay on your PC, because this repository is public
+reports/
+.venv/
+models/
+.env

@@ -1,0 +1,7 @@
+# What the buddy needs. requirements.txt is made from this file, with exact versions and their fingerprints:
+#   uv pip compile requirements.in --universal --python-version 3.10 --generate-hashes -o requirements.txt
+requests>=2.31
+beautifulsoup4>=4.12
+pypdf>=5.0
+jsonschema>=4.20
+anthropic>=1.5

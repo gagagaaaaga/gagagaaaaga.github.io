@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the research buddy works</title>
+<meta name="description" content="A spoken lesson on building an AI research agent in Python that checks its own citations.">
+<link rel="stylesheet" href="buddy/report.css">
+<style>
+audio { width: 100%; margin: 8px 0; }
+pre { overflow-x: auto; background: var(--quote); border-radius: 8px; padding: 14px 16px; font-size: .86rem; line-height: 1.5; }
+@media (min-width: 600px) { .files a { white-space: nowrap; } }
+.files td code, p code { overflow-wrap: anywhere; }
+.files td, .files th { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
+.files { border-collapse: collapse; width: 100%; }
+</style>
+</head>
+<body>
+<main>
+<h1>How the research buddy works</h1>
+<p>The research buddy is an AI agent written in Python. It reads 5 to 10 sources, compares them, and only prints claims that its sources prove. It runs on your own PC, so this page is the lesson, not the buddy itself. <a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/research/README.md">Set it up on your PC</a>.</p>
+
+<h2>Listen to the lesson</h2>
+<audio controls preload="none" src="audio/how-research-buddy-works.mp3"></audio>
+<p class="meta">Just under 7 minutes. The voice is Kokoro, an open-source text-to-speech model.</p>
+
+<h2>Follow along in the code</h2>
+<table class="files">
+<tr><th>Part</th><th>File</th><th>Look for</th></tr>
+<tr><td>Search</td><td><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/research/buddy/llm.py"><code>buddy/llm.py</code></a><br><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/research/buddy/web.py"><code>buddy/web.py</code></a></td><td><code>search</code> gets real links. <code>open_page</code> turns a link into text. <code>find_quote</code> looks up a quote word for word.</td></tr>
+<tr><td>Agent</td><td><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/research/buddy/agent.py"><code>buddy/agent.py</code></a></td><td><code>gather</code> is the loop. <code>find_conflicts</code> compares the sources.</td></tr>
+<tr><td>Verification</td><td><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/research/buddy/verify.py"><code>buddy/verify.py</code></a></td><td><code>check_by_code</code> does checks 1 and 2. <code>check</code> adds the judge.</td></tr>
+<tr><td>Report</td><td><a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/blob/main/research/buddy/report.py"><code>buddy/report.py</code></a></td><td>Plain Python builds the report, so nothing unchecked slips in.</td></tr>
+</table>
+
+<h3 style="margin-top:28px">The agent loop, simplified</h3>
+<pre>for step in range(8):
+    decision = claude.ask(DECIDE, notebook)      # Claude picks the next action
+    if decision is "finish" and sources &gt;= 5:
+        break
+    if decision is "search":
+        notebook.add(search(decision.queries))   # Python does it...
+    else:
+        notebook.add(read_pages(decision.read))  # ...and writes down the result</pre>
+
+<h3>The checkpoint, simplified</h3>
+<pre>for claim in draft:
+    if quote not in saved_page_text:         fail(claim)  # 1. is the quote real?
+    if numbers not in quote:                 fail(claim)  # 2. do they match?
+    if judge(claim, quote) != "supported":   fail(claim)  # 3. does it prove it?
+
+# A failed claim gets one rewrite and all three checks again.
+# If it fails twice, it is removed.</pre>
+
+<h2>Transcript</h2>
+<p>Hi, and welcome. This research buddy reads several sources, compares them, and backs up every claim. In this lesson I'll show you how it was built. There are three parts: how it searches, how it checks its sources, and how the A I agent ties it all together. I'll explain each technical word as we reach it.</p>
+<p>Let's start with the problem. If you ask a chatbot a question, it can answer from memory, and memory can be wrong. It can even make up a source that looks real. You could tell it, please cite your sources. But that's only a request. Nothing stops it from pointing at a page that never said that. So the big idea in this project is simple. The A I does the reading and writing, but it is never trusted to grade its own work. Ordinary Python code holds the evidence and enforces the rules.</p>
+<p>Here is the whole journey of one question. The buddy searches the web. It opens pages and copies out exact quotes. It compares the sources and looks for disagreements. It drafts a report made of small claims, each one tied to quotes. Then every claim goes through a checkpoint. Only the claims that pass get printed.</p>
+<p>Part one: the search integration. Integration just means connecting two systems so that they work together. Here, we connect our Python program to a web search engine. The program sends a search query to Claude with one tool switched on, the web search tool. The search runs, and the results come back as structured data, which means neatly labeled pieces: a title and a link for each result. The code collects those links from the search tool's own output, not from Claude's sentences. That matters, because a link Claude typed from memory could be invented. The code is in a file called L L M dot py.</p>
+<p>A search result is only a title and a link, so next we have to read the page. That is the job of web dot py. It downloads the page, and it strips away menus, buttons, and hidden code, until only the readable text is left. It can read P D F files too. There is also a safety rule. The program refuses any link that points inside your home network, so a strange website can't trick it into talking to your router.</p>
+<p>That page text gets saved, and it becomes our ground truth. Ground truth means the thing we trust and check everything else against. Claude reads the page and picks out up to eight quotes that help answer the question. But before a quote is saved, the code looks for those words in the page text. If even one word or number is different, the quote is thrown away. So a made up quote never gets into the evidence pile.</p>
+<p>Part two: source verification. This is the part that has to be right, and it lives in a file called verify dot py. Verification means proving something, instead of assuming it. Every claim faces three checks.</p>
+<p>Check one: is the quote real? The code looks it up again in the saved page. No A I is involved, so there's nothing to sweet talk.</p>
+<p>Check two: do the numbers match? Say a claim says forty five minutes, but the quote says twenty five. The code catches that, because every number in a claim has to appear in a quote it cites.</p>
+<p>Check three: does the quote actually prove the claim? This one needs an understanding of language, so we use Claude again, but as a judge. The judge is a separate call. It doesn't see your question, or who wrote the claim. It only sees the claim, the quotes, and the text around them. Its instructions are strict. Something can be true and still fail, if the quote doesn't prove it.</p>
+<p>Here's an example. Suppose a page says, walking may help some people fall asleep faster. And the draft says, walking helps people sleep. That sounds close, but the word may is gone, and so are the words some people. The judge marks it as overstated. The claim then gets one chance to be rewritten so it matches the quote, and it goes through all three checks again. If it still fails, it's removed. And the report tells you what was removed, and why.</p>
+<p>One more design choice. If the judge forgets to answer about a claim, that counts as a fail. Engineers call this failing closed. When in doubt, keep it out.</p>
+<p>Conflicts between sources are handled with the same care. One step does nothing except compare the evidence and look for disagreements. Each side of a disagreement is checked just like any other claim. Then a referee step asks, is this a true conflict, or are the sources measuring different things? For example, one study might look at teenagers and another at adults. The report shows you both sides, instead of quietly picking a winner.</p>
+<p>Part three: the A I agent. L L M stands for large language model. That's the kind of A I that Claude is. So what turns an L L M into an agent? A loop. A normal chatbot gets a question and gives one answer. An agent looks at the situation, chooses an action, sees what happened, and chooses again.</p>
+<p>The loop is in a file called agent dot py. On every turn, Python shows Claude a notebook. It lists your question, the searches so far, the sources already read, and the links not opened yet. Claude picks one of three actions: search, read, or finish. Python carries it out, writes the result in the notebook, and goes around again. The notebook is the agent's memory.</p>
+<p>Claude has freedom inside that loop, but the code sets the limits. It aims for at least five sources, and it can never read more than ten. It can use at most two pages from the same website, so one site can't dominate. It gets eight steps at most, so it can't run forever. If it can't find five readable sources in that time, the report warns you.</p>
+<p>One last detail ties it together. The final report is put together by plain Python, in a file called report dot py. By then, no A I is writing anymore. That's why an unchecked claim can't slip in at the end.</p>
+<p>Now, the honest limits. The checks prove that a source says something. They don't prove that the source is right. The judge is still an A I, so it can sometimes make a mistake. The short headings, the list of open questions, and the guesses about why sources disagree are the agent's own words, and the guesses are labeled that way. And some websites block programs, so the buddy can't read everything. That's why every sentence in the report opens up to show the exact words behind it, with a link to the page. For anything important, like your health or your money, click through and read it yourself.</p>
+<p>So, to sum up. Search finds real links. Reading turns pages into exact quotes. The agent loop decides what to do next. And verification makes sure that what you read is what the sources really said. If you want to explore the code, start with verify dot py. It's the heart of the project. Happy researching!</p>
+</main>
+</body>
+</html>
