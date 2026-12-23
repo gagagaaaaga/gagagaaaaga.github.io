@@ -116,7 +116,7 @@ def describe(book: Notebook, steps_left: int) -> str:
     """The notebook as text: what Claude sees before each decision."""
     lines = [f"Today is {date.today():%B %d, %Y}.", f"Question: {book.question}", f"Steps left: {steps_left}",
              f"Searches done: {'; '.join(book.searches) or 'none'}", "", f"Sources read ({len(book.sources)}):"]
-    lines += [f"- {s.site}, {s.kind}, {tagged('source', f"{s.published or 'no date'}: {s.gist}")}" for s in book.sources] or ["- none"]
+    lines += [f"- {s.site}, {s.kind}, {tagged('source', (s.published or 'no date') + ': ' + s.gist)}" for s in book.sources] or ["- none"]
     lines.append("\nResults:")
     lines += [f"<result id={key} status=\"{escape(' '.join(item['status'].split()))}\">{escape(' '.join(item['title'].split())[:150])} | {escape(item['url'][:200])}</result>"
               for key, item in book.results.items()] or ["none yet"]
