@@ -1,12 +1,14 @@
 # Checks pull requests before they can merge. The research agent's may only change
 # fix/learned.json, and that file must pass agent/check_learned.py.
 #
-# pull_request_target makes GitHub use this file and the script from main, so a pull
-# request can't change its own check. Nothing from the pull request is ever run:
-# its learned.json is only read as text.
+# This uses pull_request because GitHub blocks pull_request_target in public
+# repositories by default since 2026-12-02 (runs ended in startup_failure). The
+# checking script still comes from main, and nothing from the pull request's files
+# is run: its learned.json is only read as text. But a pull request that edits this
+# workflow file can change its own check, so look closely at any that touches .github.
 name: agent-check
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, edited]
 permissions:
   contents: read
