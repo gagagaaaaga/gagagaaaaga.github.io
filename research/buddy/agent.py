@@ -210,9 +210,11 @@ def gather(llm: Claude, question: str, log: Log) -> Notebook:
     """Search and read until there is enough to answer, or the step limit is reached."""
     book = Notebook(question)
     for step in range(MAX_STEPS):
+        if len(book.sources) >= MAX_SOURCES:
+            break
         decision = llm.ask(DECIDE, describe(book, MAX_STEPS - step), DECISION, "low")
         action = decision["action"]
-        if len(book.sources) >= MAX_SOURCES or (action == "finish" and len(book.sources) >= MIN_SOURCES):
+        if action == "finish" and len(book.sources) >= MIN_SOURCES:
             break
         log(decision["why"])
         unread = [key for key, item in book.results.items() if item["status"] == "unread"]

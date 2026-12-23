@@ -9,6 +9,7 @@
 <style>
 audio { width: 100%; margin: 8px 0; }
 pre { overflow-x: auto; background: var(--quote); border-radius: 8px; padding: 14px 16px; font-size: .86rem; line-height: 1.5; }
+@media (min-width: 600px) { .files a { white-space: nowrap; } }
 .files td code, p code { overflow-wrap: anywhere; }
 .files td, .files th { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
 .files { border-collapse: collapse; width: 100%; }
@@ -44,9 +45,12 @@ pre { overflow-x: auto; background: var(--quote); border-radius: 8px; padding: 1
 
 <h3>The checkpoint, simplified</h3>
 <pre>for claim in draft:
-    if quote not in saved_page_text:   remove or rewrite   # check 1: is the quote real?
-    if numbers not in quote:           remove or rewrite   # check 2: do the numbers match?
-    if judge(claim, quote) != "supported":  remove or rewrite   # check 3: does it prove the claim?</pre>
+    if quote not in saved_page_text:         fail(claim)  # 1. is the quote real?
+    if numbers not in quote:                 fail(claim)  # 2. do they match?
+    if judge(claim, quote) != "supported":   fail(claim)  # 3. does it prove it?
+
+# A failed claim gets one rewrite and all three checks again.
+# If it fails twice, it is removed.</pre>
 
 <h2>Transcript</h2>
 <p>Hi, and welcome. This research buddy reads several sources, compares them, and backs up every claim. In this lesson I'll show you how it was built. There are three parts: how it searches, how it checks its sources, and how the A I agent ties it all together. I'll explain each technical word as we reach it.</p>
