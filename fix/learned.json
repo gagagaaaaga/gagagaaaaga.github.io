@@ -91,6 +91,14 @@
       "cat": "net"
     },
     {
+      "topic": "Old printer or gadget won't join a new Wi-Fi 6 or Wi-Fi 7 router",
+      "cat": "net"
+    },
+    {
+      "topic": "Wi-Fi option disappeared from a Windows laptop",
+      "cat": "net"
+    },
+    {
       "topic": "Smart thermostat says no power to the R or C wire",
       "cat": "hvac"
     },
@@ -187,6 +195,15 @@
       "result": "added",
       "guide": "modem-light-orange-red",
       "summary": "Blinking orange on a cable box usually means it's still looking for a signal, so wait 15 minutes, then check for an outage and loose cables; if a new box blinks the same way, suspect the line outside."
+    },
+    {
+      "date": "2026-12-23",
+      "topic": "Laptop won't join home Wi-Fi but works on a phone hotspot",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "laptop-wont-join-home-wifi",
+      "summary": "If a laptop joins a phone hotspot but not home Wi-Fi, its Wi-Fi card works, so check the saved network, the driver, and whether the router blocks it or uses WPA3-only security. Fixer sent no new report since lap 42, so there was nothing new to grade."
     }
   ],
   "checks": [
@@ -926,6 +943,139 @@
         {
           "title": "Orange light on modem (Netgear forum)",
           "url": "https://community.netgear.com/t5/Cable-Modems-Gateways/Orange-light-on-modem/td-p/2183957"
+        }
+      ]
+    },
+    {
+      "id": "laptop-wont-join-home-wifi",
+      "cat": "net",
+      "icon": "💻",
+      "title": "Laptop won't join home Wi-Fi but works on a phone hotspot",
+      "summary": "Windows says “Can't connect to this network” on your home Wi-Fi, but the laptop joins a phone hotspot and your other devices are fine.",
+      "urgency": "whenever",
+      "difficulty": "Easy",
+      "time": "15–45 min",
+      "aliases": [
+        "cant connect to this network",
+        "can't connect to this network",
+        "laptop wont connect to home wifi",
+        "works on hotspot not wifi",
+        "wifi didn't allow the connection",
+        "new router old laptop",
+        "wpa3",
+        "mac filtering",
+        "blocked device",
+        "random hardware addresses",
+        "wifi driver"
+      ],
+      "safety": [
+        "Keep a password on your Wi-Fi. Don't switch to an open network, even to test.",
+        "Get Wi-Fi drivers only from your laptop maker, the Wi-Fi card maker or Microsoft, never from pop-ups or “driver updater” sites.",
+        "A router factory reset erases its name, password and settings for everyone in the house. Check that you have your provider's setup details first."
+      ],
+      "checks": [
+        "Does another phone or laptop join the same Wi-Fi? If not, the router is the problem, not the laptop.",
+        "Is Airplane mode off, and is any VPN app turned off?",
+        "Does the laptop join when it's in the same room as the router?",
+        "Did this start after a new router, a new password or a Windows update? That tells you where to look first."
+      ],
+      "steps": [
+        [
+          "Restart the laptop",
+          "Use Start, Power, Restart, then try the Wi-Fi again."
+        ],
+        [
+          "Forget the network and rejoin",
+          "Open Settings, Network & internet, Wi-Fi, Manage known networks. Choose your network, click Forget, then join again and type the password carefully."
+        ],
+        [
+          "Restart the modem and router",
+          "Unplug the router, then the modem. Wait 30 seconds, plug in the modem and let its lights settle, then plug in the router. Wait a few minutes and try again."
+        ],
+        [
+          "Try the other Wi-Fi name",
+          "If your router shows separate 2.4 GHz and 5 GHz names, try the one you haven't been using."
+        ],
+        [
+          "Switch random hardware addresses",
+          "This Windows setting hides the laptop's real ID from Wi-Fi networks, and some routers refuse the changed ID. In Settings, Network & internet, Wi-Fi, flip Random hardware addresses, then try again. If it makes no difference, put it back."
+        ],
+        [
+          "See if the router is blocking the laptop",
+          "Use a device that still works to open your router's app or settings page. Look for Access Control, MAC Filter or Blocked Devices. If your laptop is listed as blocked, allow it."
+        ],
+        [
+          "Check the Wi-Fi security type",
+          "In the router's wireless settings, look at Security. If it says WPA3 only, change it to the mixed WPA2/WPA3 choice, because older laptops may not support WPA3. Then forget the network on the laptop and rejoin."
+        ],
+        [
+          "Update the Wi-Fi driver",
+          "The driver is the software that runs the Wi-Fi card. Join the phone hotspot, download the newest one for your exact model from the laptop maker's site, install it and restart."
+        ],
+        [
+          "Use Network reset last",
+          "Windows 11: Settings, Network & internet, Advanced network settings, Network reset. Windows 10: Settings, Network & Internet, Status, Network reset. You'll have to rejoin Wi-Fi, and may need to set up VPN or virtual machine software again."
+        ]
+      ],
+      "tips": [
+        "The hotspot test is useful: if the laptop joins a hotspot, its Wi-Fi card works. Look at the saved network, the driver, or how the router treats that laptop.",
+        "One person's laptop could see only part of their home Wi-Fi until they changed the router's security type. The mixed WPA2/WPA3 choice was what worked on the 2.4 GHz side.",
+        "Random hardware addresses can cause this in either direction: turning it off fixed one laptop on a hotel network, and turning it on fixed another.",
+        "When an older laptop wouldn't join a new Wi-Fi 7 router, a plug-in USB Wi-Fi adapter got it online without replacing the laptop.",
+        "One person tried a new Wi-Fi name and password with no luck, and only a factory reset of the router let the laptop back in. Save that for when nothing else works."
+      ],
+      "pro": [
+        "The laptop won't join any Wi-Fi, including a hotspot, after a driver update: the Wi-Fi card may be failing, so take it to a repair shop.",
+        "No device can join your Wi-Fi after a router restart: call your internet provider or the router maker.",
+        "It's a work or school laptop: ask its IT department before changing network settings."
+      ],
+      "subs": [
+        "techsupport",
+        "HomeNetworking",
+        "WindowsHelp"
+      ],
+      "q": "laptop can't connect to this network home wifi works on hotspot",
+      "added": "2026-12-23",
+      "sources": [
+        {
+          "title": "Fix Wi-Fi connection issues in Windows (Microsoft Support)",
+          "url": "https://support.microsoft.com/help/10741"
+        },
+        {
+          "title": "Recommended settings for Wi-Fi routers and access points (Apple Support)",
+          "url": "https://support.apple.com/102766"
+        },
+        {
+          "title": "Use access control to allow or block devices (NETGEAR Support)",
+          "url": "https://kb.netgear.com/24830/How-do-I-use-access-control-to-allow-or-block-devices-from-accessing-the-Internet-on-my-Nighthawk-router"
+        },
+        {
+          "title": "Wi-Fi troubleshooting for Intel wireless adapters (Intel Support)",
+          "url": "https://www.intel.com/content/www/us/en/support/articles/000005493/network-and-io/wireless.html"
+        },
+        {
+          "title": "How to enable random hardware addresses on Windows 11 (Pureinfotech)",
+          "url": "https://pureinfotech.com/enable-random-hardware-addresses-windows-11/"
+        },
+        {
+          "title": "Laptop not connecting to specific Wi-Fi network (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/answers/a/12836990"
+        },
+        {
+          "title": "Can't connect to this network on public Wi-Fi (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/en-us/answers/a/7772138"
+        },
+        {
+          "title": "Unable to connect to home WiFi, able to connect to hotspot (Dell Community)",
+          "url": "https://www.dell.com/community/XPS/Unable-to-Connect-to-Home-WiFi-Able-to-connect-to-personal/m-p/8201231"
+        },
+        {
+          "title": "Win11 can't connect to this network error (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/nighthawk-wifi-7-be/win11-cant-connect-to-this-network-error/2468219"
+        },
+        {
+          "title": "Laptop won't join home Wi-Fi after virtual machine software (Super User, from Fixer's homework)",
+          "url": "https://superuser.com/a/932539"
         }
       ]
     }
