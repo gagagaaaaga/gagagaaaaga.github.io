@@ -26,6 +26,7 @@
   const store = {
     get: (k, d) => { try { return JSON.parse(localStorage.getItem("homefix:" + k)) ?? d; } catch { return d; } },
     set: (k, v) => { try { localStorage.setItem("homefix:" + k, JSON.stringify(v)); } catch {} },
+    remove: (k) => { try { localStorage.removeItem("homefix:" + k); } catch {} },
   };
 
   /* Everything shown from the monitor (device names, Wi-Fi names) goes through esc(). */
@@ -72,14 +73,76 @@
   /* Network status: from the home monitor if it's running, otherwise a  */
   /* quick check this browser can do on its own.                         */
   /* ------------------------------------------------------------------ */
-  const params = new URLSearchParams(location.search);
-  if (params.get("monitor")) store.set("monitor", params.get("monitor").replace(/\/$/, ""));
+  /* A monitor address must be plain http on this computer or a home network.
+     Returns the tidy address ("http://192.168.1.23:8765"), or null if it isn't allowed.
+     new URL() does the reading, so odd spellings of an address can't slip past. */
+  const HOME_HOST = /^(?:localhost|127\.0\.0\.1|10(?:\.\d+){3}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d+){2}|192\.168(?:\.\d+){2})$/;
+  function monitorAddress(text) {
+    let u;
+    try { u = new URL(text); } catch { return null; }
+    if (u.protocol !== "http:" || u.username || u.password || !HOME_HOST.test(u.hostname)) return null;
+    return u.origin;
+  }
+
+  function savedMonitor() {
+    const saved = store.get("monitor");
+    if (saved == null) return null;
+    const ok = monitorAddress(saved);
+    if (!ok) store.remove("monitor");
+    return ok;
+  }
+
+  const NOT_HOME = "Only addresses on this computer or your home network work here, like http://192.168.1.23:8765.";
+
+  /* A message above the page. With onYes it asks a question; without, it just tells. */
+  function notice(title, text, address, onYes) {
+    $("#notice")?.remove();
+    const box = document.createElement("section");
+    box.id = "notice";
+    box.className = "wrap";
+    box.setAttribute("role", "status");
+    box.innerHTML = `
+      <div class="panel">
+        <h3>${esc(title)}</h3>
+        ${address ? `<p><code>${esc(address)}</code></p>` : ""}
+        <p>${esc(text)}</p>
+        <div class="actions">${onYes
+          ? `<button class="btn small" data-yes>Connect</button> <button class="btn ghost small" data-no>No thanks</button>`
+          : `<button class="btn ghost small" data-no>OK</button>`}</div>
+      </div>`;
+    box.addEventListener("click", (e) => {
+      const yes = e.target.closest("[data-yes]");
+      if (!yes && !e.target.closest("[data-no]")) return;
+      box.remove();
+      if (yes) onYes();
+    });
+    main.before(box);
+  }
+
+  function useMonitor(address) {
+    store.set("monitor", address);
+    refreshNetwork();
+  }
+
+  /* A link can suggest a monitor (?monitor=...), but it's only used after you say yes. */
+  function monitorFromLink() {
+    const url = new URL(location.href);
+    const asked = url.searchParams.get("monitor");
+    if (!asked) return;
+    url.searchParams.delete("monitor");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    const address = monitorAddress(asked);
+    if (!address) notice("That home monitor link wasn't used", NOT_HOME);
+    else if (address !== savedMonitor()) {
+      notice("Connect to this home monitor?", "The link you opened wants this page to read its network status from the address above. Only connect if it's the address your own monitor printed.", address, () => useMonitor(address));
+    }
+  }
 
   function monitorCandidates() {
     const list = [];
     // Served by the monitor itself (e.g. http://192.168.1.23:8765): same origin.
     if (location.protocol === "http:") list.push(location.origin + location.pathname.replace(/\/[^/]*$/, ""));
-    const saved = store.get("monitor");
+    const saved = savedMonitor();
     if (saved) list.push(saved);
     // A public https page doesn't probe this computer unless asked to (Enter its address / ?monitor=).
     if (location.protocol === "http:" || ["localhost", "127.0.0.1"].includes(location.hostname)) list.push("http://localhost:8765");
@@ -95,13 +158,45 @@
     finally { clearTimeout(t); }
   }
 
+  /* Whatever a monitor sends is tidied here before the page uses it: only known words for
+     level and state, real numbers for numbers, real lists for lists. Text is escaped with
+     esc() where it's shown. */
+  const has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
+  const word = (v, allowed, fallback) => (allowed.includes(v) ? v : fallback);
+  const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+  const number = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const LEVELS = ["ok", "warn", "down"];
+  const STATES = [...LEVELS, "skip"];
+
+  function cleanReport(d) {
+    const ev = d.evidence && typeof d.evidence === "object" ? d.evidence : null;
+    const probe = (x) => ({ ...x, ok: x.ok === true, ms: number(x.ms) });
+    return {
+      level: word(d.level, LEVELS, "warn"),
+      headline: d.headline,
+      checked_at: number(d.checked_at),
+      interval: number(d.interval) || 30,
+      problems: list(d.problems).map((p) => ({ ...p, level: word(p.level, LEVELS, "warn") })),
+      checks: list(d.checks).map((c) => ({ ...c, state: word(c.state, STATES, "skip") })),
+      evidence: ev && {
+        simulated: ev.simulated, gateway: ev.gateway,
+        router: ev.router && typeof ev.router === "object" ? probe(ev.router) : null,
+        devices: list(ev.devices).map(probe),
+        discovered: list(ev.discovered),
+      },
+      history: Array.isArray(d.history)
+        ? list(d.history).map((i) => ({ ...i, level: word(i.level, LEVELS, "warn"), start: number(i.start), end: i.end == null ? null : number(i.end) }))
+        : null,
+    };
+  }
+
   async function tryMonitor(fresh) {
     for (const base of monitorCandidates()) {
       try {
-        const res = await fetchTimeout(base + (fresh ? "/api/check" : "/api/status"), fresh ? 12000 : 3000);
+        const res = await fetchTimeout(base + (fresh ? "/api/check" : "/api/status"), fresh ? 12000 : 3000, { redirect: "error" });
         if (!res.ok) continue;
         const data = await res.json();
-        if (data && data.checks) { net.monitorUrl = base; return data; }
+        if (data && Array.isArray(data.checks)) { net.monitorUrl = base; return cleanReport(data); }
       } catch { /* not running here */ }
     }
     return null;
@@ -206,10 +301,10 @@
       ? "Your router, internet connection, DNS and devices are all answering normally."
       : "This device can reach the internet and look up websites. For the router and your other devices, run the home monitor.";
     const problems = compact ? "" : r.problems.map((p) => {
-      const g = GUIDE[p.guide] || GUIDE["device-offline"];
-      const alt = p.alt && GUIDE[p.alt];
+      const g = has(GUIDE, p.guide) ? GUIDE[p.guide] : GUIDE["device-offline"];
+      const alt = has(GUIDE, p.alt) && GUIDE[p.alt];
       return `
-        <article class="problem p-${p.level}">
+        <article class="problem p-${esc(p.level)}">
           ${r.problems.length > 1 ? `<h3>${esc(p.title)}</h3>` : ""}
           <p>${esc(p.explain)}</p>
           ${p.evidence ? `<p class="evidence"><strong>What we saw:</strong> ${esc(p.evidence)}</p>` : ""}
@@ -220,9 +315,9 @@
           </div>
         </article>`;
     }).join("");
-    const checks = `<ul class="checks">${r.checks.map((c) => `<li class="c-${c.state}"><span class="ci" aria-label="${c.state}">${STATE[c.state]}</span><span class="cn">${esc(c.name)}</span><span class="cd">${esc(c.detail)}</span></li>`).join("")}</ul>`;
+    const checks = `<ul class="checks">${r.checks.map((c) => `<li class="c-${esc(c.state)}"><span class="ci" aria-label="${esc(c.state)}">${STATE[c.state]}</span><span class="cn">${esc(c.name)}</span><span class="cd">${esc(c.detail)}</span></li>`).join("")}</ul>`;
     return `
-      <section class="status s-${r.level}" aria-live="polite">
+      <section class="status s-${esc(r.level)}" aria-live="polite">
         <div class="status-head">
           <span class="dot"></span>
           <div>
@@ -245,14 +340,14 @@
   function devicesHTML() {
     const ev = net.report && net.report.evidence;
     if (!ev) return "";
-    const named = ev.devices || [];
-    const found = ev.discovered || [];
-    const rows = named.map((d) => `<tr><td>${esc(d.name || d.ip)}</td><td>${esc(d.type || "")}</td><td>${esc(d.ip)}</td><td class="${d.ok ? "t-ok" : "t-down"}">${d.ok ? `Online · ${d.ms} ms` : "Offline"}</td></tr>`).join("");
+    const named = ev.devices;
+    const found = ev.discovered;
+    const rows = named.map((d) => `<tr><td>${esc(d.name || d.ip)}</td><td>${esc(d.type || "")}</td><td>${esc(d.ip)}</td><td class="${d.ok ? "t-ok" : "t-down"}">${d.ok ? `Online · ${Number(d.ms)} ms` : "Offline"}</td></tr>`).join("");
     return `
       <section class="panel">
         <h3>Devices on your network</h3>
         ${named.length ? `<div class="scroll"><table><thead><tr><th>Name</th><th>Type</th><th>Address</th><th>Status</th></tr></thead><tbody>
-          <tr><td>Router</td><td>router</td><td>${esc(ev.gateway || "?")}</td><td class="${ev.router && ev.router.ok ? "t-ok" : "t-down"}">${ev.router && ev.router.ok ? `Online · ${ev.router.ms} ms` : "No reply"}</td></tr>
+          <tr><td>Router</td><td>router</td><td>${esc(ev.gateway || "?")}</td><td class="${ev.router && ev.router.ok ? "t-ok" : "t-down"}">${ev.router && ev.router.ok ? `Online · ${Number(ev.router.ms)} ms` : "No reply"}</td></tr>
           ${rows}</tbody></table></div>` : `<p>No devices named yet. Add them to <code>netdoctor.json</code> next to the monitor so it watches them and tells you when one drops off.</p>`}
         ${found.length ? `<details><summary>${found.length} other device${found.length > 1 ? "s" : ""} seen recently</summary><ul class="plain">${found.map((d) => `<li><code>${esc(d.ip)}</code> <span class="muted">${esc(d.mac)}</span></li>`).join("")}</ul><p class="muted small">Phones and laptops come and go, so these aren't reported as problems. Name the ones you care about in netdoctor.json.</p></details>` : ""}
       </section>`;
@@ -273,7 +368,7 @@
     return `
       <section class="panel" id="setup">
         <h3>${connected ? "Home monitor is connected" : "Watch your whole network with the home monitor"}</h3>
-        ${connected ? `<p>Reading live status from <code>${esc(net.monitorUrl)}</code>. It checks every ${net.report.interval || 30} seconds.</p>` : `
+        ${connected ? `<p>Reading live status from <code>${esc(net.monitorUrl)}</code>. It checks every ${Number(net.report.interval)} seconds.</p>` : `
         <p>A web page can only test the device it's open on. To check the router, the modem, and every device in the house (mesh points, printer, cameras, TV), run the small home monitor on any computer that stays on at home. It needs Python, nothing else.</p>
         <ol class="setup">
           <li>Download <a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/archive/refs/heads/main.zip">the site and monitor (zip)</a> and unzip it.</li>
@@ -303,9 +398,9 @@
     const bases = net.monitorUrl ? [net.monitorUrl] : monitorCandidates();
     for (const base of bases) {
       try {
-        const res = await fetchTimeout(base + "/api/agent", 3000);
+        const res = await fetchTimeout(base + "/api/agent", 3000, { redirect: "error" });
         const data = res.ok ? await res.json() : null;
-        if (data && data.available) { found = data; break; }
+        if (data && data.available) { found = { ...data, history: list(data.history) }; break; }
       } catch { /* not running here */ }
     }
     fixer = found;
@@ -352,7 +447,7 @@
     if (!a) {
       return `${head("")}<p>Fixer is a small home-made AI that studies real problems and the fixes that worked, over and over, on the home PC. Open this site from the home monitor to watch it live.</p>${report}`;
     }
-    const [label, cls] = FIXER_STATE[a.state] || FIXER_STATE.stopped;
+    const [label, cls] = has(FIXER_STATE, a.state) ? FIXER_STATE[a.state] : FIXER_STATE.stopped;
     const mins = a.next_at ? Math.max(1, Math.round((a.next_at - Date.now() / 1000) / 60)) : 0;
     const now = a.state === "resting" ? `Resting. Next lap${a.next_topic ? `: ${esc(a.next_topic)}` : ""} in about ${mins} min.`
       : a.state === "stopped" ? `Not running right now. It was last active ${ago(a.beat)}.`
@@ -371,7 +466,7 @@
       ${e ? `<div class="people"><h4>From its reading: a real problem and a real answer</h4><p><strong>Problem:</strong> ${esc(e.question)}</p><p><strong>Answer:</strong> ${esc(e.fix)}</p><p class="people-more">By ${esc(e.author)} on <a href="${esc(safeUrl(e.url) || "#")}" target="_blank" rel="noopener">${esc(e.site)}</a> (CC BY-SA). One person's answer, not checked for your home.</p></div>` : ""}
       <details><summary>How Fixer learns</summary>
         <p>Each lap it reads a batch of real answers it has never read before, then takes an exam of ${num(a.exam_questions)} real answers kept out of its reading. Only a version that beats its best exam score is saved. Then it rests and starts the next lap.</p>
-        ${(a.history || []).length ? `<ul class="plain hist">${a.history.map((h) => `<li><span class="badge ${h.kept ? "u-low" : "u-soon"}">${h.kept ? "New best" : "No gain"}</span> Lap ${num(h.lap)}: ${esc(h.topic)} <span class="muted">${clock(h.time)}</span></li>`).join("")}</ul>` : ""}
+        ${a.history.length ? `<ul class="plain hist">${a.history.map((h) => `<li><span class="badge ${h.kept ? "u-low" : "u-soon"}">${h.kept ? "New best" : "No gain"}</span> Lap ${num(h.lap)}: ${esc(h.topic)} <span class="muted">${clock(h.time)}</span></li>`).join("")}</ul>` : ""}
         <p class="muted small">It's a small home-made AI, so this box never shows its own advice. The guides on this site are written separately.</p>
       </details>
       ${report}`;
@@ -746,8 +841,13 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
     const act = b.dataset.act;
     if (act === "recheck") refreshNetwork(true);
     if (act === "set-monitor") {
-      const v = (window.prompt ? prompt("Home monitor address (like http://192.168.1.23:8765)", store.get("monitor", "")) : null);
-      if (v) { store.set("monitor", v.trim().replace(/\/$/, "")); refreshNetwork(); }
+      const v = (window.prompt ? prompt("Home monitor address (like http://192.168.1.23:8765)", savedMonitor() || "") : null);
+      if (v && v.trim()) {
+        const typed = v.trim();
+        const address = monitorAddress(typed.includes("://") ? typed : "http://" + typed);
+        if (address) useMonitor(address);
+        else notice("That address wasn't saved", NOT_HOME);
+      }
     }
     if (act === "fixed-yes" || act === "fixed-no") {
       const box = $("#fixed");
@@ -782,6 +882,8 @@ python3 home_monitor.py --once      # one real check, printed</code></pre>
   window.addEventListener("hashchange", () => route());
   window.addEventListener("online", () => $("#net-status") && refreshNetwork());
   window.addEventListener("offline", () => $("#net-status") && refreshNetwork());
+  savedMonitor(); // forget a saved address that isn't allowed
+  monitorFromLink();
   route();
   loadAgent().then((d) => {
     agent.data = d;
