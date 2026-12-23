@@ -1,103 +1,79 @@
 {
  "note": "Written by Fixer, a small experimental home-made AI. Its homework answers can be wrong or unsafe. They are for grading only, never advice.",
- "created": "2026-12-20T09:24:53-08:00",
- "lap": 42,
- "topic": "Router and modem problems",
+ "created": "2026-12-22T22:24:33-08:00",
+ "lap": 47,
+ "topic": "No internet connection",
  "lessons": [
   {
-   "lap": 41,
-   "topic": "Battery backups and power cuts",
-   "question": "I am not sure if they are the same, but something puzzling just happened. My dell precision workstation 2007 has been fine ever since, with many, many power outages over the years. But there is a time a guy pulled the power cable off, and a few days later the PC no longer boot, with loud whooss fan sound at startup. After testing, everything was fine, only the motherboard died, with apparent fried capacitors. Can anyone please explain? Thank you.",
-   "answer": "PS: for anyone still having this issue, you can fix it by going to chrome://flags and disabling `Calculate window occlusion on Windows`.",
-   "author": "Emad Y",
-   "url": "https://superuser.com/a/1641720",
+   "lap": 45,
+   "topic": "Router and modem problems",
+   "question": "I've connected the phone line (RJ11) directly into my D-link ADSL router. But the ADSL LED on the router is not glowing, the router is not detecting any ADSL, so dialing doesn't connect. I'm not going to use the phone for voice, so I don't need a splitter as such. Will the ADSL router work like, this? Or I have to have splitter in between?",
+   "answer": "As far as I'm aware without the filter when anyone makes a phone call your internet connection will drop. As you;re not planning on making Voice calls on the line there shouldn't be a problem at all.",
+   "author": "Joe Taylor",
+   "url": "https://superuser.com/a/194735",
    "site": "superuser.com"
   },
   {
-   "lap": 41,
-   "topic": "Battery backups and power cuts",
-   "question": "I'm going to India and Australia on a business trip in a couple of days and plan to carry only a tablet instead of my trustworthy laptop (which got dunked in the tub by my oldest - don't ask). The adapter states the following: 100-240V~0.65A, 50/60Hz Output 12V===2A Will it be safe to use the adapter in these countries to charge my device, or do I have to buy new ones there? If the latter, what kind? What else should I take along with me? A surge protector?",
-   "answer": "By the looks of it, the adapter will work as long as you have the \"adapter\"! India 230 V 50 Hz Australia 230 V 50 Hz source",
-   "author": "JoshP",
-   "url": "https://superuser.com/a/521744",
+   "lap": 45,
+   "topic": "Router and modem problems",
+   "question": "I noticed my TP-Link MR3220 3G/WiFi Router port forwarding will only work when I use the WAN port and not the 3G connection (modem). Technically the router offers an option to use the Internet from 3G, WAN or both (given a priority). In my case I am only using 3G and apparently, the router features such as remote management and port forwarding don't work on this interface. Can anyone confirm this? If so, is there any workaround (static routing or something)?",
+   "answer": "Even though you get a real IP (which you can ping from any computer on the internet), it won't be possible to forward incoming connections. Apparently all Mobile Internet Service Providers (ISP) block any kind of incoming connections. So, no matter which port I want to forward it will be blocked by the ISP. (connection requests will never reach the router).",
+   "author": "Jonas",
+   "url": "https://superuser.com/a/398103",
    "site": "superuser.com"
   },
   {
-   "lap": 41,
-   "topic": "Battery backups and power cuts",
-   "question": "Chrome offers to restore the last session when it did not shutdown properly (power outage, Chrome crashed, ...). How do I disable that? (Setting or command line switch) I'm using a batch file that starts (among other things) chrome in kiosk mode for a single page on windows startup. Even after power outage etc. it should only launch that page without the ruckus.",
-   "answer": "I know this is old but I thought it would be helpful to others that may come across this. I had this issue and tried the flags settings but that did not help. adding `--incognito` to the command did resolve the issue. chrome.exe --kiosk --incognito some.web.site I tried this in various fashions of crashing Chrome and pulling the power to the PC. In all tests the system would power up and go into kiosk mode without the frown face error message.",
-   "author": "rscrash",
-   "url": "https://superuser.com/a/618972",
-   "site": "superuser.com"
+   "lap": 43,
+   "topic": "Wi-Fi dropping or slow",
+   "question": "My WIFI internet is very slow. I would like to use my mobile internet of my phone, but connect to my wifi because it has Google Cast in it. Phone: Oneplus 2 OS: OO 3.1",
+   "answer": "There should be an option called Smart network switch which switches to mobile data connection whenever the WiFi connectivity is limited or unstable. The screenshot below is from Samsung Galaxy.",
+   "author": "esQmo_",
+   "url": "https://android.stackexchange.com/a/161564",
+   "site": "android.stackexchange.com"
   },
   {
-   "lap": 41,
-   "topic": "Battery backups and power cuts",
-   "question": "I am thinking about getting a powerline network adapter but I have some questions: Why can't they be plugged into surge protectors? In the event of a power surge, will the surge carry through the ethernet and damage my computer? Are there any surge protectors specifically for ethernet?",
-   "answer": "The filtering technology to protect you from a surge blocks the signal the network adapter uses so you must put the adapter before the surge protector. However many surge protectors also offer protection on Ethernet ports. All you need to do is put the Ethernet surge protection between your computer and the adapter.",
-   "author": "Scott Chamberlain",
-   "url": "https://superuser.com/a/585885",
+   "lap": 43,
+   "topic": "Wi-Fi dropping or slow",
+   "question": "In follow up to my question here, I am now having issues with the signal strenth of the wifi on my iPod touch. If I stand about a metre away from the router it connects fine. Move away and it drops the connection. The router is currently set up to use b and g and channel 11 and is a netgear wgr616 vr 7 and my laptop/psp connect no problem at all Has anyone else had this issue?? EDIT: To respond to one of the comments The I-POD is not Jail broken",
+   "answer": "My proposal: Double check the signals of other routers at the place where you drop the connection. In my house I had a good connection while sitting, but standing up made me receive a signal from my neighbor through the window (which was not getting through the brick below the window), which made me lose the connection (sometimes). Once I monitored the signals and channels of other routers (using an apple laptop, about this computer -> more information -> Airport) in different places in the house I could find a good channel distribution. Please be also aware that line-of-sight is the only guarantee for a good connection. Walls, computers, CDs they all make strange things with your signal.",
+   "author": "Thomas",
+   "url": "https://superuser.com/a/81874",
    "site": "superuser.com"
   }
  ],
  "homework": [
   {
-   "id": "lap42-1",
-   "topic": "Router and modem problems",
-   "question": "I have already seen a lot of questions similar to this one, but none of their solutions worked for me. My issue is very similar to this. I bought a new laptop, Lenovo Yoga 15 with Windows 8.1, and have been running VMware with one guest, Ubuntu 14, for a few days with no problem. Then one day after starting it up (out of sleep mode) Windows shows as connected to the VMware network, and the internet does not work. I disabled the adapter it was connected to and everything worked fine again. Next time I started my computer up, it was the same problem, but this time disabling the adapter did not fix it. When I disabled all the adapters Windows shows the \"connections available\" icon, but when I try to connect to my home wifi all it says is \"Can't connect to the network\". I've reset the router, same problem, but I am able to connect to my phone's hotspot wifi network. I've uninstalled VMware, reinstalled it, did a repair, nothing. I've uninstalled and reinstalled all the network adapters under Device Manager, still nothing. Does anyone have a solution for this?",
-   "fixer_answer": "This is a known bug in the latest VMware Workstation 7.0.2 build 1703. It seems that there are some issues with the VMware Workstation 7.0.2 builds that can be fixed by installing the latest version of VMware Workstation 7.0.2 and then patching the older version. This will also affect your existing VMware Workstation Player versions that are installed from the repository and that will cause problems if you upgrade to the latest version.",
-   "real_answer": "Well after struggling a few days with this, somehow a combination of resetting the router and turning off it's password, plus downloading and installing new drivers seemed to do the trick. Note - the VMWare virtual adapters are now completely gone, but I still have a network connection in my vm somehow.",
-   "author": "Niel",
-   "url": "https://superuser.com/a/932539",
-   "site": "superuser.com"
+   "id": "lap47-1",
+   "topic": "No internet connection",
+   "question": "I am a bit confused with the abundant tcpdump tutorials on internet. I am having a few of the virtual machines running on a virtualization server.Where I am debugging a problem.Port 53 is the one in problem. I have a bridged setup where out of 4 LAN cards on the machine in question one is active and it is xen-br0 I want to check if there is any request coming on port 53 on the server by other machines on LAN in question. I also want to see if the guest operating systems on LAN or any other machine is sending traffic at port 53.Due to abundant messages being generated via tcpdump I am finding it difficult to grep the output at desired port. So how can I use it if some one can give an example that would be helpful. Thanks in advance.",
+   "fixer_answer": "I am not sure what you want to do, but I think you should look into `tcpdump` and `netcat`. You could then use this to capture the packets from your host (or whatever) and then use `tcpdump` to look at them locally.",
+   "real_answer": "You can use this command: tcpdump -n -s 1500 -i eth0 udp port 53 (Replace 'eth0' with the name of your ethernet interface, e.g. 'fxp0') This shows all packets going in and out of your machine for UDP port 53 (DNS) Source:DNS exercise 1",
+   "author": "Guido van Brakel",
+   "url": "https://serverfault.com/a/243879",
+   "site": "serverfault.com"
   },
   {
-   "id": "lap42-2",
-   "topic": "Router and modem problems",
-   "question": "Let us say, i have two computers (hosts) A and B. Where A has been assigned an IP address of 192.168.1.10/24 and host B has been assigned an IP address of 192.168.2.11/24. And both of them has been connected to each other over a Ethernet cross-over cable. Now I see that both the computers can't communicate with each other! Ping fails from either sides. I am simulating this using Cisco Packet Tracer. Could someone explain why there is a problem here? Why can't two hosts communicate here? To give more clarity to the question i am adding the visualization. Default gateway address is set to 192.168.1.1 and 192.168.2.1 respectively on host A and host B PS: After seeing lot of answer my fellow community members' response, i would like to make it clear that - I understand placing a router between the 2 hosts would make it work. However I was looking for a technical reason why the networked system with the above mentioned topology fail to work! I was looking at what are all the protocol that are triggered in this scenario for the communication between the hosts A and B and which protocol would fail and for what reason.",
-   "fixer_answer": "It's not that the router is broken. It's just that you're trying to connect two different networks together. The router doesn't know how to route packets across different routers. It knows how to do it by sending packets to a single destination. The router will need to be able to tell the router where to send packets to. This is called a routing table. When the router receives a packet it's configured to send it out. This includes the destination address as well as the source address. If you want to send packets to a specific destination then use the destination address. If the destination address isn't specified then the router will send it out. It",
-   "real_answer": "Well, figured out the problem with this topology - WHY part of the question. When the host A identifies that the destination IP address 192.168.2.2/24 is in a different network (since its own (source) IP address is 192.168.1.2/24). It decides to send the data through the default gateway (DG). Host A has been statically configured to reach DG at 192.168.1.1 (even though it doesn't physically exists). Now host A tries to find the MAC of DG by sending an ARP request (to forward the Ethernet frame). Since there is no DG, there won't be an ARP reply. Hence host A can't even take the first step of forwarding the data to the DG and as a result host A can't reach host B at all in this case.",
-   "author": "Deepak",
-   "url": "https://networkengineering.stackexchange.com/a/49223",
-   "site": "networkengineering.stackexchange.com"
-  },
-  {
-   "id": "lap42-3",
-   "topic": "Router and modem problems",
+   "id": "lap47-2",
+   "topic": "No internet connection",
    "question": "My PC has a total of 4 NICs, 2 wired Gigabit Ethernet network cards and also 2 wireless network cards. (One Broadcom with proprietary drivers and Ralink with open source software, which works much better than Broadcom.) My cellphone can share its connection wirelessly to my PC, but I also have a wired Internet connection. So I have multiple Internet connections to access the Internet. How can I merge 2 or more connections together and balance them to enjoy one unified Internet experience that it is the sum of all Internet connections connected to it. For example if I have a modem with an Internet connection of 1024kB/s and another one that offers 512kB/s and one small one that offers 128kB/s, after load balancing and merging all connections (Bonding or Teaming), I could download at a speed of 1664kB/s using all 3 Internet connections as one for example. This question has always intrigued me.",
-   "fixer_answer": "This is not possible in Windows 7, but you can do this easily on Linux: 1. Open a terminal (Ctrl+Alt+T) 2. Type `sudo apt-get install btsync` 3. Enter your password and hit enter 4. In the terminal type `dd [link removed] 5. Hit enter 6. Close the terminal and restart your computer 7. Open a new tab (Ctrl+Shift+F) 8. Click Network and Sharing Center 9. Click Change Adapter Settings... 10. Click Change Adapter Settings... 11. Click",
+   "fixer_answer": "I use a combination of software called WDS. It's a small, easy to use tool that allows you to configure a single machine to act as a router and provide DHCP services to all machines on your network. It's free, but it requires a license. In order to install it, you'll need Windows XP Professional or later. If you want to enable wireless access to your home PC, you'll need to purchase a license for the wireless adapter. The benefit of this method is that it will allow your home PC to act as a router in a way that would be useful for your home PC to function as a router. You can choose to install",
    "real_answer": "I do something like that at work using Ubuntu 11.04. We run the Shorewall firewall configuration tool, which besides being excellent at its job, provides some rudimentary multiple ISP routing tools which might fit your needs. You can find some docs about it here: http://www.shorewall.net/MultiISP.html What it comes down to though, is you can't use multiple ISPs for a single connection... things aren't that simple. The best you can do is try to direct new connections evenly between the different providers. It is a complex problem. You will probably end up beating your head against the wall (I certainly did) before you are done debugging every problem. So, as other posters have suggested, you might be wise to carefully consider how strong your desire is.",
    "author": "trognanders",
    "url": "https://askubuntu.com/a/102373",
    "site": "askubuntu.com"
+  },
+  {
+   "id": "lap47-3",
+   "topic": "No internet connection",
+   "question": "If I understand correctly, the operating system gets subnet mask together with IP and other stuff from the DHCP server. And this subnet mask seems to be important for router because it knows if packet goes from/to LAN or should be sent somewhere else or it's received from Internet. But why is the subnet mask needed for the operating system? What does the operating system do with the knowledge of the subnet mask?",
+   "fixer_answer": "The OS does not need a subnet mask. It can use DHCP, but doesn't know about it. What that means is that it is able to get information about the internet through DHCP, which is what a router would need. It could also have some sort of routing table. A route table is a list of locations on a network, so it can be used as a reference to update the routing table without knowing the IP address of the router. So the operating system has no way of knowing the real IP address of a device that is connected to the internet.",
+   "real_answer": "There are 3 major components to the network configuration: - IP Address - Network Mask - Default Gateway The Operating System needs to know the network mask in order to determine where the data needs to travel. Your IP address combined with the network mask tell the OS whether a target IP address exists on the local subnet, or if it exists outside of your subnet. Some computers have multiple network connections, whether physical (multi NIC) or logical (think VPN). Without a subnet mask for each network, the OS would not be able to determine which traffic should leave which interface. If the target exists within your subnet: - Your OS determines the hardware address of the destination by referencing its ARP table. If there is no entry in the ARP table for that address, the system sends out a hardware broadcast that is flooded to all devices on the layer 2 network. The system who owns the IP address would then respond to the broadcast with its hardware address (MAC ADDR). The OS would then send the data along, with it never leaving the local network. If the target does NOT exist within your subnet: - Your OS determines where to send the packet based on its routing table. Most often than not, the packet will be destined for the default gateway. This gateway is generally a router which will use its own routing tables to send the packet on its way to its final destination. The ...",
+   "author": "David Houde",
+   "url": "https://serverfault.com/a/565014",
+   "site": "serverfault.com"
   }
  ],
  "leads": [
-  {
-   "for": "Modem or gateway light blinking orange, amber or red",
-   "question": "I've never had this issue before, but just recently I had to get a new Ethernet cable, because my old one had broken. So I bought a new one, and now when I connect my modem and router to gain Wi-Fi, the power light on my router blinks orange, and I can only connect to the Internet through modem to PC. I tried doing a hard reset onto my router, and still nothing. I also tried going to the router IP (192.168.0.1), and it won't open up the site. This is really frustrating, because I just ...",
-   "answer": "A solid orange light means it's starting up. A blinking orange light means it is in recovery mode due to a firmware fault. This information is specific to specific D-Link routers. You will need to re-flash the firmware for the router. The procedures for this (taken from the OpenWRT Wiki page for the DIR-615, edited for clarity) are as follows: 1. Download the appropriate firmware from D-Link's website 2. Set a static IP on your PC to '192.168.0.2'. 3. Press and hold the reset button until the power LED starts blinking orange (usually takes ~45 seconds) to switch to firmware recovery mode. Or, hold down the reset button while powering on the router, this is much quicker and only takes 5-15 seconds. 4. Go to 'http://192.168.0.1' from your PC web browser. (Note: most modern ...",
-   "author": "qasdfdsaq",
-   "url": "https://superuser.com/a/1010608",
-   "site": "superuser.com"
-  },
-  {
-   "for": "Modem or gateway light blinking orange, amber or red",
-   "question": "I have an old server running for my application. I just checked that it has started flashing orange suddenly from blue. Does anyone know what does this mean?",
-   "answer": "Install the Dell Openmanage Server administrator and see what it tells you. Last time I installed this, I don't believe it required a restart, which is good if you possibly have failing drives. Since I assumed you were running Windows, HERE is the link for the Linux documentation for OpenManage",
-   "author": "DanBig",
-   "url": "https://serverfault.com/a/390145",
-   "site": "serverfault.com"
-  },
-  {
-   "for": "Modem or gateway light blinking orange, amber or red",
-   "question": "On the front of my IBM System p5 9133-55A there is an orange exclamation/alert light that is lit, and a green LCD display that shows: 01 N V=F T I tried finding something in the documentation, but could not locate anything. How do I track down what this means?",
-   "answer": "Connect to HMC or ASMI and see what they say. You will get error description there, which may be comprehensible (e.g. a fan died somewhere) or utterly cryptic (\"there's no detailed description for error code XXXXX\"). If it's not something that you can resolve (e.g. \"No AC detected for PSU 1\", resolvable by re-plugging a loose cable), then call support. Anyhow, there is no error code on the LCD display, so it seems that machine is currently happily running. Edit: Decoding of the panel hieroglyphs: `01` -- Function Code 01. Function description: 1. Display the currently selected initial program load (IPL) type (and logical key mode on some system types). 2. Display the currently selected IPL speed override for the next IPL. `N` -- System is booted in normal mode. `V=F` -- Boot ...",
-   "author": "Paweł Brodacki",
-   "url": "https://serverfault.com/a/315312",
-   "site": "serverfault.com"
-  },
   {
    "for": "Two devices with the same IP address (IP address conflict)",
    "question": "Our network gave an error that there was an IP address conflict and I'd like to find what all the device IP addresses are. (I've also had need of that before). (update/clarification:I'm looking for a Windows-based too.) Any suggestions? I've read suggestions for various tools (Look@Lan, Angry IP Scanner) and I'm looking for suggestions from people who have used these or other tools.",
@@ -124,6 +100,14 @@
   },
   {
    "for": "Fiber box (ONT) shows a red LOS or alarm light",
+   "question": "On the front of my IBM System p5 9133-55A there is an orange exclamation/alert light that is lit, and a green LCD display that shows: 01 N V=F T I tried finding something in the documentation, but could not locate anything. How do I track down what this means?",
+   "answer": "Connect to HMC or ASMI and see what they say. You will get error description there, which may be comprehensible (e.g. a fan died somewhere) or utterly cryptic (\"there's no detailed description for error code XXXXX\"). If it's not something that you can resolve (e.g. \"No AC detected for PSU 1\", resolvable by re-plugging a loose cable), then call support. Anyhow, there is no error code on the LCD display, so it seems that machine is currently happily running. Edit: Decoding of the panel hieroglyphs: `01` -- Function Code 01. Function description: 1. Display the currently selected initial program load (IPL) type (and logical key mode on some system types). 2. Display the currently selected IPL speed override for the next IPL. `N` -- System is booted in normal mode. `V=F` -- Boot ...",
+   "author": "Paweł Brodacki",
+   "url": "https://serverfault.com/a/315312",
+   "site": "serverfault.com"
+  },
+  {
+   "for": "Fiber box (ONT) shows a red LOS or alarm light",
    "question": "The Optical Network Unit (ONU) and the Optical Network Terminal (ONT) GEEPONs can both connect with an Optical Network Terminal (OLT) via fiber cables in order to achieve an Optical Distributed Network. I've read on different forums that both the ONU and ONT are able to achieve this requirement equally, but since they are both manufactured by the same provider, what really differentiates them?",
    "answer": "ONU is the IEEE term while ONT is the ITU-T term. Both mean the same thing.",
    "author": "Zac67",
@@ -139,230 +123,210 @@
    "site": "serverfault.com"
   },
   {
-   "for": "Fiber box (ONT) shows a red LOS or alarm light",
-   "question": "My questions are on the bottom, feel free to skip my debugging story if you're in a hurry. Story I started to check a network spanning tree status. All switches are connected on fiber, through SFP ports with transceivers. By chance, I've stumbled upon a situation that confused me. Let me picture the situation for you guys: I found that a switch was indicating that one of its SFP ports was down. It should be up. I checked the other link counterpart switch, and the corresponding SFP ...",
-   "answer": "For the same fiber, one switch on one end was saying the link was up, and the other switch on the other and was saying the same link was down. That happens when Switch A (Rx) receives a signal from Switch B (Tx), but Switch B (Rx), for whatever reason (bad fiber, bad SFP, dirt/dust, etc.) does not receive a good signal from Switch A (Tx). Switch A would show the link up, but Switch B would show the link down. Does a SFP port LED indicator goes on if the transceiver receives packets? Or when the transceiver receives AND transmits packets? That depends on the switch. Some switches have a solid link light, while others will have both transmit and receive lights that flash as traffic is sent and received, and some switches may have other ways, such as a single light that flashes for ...",
-   "author": "Ron Maupin",
-   "url": "https://networkengineering.stackexchange.com/a/63353",
-   "site": "networkengineering.stackexchange.com"
+   "for": "Internet drops at the same time every night",
+   "question": "I have a virtual DC running DNS and Routing and Remote Access, that routes ALL workstations Internet traffic out to the Internet, this works fine but noticed that the Internet drops occasionally. I've checked with our service provider (Managed Communications) and they are adamant that it's not their fault. The Internet drops seem to affect everyone. We also have a server configured to use the same Internet service on a different network over a site-to-site VPN connection which also ...",
+   "answer": "It appears it was the ISP, managed comms after all. Turned out to be a faulty bonding device. It took 3 months to admit it was their fault.",
+   "author": "stead1984",
+   "url": "https://serverfault.com/a/270093",
+   "site": "serverfault.com"
+  },
+  {
+   "for": "Internet drops at the same time every night",
+   "question": "For the past few months, my connection has been dropping for six to twelve hours per day almost every day and I can't tell if it's me, Comcast, or something else. We tried customer support, but of course, they diagnosed it as perfectly fine. I live in south-eastern Pennsylvania, and there's massive SEPTA train construction going on. We live a few blocks away from a station, so we tried asking if this was the culprit but didn't get a straight answer. The lights look like this when the ...",
+   "answer": "The possible culprit is that your network might not be available when the system is processing the fstab. I believe `auto` is the default but would encourage you to add it. Also add `delay_connect` to give time for the network to come fully up. According to the mount manual the `defaults` options are `rw, suid, dev, exec, auto, nouser, and async`. So you can replace what you have and itemize the defaults while adding the `delay_connect` option. 123.234.123.234:/folder /home nfs rw,suid,dev,exec,auto,nouser,async,delay_connect 0 1",
+   "author": "L. D. James",
+   "url": "https://askubuntu.com/a/825053",
+   "site": "askubuntu.com"
+  },
+  {
+   "for": "Internet drops at the same time every night",
+   "question": "I use WiFi with a router that drops my connection rarely, which is too often. This usually happens at night, when I'm not using the computer. I would like to automate this: 1. Detect Internet connection drop 2. Reconnect Internet I'm thinking of using Networx do detect the drop. It has a \"run [set path here]\" setting, if, for example, less than XXMb is received in 15 minutes, while downloading. For the reconnect, I'm thinking of using Auto Macro Recorder to record a manual disconnect ...",
+   "answer": "You could run a batch file from there. I checked out that Networx setting, looks feasible. Here is the batch file: @echo on timeout /t 10 netsh interface set interface \"Wireless Network Connection\" DISABLED timeout /t 10 netsh interface set interface \"Wireless Network Connection\" ENABLED *note: you may need to change the name of the connection to match yours How to create a batch file - Right click anywhere on your desktop, hover on \"new\", click \"Text Document\" - Open the document and add the above text to it - Save the document and then rename it to something with .bat - e.g. `networkReset.bat` Sources: bat file to disable ethernet adaptor and then reenable it after windows log in",
+   "author": "Cosco Tech",
+   "url": "https://superuser.com/a/922499",
+   "site": "superuser.com"
   }
  ],
  "learned": [
   {
-   "lap": 42,
-   "topic": "Router and modem problems",
-   "question": "I have a cable modem which is also a wireless router. I have this modem in my bedroom and the signal is strong in there, but when I go to another room of the house, the signal goes weak. Even in some rooms, the signal is so weak that I cannot have a nice connection, so my Internet connects and disconnects every 30 secs. How can I amplify my wireless signal? Should I buy some powerful router? Or there is some wireless amplifier stuffs ?",
-   "answer": "You can use something like this wi-fi booster: http://www.radiolabs.com/products/wireless/wifi-booster.php You just plug it straight into the router in place of the antenna that is currently there. You can also try a wireless repeater: http://www.amazon.com/Blurex-Wireless-N-300Mbps-Repeater-Extender/dp/B0078PY0E2/ref=sr_1_3?ie=UTF8&qid=1343149806&sr=8-3&keywords=wifi+repeater This will take the existing wi-fi connection and extend the usable range of the wireless connection.",
-   "author": "nathpilland",
-   "url": "https://superuser.com/a/453049",
+   "lap": 47,
+   "topic": "No internet connection",
+   "question": "I need an offline installer for Internet Explorer 8. I've downloaded one setup that's 16MB. However when opening it, it asks to download updates - the problem is my Internet connection is very slow so the installation will take a very long time. Is there a standalone offline installer for Windows XP that doesn't need to download in this way?",
+   "answer": "http://technet.microsoft.com/en-us/library/cc817415.aspx Internet Explorer Admin Kit. Allows you to install custom images of IE.",
+   "author": "surfasb",
+   "url": "https://superuser.com/a/307994",
    "site": "superuser.com"
   },
   {
-   "lap": 42,
-   "topic": "Router and modem problems",
-   "question": "I have a program that uses a server's port 1099 but my computer cannot connect (times out). The PC having the trouble is running Windows 7. I have disabled Windows Firewall, the antivirus, and the router has all ports open. Still I cannot connect to the server. I am using telnet 1099 but cannot connect. Meanwhile, other PCs, on another network can connect with no problem. Appreciate any tips for troubleshooting.",
-   "answer": "By default a client should not have any problem connecting to a remote server, regardless of the port. From the sound of things it seems more like a Router or Firewall on your network connection may either be blocking on restricting the connection. I would check your router for any rules or restrictions in place.",
-   "author": "Brent Pabst",
-   "url": "https://serverfault.com/a/414043",
-   "site": "serverfault.com"
-  },
-  {
-   "lap": 42,
-   "topic": "Router and modem problems",
-   "question": "When i bought the internet service from ISP I got a box through which I connect to Internet. It acts also as a wireless AP and I connect my several devices through it. On the other end it connects with the ISP infrastructure through cable technology (box from other ISP connects through DSL). Is this box a router/switch/modem/wirelessAP and how can I tell?",
-   "answer": "It’s all of those. It has all of those functions in one box. There’s not a single term to perfectly identify all the functionality in such a device, but if you tell people you have a “DOCSIS home gateway”, they’ll know it at least has a DOCSIS modem and NAT gateway router functionality, and they’ll probably assume it has the WI-Fi AP functionality and the LAN side switch, since those features are expected of multifunction home gateway routers.",
-   "author": "Spiff",
-   "url": "https://superuser.com/a/1263619",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 41,
-   "topic": "Battery backups and power cuts",
-   "question": "I am not sure if they are the same, but something puzzling just happened. My dell precision workstation 2007 has been fine ever since, with many, many power outages over the years. But there is a time a guy pulled the power cable off, and a few days later the PC no longer boot, with loud whooss fan sound at startup. After testing, everything was fine, only the motherboard died, with apparent fried capacitors. Can anyone please explain? Thank you.",
-   "answer": "PS: for anyone still having this issue, you can fix it by going to chrome://flags and disabling `Calculate window occlusion on Windows`.",
-   "author": "Emad Y",
-   "url": "https://superuser.com/a/1641720",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 41,
-   "topic": "Battery backups and power cuts",
-   "question": "I'm going to India and Australia on a business trip in a couple of days and plan to carry only a tablet instead of my trustworthy laptop (which got dunked in the tub by my oldest - don't ask). The adapter states the following: 100-240V~0.65A, 50/60Hz Output 12V===2A Will it be safe to use the adapter in these countries to charge my device, or do I have to buy new ones there? If the latter, what kind? What else should I take along with me? A surge protector?",
-   "answer": "By the looks of it, the adapter will work as long as you have the \"adapter\"! India 230 V 50 Hz Australia 230 V 50 Hz source",
-   "author": "JoshP",
-   "url": "https://superuser.com/a/521744",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 41,
-   "topic": "Battery backups and power cuts",
-   "question": "Chrome offers to restore the last session when it did not shutdown properly (power outage, Chrome crashed, ...). How do I disable that? (Setting or command line switch) I'm using a batch file that starts (among other things) chrome in kiosk mode for a single page on windows startup. Even after power outage etc. it should only launch that page without the ruckus.",
-   "answer": "I know this is old but I thought it would be helpful to others that may come across this. I had this issue and tried the flags settings but that did not help. adding `--incognito` to the command did resolve the issue. chrome.exe --kiosk --incognito some.web.site I tried this in various fashions of crashing Chrome and pulling the power to the PC. In all tests the system would power up and go into kiosk mode without the frown face error message.",
-   "author": "rscrash",
-   "url": "https://superuser.com/a/618972",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 40,
-   "topic": "Clogged drains",
-   "question": "I think we have a clog of dried soap in our pipes, past the U-bend and down the pipes from upstairs to the drain at ground level. How do I clear them?",
-   "answer": "1. Moving water, preferably hot. If you can get a small flow that doesn't back up then it will dissolve away easily. 2. Environmentally safe degreaser/cleaner, I prefer Simple Green 3. Baking soda and vinegar, it will clean almost any small clog. With something that dissolves easily like soap, the extra air bubbles produced will help getting it clean with less passes as well.",
-   "author": "Jason",
-   "url": "https://diy.stackexchange.com/a/27736",
-   "site": "diy.stackexchange.com"
-  },
-  {
-   "lap": 40,
-   "topic": "Clogged drains",
-   "question": "My sink connects with my 5 inch cast iron toilet drain in the basement. Figured the clog was either in the P trap or somewhere before the piping reaches the toilet drain. Snaked it a couple times and is still clogged. I'm pretty sure the snake made it to the 5 inch piping....some sludge on it. Just don't get why water is not draining at all",
-   "answer": "It appears that this is 1/2\" (or equivalent metric) copper water pipe. In the US they make a 1/2\" to 1/2\" Push on fitting. This requires only that you cleanly cut the pipe. I prefer to use a rotary pipe cutter (the kind with the adjustable jaw and 3 cutting wheels). Cut the damaged section of pipe out, and using 2 couplings and a length of pipe OR use on coupling and only remove approximatey 1/2\" of length of the pipe. Clean with steel wool, and press on the fitting as per the instructions provided. I've use these push fittings several times over the last 2 years with no failures yet. This solution will require the least experience and the least number (and cost) of tools. Small bonus:It also avoids burning you mother's house down!",
-   "author": "BrownRedHawk",
-   "url": "https://diy.stackexchange.com/a/107716",
-   "site": "diy.stackexchange.com"
-  },
-  {
-   "lap": 40,
-   "topic": "Clogged drains",
-   "question": "The man that fixed the ceiling over our tub cleaned his tools, pan, buckets in the little tiny bathroom sink. Now the drain is clogged and the area below is too small for my husband to get into. Because it was left empty so long the stuff in the sink has really hardened. My question is - Is there some type of something that I can put in it that 1. won't cause more damage 2. won't cause an explosion 3. won't kill the man who lives in the basement.",
-   "answer": "To follow up Willk's post, you could also try brick acid (hydrochloric acid). The acid will dissolve the calcium sulphate†, and that might break up the glue enough to flush it down. Do not mix lye and brick acid They will combine violently, and potentially cause a lot of damage. If you want to try one and then the other, make sure to wash the first away with copious quantities of water before trying the second. (A sequence may be quite effective though. The lye destroys the glue, and the acid destroys the gypsum). † I'm British. I spell sulphate with ph.",
-   "author": "Martin Bonner supports Monica",
-   "url": "https://diy.stackexchange.com/a/171586",
-   "site": "diy.stackexchange.com"
-  },
-  {
-   "lap": 39,
-   "topic": "Mesh and Wi-Fi range",
-   "question": "For example, my Wi-Fi access point's rated speed is 300 Mbit/s. If I transfer a file between two devices over the same Wi-Fi, will the speed be split or will I have 300 Mbit/s upload on my source and 300 Mbit/s to my receiving device, assuming they are the only ones connected to the Wi-Fi?",
-   "answer": "Very much \"this will be split\", but with additional losses, so you will get significantly less then half the speed! Wi-Fi is half duplex, so a device can only send or receive at one time and needs to switch between the two. Each device connects to the AP or router, and in typical 802.11b/g/n/ac, end devices don’t talk to each other. The router needs to receive the data (half the bandwidth), then transmit it (half the bandwidth), but the bandwidth is further decreased because of acknowledgment packets, but also because of collisions when multiple devices try to communicate simultaneously. (This all, unrealistically assumes that you can actually get 300 megabit/s over a 300 megabit/s channel - outside a lab or Faraday cage you can’t.)",
-   "author": "davidgo",
-   "url": "https://superuser.com/a/1670470",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 39,
-   "topic": "Mesh and Wi-Fi range",
-   "question": "Can we use an Android phone as a Wi-Fi repeater? Imagine situation when you can access a weak Wi-Fi signal from a free hotspot (coffee shop) signal near window, but want to work in the middle of the room. Then we can put the phone on the window sill to spread the signal over the entire home. Is it feasible?",
-   "answer": "The answer is yes, there is an open-source project available that does exactly that. To quote: It is a software designed to help you by-pass Great Firewall of China (GFW). Different from similar softwares, it is designed to run as router instead of running as a client installed on some device. Being router means, you can have one thing (Android mobile phone, for example) running fqrotuer, then other devices can just connect the wireless network created by fqrouter. Blog: fqrouter Source: fqrouter",
-   "author": "t0mm13b",
-   "url": "https://android.stackexchange.com/a/43539",
-   "site": "android.stackexchange.com"
-  },
-  {
-   "lap": 39,
-   "topic": "Mesh and Wi-Fi range",
-   "question": "I have multiple Wi-Fi access points in my house. What's the best practice, should I use the same or different SSIDs? I currently have different SSIDs because I like to know which AP I'm logged in to. But handover takes ages. Would that work better/faster when using just a single SSID? My clients are mostly iPhones and iPads and the APs are non-Apple (AVM Fritz!Box and Digitus).",
-   "answer": "I've changed the setup to use the same SSID for all APs and I observe much faster handover times, at least on my iOS devices. Haven't done yet any tests with Macs though. So far I haven't reduced power levels as @ScunnerDarkly suggested because I'm satisfied with the results right now.",
-   "author": "Ortwin Gentz",
-   "url": "https://apple.stackexchange.com/a/178510",
+   "lap": 47,
+   "topic": "No internet connection",
+   "question": "Is there a theoretical or practical limit to the number of devices that can be connected to a Macbook Pro sharing its internet connection as a wi-fi hotspot?",
+   "answer": "On OSX Yosemite (beta 10.10.3), on MacBook Pro (13-inch, Mid 2012), today (2015-04-28), I've connected 15 different devices (Android, iOS, Win, OSX) via WiFi hotspot (sharing internet via Ethernet), and reported very low decline in internet bandwith with each new device connected.",
+   "author": "maricn",
+   "url": "https://apple.stackexchange.com/a/182909",
    "site": "apple.stackexchange.com"
   },
   {
-   "lap": 38,
-   "topic": "Network cables",
-   "question": "have a server running Windows Server 2003. There are 2 Gigabit-Network cards on the Motherboard. What would be the best way to plug the network cables, so that the data exchange will be optimised. The server is used mostly for programmers and developers, which means a lot of different files used and users connected at the same time. It is really slow sometimes, if I make a copy of a few documents from the network for example. Thanks for your cleaver advices.",
-   "answer": "Depending on the NIC drivers, you may be able to bind the two interfaces together in a teaming arrangement so that they essentially act as one interface to the server. If one of them fails, or a cable is unplugged, or a port goes down on the switch, etc. then the remaining active NIC will take over and communication can be maintained. When both are active, some drivers will allow both to be used at once which will increase the overall throughput.",
-   "author": "Justin Scott",
-   "url": "https://serverfault.com/a/26664",
-   "site": "serverfault.com"
+   "lap": 47,
+   "topic": "No internet connection",
+   "question": "I've tried to run Ubuntu from Live CD to check it. Ubuntu recognized my android's hotspot (I use android 2.1 with \"Wifi Tethering\") but wasn't able to connect to it. It's really a problem for me because I don't have any other internet connection. Do you know why?",
+   "answer": "I've understand sometime that ubuntu 12.04 can't connect to any ad-hoc network. Then I upgraded to 12.10 beta and the problem was solved!",
+   "author": "Tsvi999",
+   "url": "https://askubuntu.com/a/195888",
+   "site": "askubuntu.com"
   },
   {
-   "lap": 38,
-   "topic": "Network cables",
-   "question": "I manage a server room with approx 20 rack servers in two racks. I find all kinds of videos and such on how to manage the network cabling. That is fine, but I would like to see how power cables from the servers are managed in a neat fashion.",
-   "answer": "...the same as any other cable? Shortest distance to the side of the rack, strap it down, then shortest distance to the termination point strapped every 3/6/9/12 inches (depending on personal style). Typically you put the power cable (AC) on the opposite side of the rack from data cabling (DC) to avoid interference. Which side is data versus power is decided by where the bulk of your power connectors are. Extra style points for using special-length power cables (so you don't have to make cable loops / bundles to take up slack) This guy did a pretty nice job (except his power and data cables are mixed)",
-   "author": "voretaq7",
-   "url": "https://serverfault.com/a/476578",
-   "site": "serverfault.com"
-  },
-  {
-   "lap": 38,
-   "topic": "Network cables",
-   "question": "I work in network infrastructure documentation at a public university. In discussions with coworkers, I frequently need to refer to devices that connect cables end-to-end. These devices are usually patch panels, so I typically call these devices simply \"patch panels\". However, I need a broader term that includes any device that connects cables in a similar way, such as fiber media converters. What is the standard term for devices that join cables in such a way?",
-   "answer": "The latest ANSI/TIA/EIA-569 Telecommunications Pathways and Spaces standard refers to a \"connection facility.\" You have a connection facility at the WAO (Work Area Outlet), and in the distributor room (the other end of the horizontal cabling) where devices such as switches are cross-connected to the horizontal cabling (patch panel, 110-block, fiber panel, etc.).",
-   "author": "Ron Maupin",
-   "url": "https://networkengineering.stackexchange.com/a/51969",
-   "site": "networkengineering.stackexchange.com"
-  },
-  {
-   "lap": 37,
-   "topic": "TVs and streaming",
-   "question": "Title more or less says the question. I'm thinking about getting netflix, but want to make sure that our connect is fast enough to watch movies streamed. So: what is the bandwidth used by netflix, both for HD and standard movies?",
-   "answer": "The most believable numbers I've found are 1.5Mbps for SD, 3Mbps for DVD quality, 5Mbps for HD quality and 8+ for 1080 on PS3. I don't see Netflix offering official numbers, but playing with Speedtest.net and testing by adding bandwidth eaters like VPN connections until I saw the quality degrade.",
-   "author": "mbb",
-   "url": "https://superuser.com/a/256906",
+   "lap": 47,
+   "topic": "No internet connection",
+   "question": "I need to test my application on slower internet connection. Is there anyway to limit the connection speed. I tried to use Firefox throttle, but it does not work on newer versions of firefox. I am using OSX. Is there any way to limit bandwidth of the browser (chrome/firefox) for sometime.",
+   "answer": "You can view more details in here - https://superuser.com/questions/330501/simulate-limited-bandwidth-from-within-firefox as it also mention about OSX: http://www.stewart.com.au/ip_relay/",
+   "author": "Larry Morries",
+   "url": "https://superuser.com/a/339882",
    "site": "superuser.com"
   },
   {
-   "lap": 37,
-   "topic": "TVs and streaming",
-   "question": "What can I do with DLNA on an android smartphone? I understand it allows wireless streaming media, but beyond that I have trouble finding details. Will DLNA enabled smartphones receive data from servers? Will I be able to hit \"play\" on my smartphone and listen to it on my DLNA enabled stereo?",
-   "answer": "An Android phone with DLNA should be able to both send and receive. My Galaxy S uses an app called AllShare to manage it, and there are others like 2Player in the Market. I'm sure you could stream to your stereo.",
-   "author": "Matthew Read",
-   "url": "https://android.stackexchange.com/a/5485",
+   "lap": 46,
+   "topic": "Battery backups and power cuts",
+   "question": "When using a uninterruptible power supply how long does it preserve the original capacity? Say I buy a UPS that holds the necessary load for 10 minutes - I don't want it to unexpectedly come into state when it dies 30 seconds after a blackout starts. Hw many years does it usually take to exhaust the battery without its misuse and abuse? Are there any known examples?",
+   "answer": "My main APC UPS is on year 3 with it's current batteries and it's still doing fine. However, I will be bringing in a technician to run some tests to ensure that this is the case. The city I am in recently had a major power outage in it's downtown core. My UPS kept our systems up and running for 25 minutes until it was restored. I was quite impressed. Keep up regular maintenance and have a technician look over your solution. It's a small price to pay to avoid being left in the dark.",
+   "author": "JohnyD",
+   "url": "https://serverfault.com/a/29687",
+   "site": "serverfault.com"
+  },
+  {
+   "lap": 46,
+   "topic": "Battery backups and power cuts",
+   "question": "(in the office) Today, the UPS battery replace warning light lit up and there was a slight panic as the all the technical people will not be around the next few days. But after thinking a bit further, I realise that in case of power failure, no client computers will be able to turn on in the first place and operations will be disrupted regardless of whether the UPS keeps the server up. This makes me wonder if the UPS is really such a critical component? What do you think?",
+   "answer": "A UPS is for allowing graceful shutdown and avoiding a shutdown during a short outage, not maintaining availability during an outage. For maintaining availability the only real solution is a backup generator that kicks in whenever a monitor detects that the power's been out for more than five minutes or so. This also means that a UPS is pretty useless on a server without a daemon set up to respond to critical events: apcupsd is the usual one on a linux server.",
+   "author": "Michael Lowman",
+   "url": "https://serverfault.com/a/219859",
+   "site": "serverfault.com"
+  },
+  {
+   "lap": 46,
+   "topic": "Battery backups and power cuts",
+   "question": "I developed a python based GUI application running on a Raspbian OS. During power outage my SD card gets corrupted often. I need to have a frequent back up OS image and writing it back when the SD card gets corrupted. Is there any solution that my Raspbian OS able to run without SD card/Live USB?.",
+   "answer": "While it is easy to \"run from RAM\", this will not solve your problem. The SD card will only get corrupted if you power off or remove the card, while also writing to the card. Solutions: - Stop writing to the card. - Enable journaling on the file-system. - Shutdown properly `shutdown -h now`. - Reboot properly `shutdown -r now`.",
+   "author": "ctrl-alt-delor",
+   "url": "https://unix.stackexchange.com/a/615640",
+   "site": "unix.stackexchange.com"
+  },
+  {
+   "lap": 46,
+   "topic": "Battery backups and power cuts",
+   "question": "I'd like to connect equipment to a coaxial surge protector. Is it needed for a properly grounded coaxial cable? How much attenuation does a typical coaxial surge protector cause over the range of frequencies it will pass?",
+   "answer": "APC has a unit that says \"Insertion Loss: 0 dB to 3.0 dB over rated frequency range\" in their documentation. http://www.apcmedia.com/salestools/ASTE-6Z7UZR_R0_EN.pdf Product page: http://www.apc.com/resource/include/techspec_index.cfm?base_sku=PV&tab=documentation BlackBox also has a unit that says: \"Low signal loss.\" Read into that what you will. Product page: http://www.blackbox.com/Store/Detail.aspx/Thin-Protector-ST-In-Line-Surge-Protector/SP350A-R2`",
+   "author": "Peter",
+   "url": "https://serverfault.com/a/10000",
+   "site": "serverfault.com"
+  },
+  {
+   "lap": 45,
+   "topic": "Router and modem problems",
+   "question": "I've connected the phone line (RJ11) directly into my D-link ADSL router. But the ADSL LED on the router is not glowing, the router is not detecting any ADSL, so dialing doesn't connect. I'm not going to use the phone for voice, so I don't need a splitter as such. Will the ADSL router work like, this? Or I have to have splitter in between?",
+   "answer": "As far as I'm aware without the filter when anyone makes a phone call your internet connection will drop. As you;re not planning on making Voice calls on the line there shouldn't be a problem at all.",
+   "author": "Joe Taylor",
+   "url": "https://superuser.com/a/194735",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 45,
+   "topic": "Router and modem problems",
+   "question": "I noticed my TP-Link MR3220 3G/WiFi Router port forwarding will only work when I use the WAN port and not the 3G connection (modem). Technically the router offers an option to use the Internet from 3G, WAN or both (given a priority). In my case I am only using 3G and apparently, the router features such as remote management and port forwarding don't work on this interface. Can anyone confirm this? If so, is there any workaround (static routing or something)?",
+   "answer": "Even though you get a real IP (which you can ping from any computer on the internet), it won't be possible to forward incoming connections. Apparently all Mobile Internet Service Providers (ISP) block any kind of incoming connections. So, no matter which port I want to forward it will be blocked by the ISP. (connection requests will never reach the router).",
+   "author": "Jonas",
+   "url": "https://superuser.com/a/398103",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 45,
+   "topic": "Router and modem problems",
+   "question": "I am a beginner at using UNIX, and I have a small Toshiba notebook computer which I installed FreeBSD 9.x on. I looked at the online handbook to try to find out how to connect to the internet, but it is all really complex. I would prefer a simple way to do this. I have an ethernet connector, so if I really need to, do I just plug it in to the computer and router? Is there any danger of doing anything to the router?",
+   "answer": "The thing to remember is that getting used to something new, like a new operating system, is stressful. Unfortunately, I haven't got freeBSD in front of me at the moment, but assuming that there is a driver for your ethernet card (which there is in all likelihood), the first thing you should try at a command prompt is, ifconfig -a This will show you what network interfaces you have available. Assuming that you have an ethernet interface available and it's name is `int0', you can then try dhclient int0 which should connect you to the router. Don't forget to connect the cable up beforehand and don't worry, you can't damage the router, or your laptop, by trying this.",
+   "author": "Joe",
+   "url": "https://unix.stackexchange.com/a/49041",
+   "site": "unix.stackexchange.com"
+  },
+  {
+   "lap": 45,
+   "topic": "Router and modem problems",
+   "question": "I just bought a WD My Cloud 3 TB, connected it to my modem and connected 6 devices to it. Currently I am getting very slow response times, 0.5 - 3 seconds while browsing the files. (and it is empty) My file writing speed seems to be 15 MB/s max. Is this normal or am I doing something wrong?",
+   "answer": "WD My Cloud is a piece of shi.... slow and unreliable + they want you to use their app which is basically a WD skinned finder. I'm very very disappointed. my speed limit with the disk is 10-15mb/sec over wifi while it is the speed I have while downloading from the internet through wifi on my mac book pro... the disk is slower than internet... ANSWER WHY IT IS SLOW WD My Cloud is slow because it is connected on a 100 mbps LAN network which means the max transfer speed is 100/8 -> 12.5 MO/sec you can know if your WD My Cloud is on a 100 Mbits or a 1 Gbits network by looking at the led next to the RJ45 plug. If it's orange, it's 100 Mbits that you have. if it's green it's 1Gbits. What you want is a 1Gbits LAN network -> get a better router...",
+   "author": "Nicolas Manzini",
+   "url": "https://superuser.com/a/746619",
+   "site": "superuser.com"
+  },
+  {
+   "lap": 44,
+   "topic": "Breakers and outlets",
+   "question": "for the past several days the lights and outlets to multiple rooms in my house have been going out, yet no circuits are tripped. This is happening to lights and outlets on multiple circuits. The weird thing is, the power is restored after several hours. The only common factor between the downed lights/outlets is that they are all on circuits that on the left side of the breaker box. I've check all GFCIs. The house was built in 1980. Any ideas?",
+   "answer": "The answer is there are two main power circuits going into the house. The affected line was cutting out due to tree roots. PGE came out and fixed the line. We cut down the tree whose roots were tugging on the circuit.",
+   "author": "user2001487",
+   "url": "https://diy.stackexchange.com/a/96723",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 44,
+   "topic": "Breakers and outlets",
+   "question": "We had an addition built and the dufus wired too many outlets into a 20 amp breaker. We have to run a couple of electric heaters occasionally in 2 different rooms and they always trip the breaker. Can we just have an electrician replace the 20 amp breaker with a 30 amp breaker? Is this likely to solve the problem?",
+   "answer": "No! no no no! no! You need to run another circuit if you have too many loads for the 20 amp breaker. The current circuit uses a 20 amp breaker, because 20 amps is the maximum current the wires can safely handle.",
+   "author": "izzy",
+   "url": "https://diy.stackexchange.com/a/264040",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 44,
+   "topic": "Breakers and outlets",
+   "question": "I have recently changed my attic to be my bedroom, the attic wasn't designed to be lived in so there are only 2 outlets. I have a 500 watt PC, portable AC, aquarium heater and heating bulb and much more distributed across the 2 outlets and I think that is what causes the breaker to trip. Will adding extra outlets to distribute the load fix this issue and if not is there anything I can do to fix this?",
+   "answer": "More outlets won't help with breaker tripping if they are still on the same circuit. You need to split some loads out onto their own circuits. These would have their own breakers. I would start with the portable AC.",
+   "author": "Dan D.",
+   "url": "https://diy.stackexchange.com/a/142241",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 44,
+   "topic": "Breakers and outlets",
+   "question": "The wall outlet is burned out after using a 120v heater. I was able to pull the orange cord out of it. The outlet is blackened, and the smell of burned odor has stopped . What is required to get this fixed?",
+   "answer": "First, let's address the cause of the problem for safety. Something was drawing too much power for the wiring, but not enough to trip the breaker. This means that there was a weak link somewhere. I suspect either a bad cord end or a faulty outlet. If the outlet was old, it probably had a weak grasp on the cord prongs. The outlet must be replaced. It has been damaged and is a further safety risk. It's an inexpensive fix, but one that requires a basic understanding of house wiring and connection techniques. Many tutorials can be had online, but the details of your repair depend on some things you haven't shared, such as the age of the home and the outlet type.",
+   "author": "isherwood",
+   "url": "https://diy.stackexchange.com/a/126818",
+   "site": "diy.stackexchange.com"
+  },
+  {
+   "lap": 43,
+   "topic": "Wi-Fi dropping or slow",
+   "question": "My WIFI internet is very slow. I would like to use my mobile internet of my phone, but connect to my wifi because it has Google Cast in it. Phone: Oneplus 2 OS: OO 3.1",
+   "answer": "There should be an option called Smart network switch which switches to mobile data connection whenever the WiFi connectivity is limited or unstable. The screenshot below is from Samsung Galaxy.",
+   "author": "esQmo_",
+   "url": "https://android.stackexchange.com/a/161564",
    "site": "android.stackexchange.com"
   },
   {
-   "lap": 37,
-   "topic": "TVs and streaming",
-   "question": "I've got a MythTV backend running happily on a headless linux server, and I can control it via mythweb, including downloading and watching recorded programs in windows. My next step is to watch live TV and recorded shows over the network. Is there any software that does this?",
-   "answer": "Well, I've got the mythbox script for XBMC working happily for recorded shows, but with some slight audio stuttering for live TV, which disappears if I rewind a few seconds. Edit: Getting a lot closer and happier using a pre-built Windows frontend.",
-   "author": "pgs",
-   "url": "https://superuser.com/a/5576",
+   "lap": 43,
+   "topic": "Wi-Fi dropping or slow",
+   "question": "In follow up to my question here, I am now having issues with the signal strenth of the wifi on my iPod touch. If I stand about a metre away from the router it connects fine. Move away and it drops the connection. The router is currently set up to use b and g and channel 11 and is a netgear wgr616 vr 7 and my laptop/psp connect no problem at all Has anyone else had this issue?? EDIT: To respond to one of the comments The I-POD is not Jail broken",
+   "answer": "My proposal: Double check the signals of other routers at the place where you drop the connection. In my house I had a good connection while sitting, but standing up made me receive a signal from my neighbor through the window (which was not getting through the brick below the window), which made me lose the connection (sometimes). Once I monitored the signals and channels of other routers (using an apple laptop, about this computer -> more information -> Airport) in different places in the house I could find a good channel distribution. Please be also aware that line-of-sight is the only guarantee for a good connection. Walls, computers, CDs they all make strange things with your signal.",
+   "author": "Thomas",
+   "url": "https://superuser.com/a/81874",
    "site": "superuser.com"
   },
   {
-   "lap": 36,
-   "topic": "Appliances",
-   "question": "I was told to replace the circuit breaker for the dryer I have because it is not giving out enough power. Only problem is, I don't know what to replace it with. It looks very worn from age and I have no idea what to replace it with. Do I need a 30A double pole breaker?",
-   "answer": "Update the panel, it needs it.... An electrician needs to do this. The breaker simply cannot be changed out to a higher rated breaker, the wiring has to support it too. This is what a qualified electrician can do. The electrician can tell you if it is possible for it to be done with your existing wiring.",
-   "author": "Jack",
-   "url": "https://diy.stackexchange.com/a/74896",
-   "site": "diy.stackexchange.com"
-  },
-  {
-   "lap": 36,
-   "topic": "Appliances",
-   "question": "We have a Samsung RF266 refrigerator that has started on make funny noises. More like fan noise. It has something called to twin cooling technology similar this image. There is evidence of ice buildup inside the refrigerator particularity around vent holes indicated by the red marking in the picture. Also recently we have observed some of the food is starting to go bad. Anything thought on what might be the cause.",
-   "answer": "I've had this issue before with Samsung refrigerators. The sound of the fan is usually it hitting against an ice build-up, which means no air-circulation, which means no cooling. The best solution to try first is to do a complete defrost (unplug the fridge and leave the doors open for 72 hours, removing any ice build-up that you can see/find). This worked for my fridge.",
-   "author": "DCAllison",
-   "url": "https://diy.stackexchange.com/a/125410",
-   "site": "diy.stackexchange.com"
-  },
-  {
-   "lap": 36,
-   "topic": "Appliances",
-   "question": "Sounds and vibration coming from the sealed ice maker assembly in top left side of freezer. 50 seconds knocking, 10 second pause, knocking resumes. When we unplug refrigerator and plug back in, the knocking stopped for 50 minutes before starting again. When I unplugged and let defrost for 2.5 hours, and then plugged back in, the knocking stopped for 77 minutes before resuming. Repairmen can't get here for 3 weeks. Any ideas?and vibrtion",
-   "answer": "Icemakers work by freezing the ice, then thawing the outside, rotating the ice out of the tray, and eventually dumping it in the bucket. If the ice fails to release from the tray, the gears will make loud gridnging noise until you remove the ice from the tray. Easiest way I've found to do this is to run a hair dryer pointed at the icemaker until the ice releases. Longer term, it seems that something is out of adjustment on your icemaker. You can also shut it off by pushing the bail up.",
-   "author": "gbronner",
-   "url": "https://diy.stackexchange.com/a/170877",
-   "site": "diy.stackexchange.com"
-  },
-  {
-   "lap": 35,
-   "topic": "Smart home, cameras and doorbells",
-   "question": "I'd like to install a wireless ip camera near the back of my property. It will be several hundred feet into some woods. I plan on using some large directional antennas to help me get the range I need. Is 5ghz or 2.4ghz better at penetrating the trees and leaves?",
-   "answer": "Typically, higher frequencies have better penetration through solid objects, but have shorter range than lower frequencies. I would suggest getting devices that support both, so that you can play with the settings.",
-   "author": "Keltari",
-   "url": "https://superuser.com/a/474218",
+   "lap": 43,
+   "topic": "Wi-Fi dropping or slow",
+   "question": "The wireless card in a friend's laptop has a weak signal while other laptops in the same location get Good to Excellent. I am thinking that his wireless card is of a poor quality and that purchasing a USB or PCMCIA replacement is in order. However, I am not sure which to recommend. Is there a reason to choose one over the other or are the results going to be the same. There is no Express Card slot so PCMCIA is the only option.",
+   "answer": "well, using a usb port means you have one less port ). In general in real world conditions, the performance difference isn't that huge, so i don't think there's a huge advantage between the two",
+   "author": "Journeyman Geek",
+   "url": "https://superuser.com/a/39417",
    "site": "superuser.com"
   },
   {
-   "lap": 35,
-   "topic": "Smart home, cameras and doorbells",
-   "question": "I can't hear - my doorbell when I'm in my shop - the dryer's mechanical chime when I'm upstairs - the oven's little buzzer when I'm out of the kitchen - which smoke alarm is going off (hearing aids don't have much sense of direction.) How can an RPi Zero listen for a certain sound or frequency, and then trigger some remote notification? By WiFi? SMS? Other RPis with flashing lights and text displays? I want to put one near every audio alarm in the house, to act as a relay.",
-   "answer": "You could probably use noise/sound sensors like this one from sparkfun: SparkFun Sound Detector (just an example) They provide analog and/or digital outputs to trigger some kind of visual notification with the pi zeros. I don't know if they are suitable for all your applications, but things like the door bell should work provided you set the correct threshold.",
-   "author": "Karsten",
-   "url": "https://raspberrypi.stackexchange.com/a/59396",
-   "site": "raspberrypi.stackexchange.com"
-  },
-  {
-   "lap": 35,
-   "topic": "Smart home, cameras and doorbells",
-   "question": "Can a low voltage transformer for a doorbell sit loose (not screwed to anything) inside the main panel or does it have to be affixed somehow? It came with holes but I'd need to drill holes in the panel to attach it, unless I can just wire it and sit it on the bottom of the panel.",
-   "answer": "You won't want to install the transformer inside the panel. Instead you'll install it on the panel. 1. Remove the retaining nut from the threaded fitting on the other side of the transformer (the bit in your hand). 2. Feed the wires and threaded fitting through an appropriately sized knockout in the panel. 3. Thread the wires through the retaining nut, and tighten the nut down on the threaded fitting. 4. Connect the primary wires from the transformer to the proper terminals in the panel. 5. Connect the low voltage wires to the terminals on the secondary side of the transformer.",
-   "author": "Tester101",
-   "url": "https://diy.stackexchange.com/a/86042",
-   "site": "diy.stackexchange.com"
+   "lap": 43,
+   "topic": "Wi-Fi dropping or slow",
+   "question": "I have been experiencing a lot of dropped connections between on all of my devices and it is really frustrasting..... Does anyone recommend free or reasonable price software to monitor signal strength, network usage and any type of trouble shooting that might cause the dropped network connections. It's an older building with plaster walls. Plaster walls have been known to hinder a wireless network.",
+   "answer": "If you are having trouble with NetStumbler, you might try out inSSIDer. If you have Vista or Windows 7, you might also try Vistumbler.",
+   "author": "Joseph",
+   "url": "https://serverfault.com/a/25291",
+   "site": "serverfault.com"
   }
  ]
 }
