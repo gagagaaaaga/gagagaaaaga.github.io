@@ -256,6 +256,23 @@ def test_private_addresses_are_refused(url):
         web.check_public(url)
 
 
+def test_pubmed_is_read_through_its_service_but_cited_by_its_own_link(monkeypatch):
+    monkeypatch.undo()  # use the real open_page here
+    asked = []
+    body = "1. J Test. 2005.\n\nEffect of coffee on\nblood pressure.\n\n" + "Systolic pressure rose\nby 1.22 mmHg. " * 20
+    monkeypatch.setattr(web, "download", lambda url: asked.append(url) or (url, "text/plain", None, body.encode()))
+    page = web.open_page("https://pubmed.ncbi.nlm.nih.gov/15834273/")
+    assert "eutils" in asked[0] and "id=15834273&" in asked[0]
+    assert page.url == "https://pubmed.ncbi.nlm.nih.gov/15834273/" and page.title == "Effect of coffee on blood pressure."
+    assert web.find_quote("Systolic pressure rose by 1.22 mmHg.", page.text)
+
+
+def test_links_are_cleaned_after_redirects():
+    paper = "https://link.example/article/10.1/x"
+    assert web.tidy_link(paper, paper + "?error=cookies_not_supported&code=1") == paper
+    assert web.tidy_link("https://doi.example/1", "https://site.example:443/a?id=2") == "https://site.example/a?id=2"
+
+
 def test_claude_code_output_is_understood(monkeypatch):
     monkeypatch.setattr(llm.shutil, "which", lambda name: "claude")
     links = [{"title": "A", "url": "https://a.example"}, {"title": "A again", "url": "https://a.example"}]

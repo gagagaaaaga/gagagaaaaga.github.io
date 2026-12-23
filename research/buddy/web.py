@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import io
 import ipaddress
+import logging
 import re
 import socket
 import unicodedata
@@ -19,6 +20,8 @@ from bs4 import BeautifulSoup
 from bs4.element import PreformattedString
 from pypdf import PdfReader
 
+logging.getLogger("pypdf").setLevel(logging.ERROR)  # it prints a warning for every unusual font
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; ResearchBuddy/1.0; personal research tool)",
     "Accept": "text/html,application/xhtml+xml,application/pdf,text/plain;q=0.9,*/*;q=0.5",
@@ -26,6 +29,8 @@ HEADERS = {
 }
 MAX_BYTES = 15_000_000
 MAX_REDIRECTS = 5
+PUBMED = re.compile(r"https?://(?:pubmed\.ncbi\.nlm\.nih\.gov|www\.ncbi\.nlm\.nih\.gov/pubmed)/(\d+)/?(?:[?#].*)?$")
+PUBMED_TEXT = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id={}&rettype=abstract&retmode=text"
 MIN_TEXT = 400  # characters; less than this is usually a cookie wall or an error page
 NOT_CONTENT = ["script", "style", "noscript", "template", "title", "svg", "iframe", "form", "button", "nav", "footer"]
 BLOCKS = ["p", "div", "section", "article", "main", "header", "aside", "li", "ul", "ol", "dl", "dt", "dd",
@@ -114,9 +119,31 @@ def pdf_to_text(body: bytes) -> tuple[str, str]:
     return str(title).strip(), tidy(text)
 
 
+def tidy_link(asked: str, final: str) -> str:
+    """The cleanest address for a page: without the login or cookie notes some sites add while redirecting."""
+    a, b = urlparse(asked), urlparse(final)
+    if (a.hostname, a.path.rstrip("/")) == (b.hostname, b.path.rstrip("/")):
+        return asked
+    default = {"http": 80, "https": 443}.get(b.scheme)
+    return b._replace(netloc=b.netloc.removesuffix(f":{default}")).geturl()
+
+
+def open_pubmed(url: str, number: str) -> Page:
+    """PubMed's pages turn programs away, but its official service for programs gives the same abstract."""
+    _, _, _, body = download(PUBMED_TEXT.format(number))
+    paragraphs = [" ".join(part.split()) for part in re.split(r"\n\s*\n", body.decode("utf-8", "replace"))]
+    text = "\n".join(part for part in paragraphs if part)
+    if len(text) < MIN_TEXT:
+        raise PageError("PubMed has no abstract for this paper")
+    return Page(url, paragraphs[1] if len(paragraphs) > 1 else "", text)
+
+
 def open_page(url: str) -> Page:
     """Download a link and return its readable text, or raise PageError saying why not."""
     try:
+        pubmed = PUBMED.match(url)
+        if pubmed:
+            return open_pubmed(url, pubmed[1])
         final, kind, charset, body = download(url)
         is_pdf = kind == "application/pdf" or body[:5] == b"%PDF-"
         if is_pdf:
@@ -133,7 +160,7 @@ def open_page(url: str) -> Page:
         raise PageError(f"could not read the file ({type(error).__name__})") from error
     if len(text) < MIN_TEXT:
         raise PageError("no readable text (it may need a login or block automated readers)")
-    return Page(final, title, text, is_pdf)
+    return Page(tidy_link(url, final), title, text, is_pdf)
 
 
 # --- Finding a quote inside a page ------------------------------------------------------

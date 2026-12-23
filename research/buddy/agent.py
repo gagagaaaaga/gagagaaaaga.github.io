@@ -89,7 +89,8 @@ DECIDE = f"""You are the planner of a research agent. Choose the single best nex
 - "search": give 1 to 3 web search queries. Use different angles, not rewordings. If the topic is debated, search for the
   other side too, so the report isn't one-sided.
 - "read": give the ids (like R4) of up to 5 unread results worth opening. Prefer primary sources (studies, official
-  statistics, the organization itself), then expert reviews and careful journalism. Avoid several pages that repeat one origin.
+  statistics, the organization itself), then expert reviews and careful journalism. Avoid several pages that repeat one origin,
+  and pick the publisher, PubMed or the organization itself over sites that copy their pages.
 - "finish": only when at least {MIN_SOURCES} sources have been read and they cover the question from more than one independent origin.
 
 At most {MAX_SOURCES} sources can be read in total. Put your reasoning in "why" as one short sentence for the user."""
@@ -102,6 +103,7 @@ For each finding (at most 8, most important first) give:
   Never shorten with "...", never join separate passages, never fix or change a word. A program looks the quote up in the page and
   discards it if it isn't there word for word.
 - "means": one plain sentence on what the quote says about the question. Keep its limits (who, where, when, how sure).
+Quote what this page itself found or concluded, not titles or notes in its reference list. If a quote reports someone else's work, say so in "means".
 Include findings that go against the common view. If the page has nothing useful, set "useful" to false with no findings.
 "kind" is what sort of source this is. "published" is the date shown on the page, or "" if none is shown.
 "gist" is one sentence on what the page says about the question."""
@@ -235,8 +237,10 @@ COMPARE = """Compare the evidence and list every point where sources really disa
 conclusions, or one source disputing another. Check each source against every other one.
 A difference is not a conflict if the sources measure different things, places, groups or years and could both be right; leave
 those out unless a reader would mistake them for a contradiction, and then say so in "why".
+List each disagreement once: if the same finding clashes with several sources, make that one conflict with several sides. Give at most 5,
+most important first.
 For each conflict give a neutral "topic" (a few words, no verdict), at least two "sides" from different sources, and "why": one
-sentence with the most likely reason they differ, worded as a possibility.
+sentence with the most likely reason they differ, worded as a possibility and without source numbers.
 Each side's "text" names what that source says, and "evidence" lists the ids whose quotes say it. Return an empty list if there are none."""
 CONFLICTS = shape(conflicts=list_of(shape(topic=TEXT, sides=list_of(CLAIM), why=TEXT)))
 
