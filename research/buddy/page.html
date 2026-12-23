@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research buddy</title>
+<style>
+/*REPORT_CSS*/
+form { display: grid; gap: 10px; margin: 20px 0 28px; }
+label { font-weight: 600; }
+textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--muted); border-radius: 8px; padding: 12px 14px; min-height: 84px; resize: vertical; }
+button { justify-self: start; font: inherit; font-weight: 600; color: var(--bg); background: var(--accent); border: 0; border-radius: 8px; padding: 10px 20px; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+#log { padding: 0 0 0 20px; margin: 0; color: var(--muted); font-size: .95rem; }
+#log li:last-child { color: var(--ink); }
+#report { margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Research buddy</h1>
+  <p class="meta">Reads 5 to 10 sources, compares them, and only keeps claims its sources prove. One question takes several minutes and uses your Claude plan.</p>
+  <form id="ask">
+    <label for="question">What do you want to know?</label>
+    <textarea id="question" maxlength="1000" required></textarea>
+    <button id="go">Research it</button>
+  </form>
+  <p id="error" class="warn" role="alert" hidden></p>
+  <div id="progress" aria-live="polite" hidden><h2>What it's doing</h2><ol id="log"></ol></div>
+  <div id="report"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let timer;
+
+function show(state) {
+  $("go").disabled = state.running;
+  $("go").textContent = state.running ? "Researching…" : "Research it";
+  $("progress").hidden = !state.log.length && !state.running;
+  const log = $("log");
+  if (state.log.length < log.children.length) log.replaceChildren();
+  for (const line of state.log.slice(log.children.length)) {
+    const item = document.createElement("li");
+    item.textContent = line;
+    log.append(item);
+  }
+  $("error").hidden = !state.error;
+  $("error").textContent = state.error;
+  if ($("report").dataset.shown !== state.html) {
+    $("report").dataset.shown = state.html;
+    $("report").innerHTML = state.html;  // built by report.py, which escapes everything from the web
+  }
+}
+
+async function poll() {
+  clearTimeout(timer);
+  try {
+    const state = await (await fetch("/status")).json();
+    if (state.running && !$("question").value) $("question").value = state.question;
+    show(state);
+    if (state.running) timer = setTimeout(poll, 1500);
+  } catch {
+    $("error").hidden = false;
+    $("error").textContent = "Lost contact with the buddy. Is its black window still open?";
+    timer = setTimeout(poll, 4000);
+  }
+}
+
+$("ask").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("go").disabled = true;
+  try {
+    const reply = await fetch("/ask", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: $("question").value}),
+    });
+    if (reply.ok) return poll();
+    $("error").textContent = (await reply.json()).error || "That didn't work.";
+  } catch {
+    $("error").textContent = "Lost contact with the buddy. Is its black window still open?";
+  }
+  $("error").hidden = false;
+  $("go").disabled = false;
+});
+poll();
+</script>
+</body>
+</html>
