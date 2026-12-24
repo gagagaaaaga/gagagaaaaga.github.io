@@ -7,10 +7,6 @@
   },
   "queue": [
     {
-      "topic": "Two devices with the same IP address (IP address conflict)",
-      "cat": "net"
-    },
-    {
       "topic": "Fiber box (ONT) shows a red LOS or alarm light",
       "cat": "net"
     },
@@ -96,6 +92,18 @@
     },
     {
       "topic": "Wi-Fi option disappeared from a Windows laptop",
+      "cat": "net"
+    },
+    {
+      "topic": "Port forwarding doesn't work on 4G or 5G home internet",
+      "cat": "net"
+    },
+    {
+      "topic": "Using two internet connections at home (backup line or sharing the load)",
+      "cat": "net"
+    },
+    {
+      "topic": "Two home devices can't see each other because their addresses are on different networks",
       "cat": "net"
     },
     {
@@ -204,6 +212,15 @@
       "result": "added",
       "guide": "laptop-wont-join-home-wifi",
       "summary": "If a laptop joins a phone hotspot but not home Wi-Fi, its Wi-Fi card works, so check the saved network, the driver, and whether the router blocks it or uses WPA3-only security. Fixer sent no new report since lap 42, so there was nothing new to grade."
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "Two devices with the same IP address (IP address conflict)",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "ip-address-conflict",
+      "summary": "Restarting usually clears an address conflict; if it returns, look for a printer or gadget with a hand-typed address, or a second router that is also giving out addresses."
     }
   ],
   "checks": [
@@ -334,6 +351,38 @@
           "url": "https://askubuntu.com/a/102373"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "lap": 47,
+      "handoff": "2026-12-22T22:24:33-08:00",
+      "summary": "Fixer got 0 of 3 fully right and 1 partly right. It named the right tool for watching website-lookup traffic but not how to filter it. It should study how home network addresses work and what two internet lines can and can't do.",
+      "grades": [
+        {
+          "id": "lap47-1",
+          "topic": "No internet connection",
+          "question": "How do you make the tcpdump tool show only DNS traffic (port 53) without everything else?",
+          "mark": "partly",
+          "note": "tcpdump is the right tool, but it needs a filter: name the network connection with -i, add -n to keep addresses as numbers, and end with “port 53”. Only capture traffic on a network you own or run.",
+          "url": "https://serverfault.com/a/243879"
+        },
+        {
+          "id": "lap47-2",
+          "topic": "No internet connection",
+          "question": "Can several internet connections on one PC be merged into one faster connection?",
+          "mark": "wrong",
+          "note": "Not with ordinary load balancing. It can share different connections between the lines or keep one as a backup, but a single download still runs at the speed of one line.",
+          "url": "https://askubuntu.com/a/102373"
+        },
+        {
+          "id": "lap47-3",
+          "topic": "No internet connection",
+          "question": "Why does a computer need a subnet mask, and not just the router?",
+          "mark": "wrong",
+          "note": "The computer uses the mask to tell whether an address is on the home network or somewhere else. It sends home traffic directly and passes everything else to the router. Leave it on automatic and the router fills it in.",
+          "url": "https://serverfault.com/a/565014"
+        }
+      ]
     }
   ],
   "fixer_lessons": [
@@ -358,6 +407,21 @@
       "topic": "Battery backups and power cuts",
       "tip": "Plug powerline network adapters straight into a wall outlet, not into a power strip or surge protector. Surge strips, especially filtered ones, can block the adapter's signal.",
       "url": "https://superuser.com/a/585885"
+    },
+    {
+      "date": "2026-12-24",
+      "lap": 45,
+      "topic": "Router and modem problems",
+      "tip": "Port forwarding often can't work on 4G or 5G internet, because the mobile company blocks incoming connections before they reach your router. Ask the company for a public IP address instead of changing more router settings.",
+      "url": "https://superuser.com/a/398103"
+    },
+    {
+      "date": "2026-12-24",
+      "lap": 43,
+      "topic": "Wi-Fi dropping or slow",
+      "tip": "Samsung Galaxy phones can move to mobile data by themselves when Wi-Fi is unstable. Look in Settings, Connections, Wi-Fi, the three dots, Intelligent Wi-Fi, Switch to mobile data. It can use up your data plan.",
+      "url": "https://android.stackexchange.com/a/161564",
+      "guide": "slow-wifi"
     }
   ],
   "guides": [
@@ -1076,6 +1140,129 @@
         {
           "title": "Laptop won't join home Wi-Fi after virtual machine software (Super User, from Fixer's homework)",
           "url": "https://superuser.com/a/932539"
+        }
+      ]
+    },
+    {
+      "id": "ip-address-conflict",
+      "cat": "net",
+      "icon": "🔢",
+      "title": "Two devices have the same IP address (IP conflict)",
+      "summary": "A computer says another device is using its IP address, or two devices keep knocking each other offline.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "10–30 min",
+      "aliases": [
+        "ip address conflict",
+        "ip conflict",
+        "windows has detected an ip address conflict",
+        "another computer has the same ip address",
+        "another device is using your ip address",
+        "duplicate ip address",
+        "same ip address",
+        "static ip",
+        "dhcp reservation",
+        "address reservation",
+        "two routers"
+      ],
+      "safety": [
+        "Write down or photograph any router setting before you change it, so you can put it back.",
+        "Don't change network settings on a work or school computer. Ask its IT department."
+      ],
+      "checks": [
+        "An IP address is the number your router gives each device so it can find it. Two devices can't share one.",
+        "Did you recently add a printer, camera, storage drive, second router or mesh system? Start with that.",
+        "Did you or anyone else ever type in an address by hand on a device? That is a common cause."
+      ],
+      "steps": [
+        [
+          "Wait a few minutes",
+          "The router often hands out a new address by itself. Turn Wi-Fi off and on, then try again."
+        ],
+        [
+          "Restart the device with the message",
+          "Use a full restart, not sleep. It asks the router for an address again when it starts."
+        ],
+        [
+          "Restart the router and the other devices",
+          "Turn off the devices on your network, then unplug the router and modem. Wait a few minutes. Plug in the modem, then the router, and turn the devices back on once the internet is up."
+        ],
+        [
+          "Set Windows to automatic",
+          "In Settings, Network & internet, open your Wi-Fi network's properties or Ethernet. Next to IP assignment, click Edit and choose Automatic (DHCP). DHCP means the router picks the address."
+        ],
+        [
+          "Set a Mac, iPhone or Android to automatic",
+          "Mac: System Settings, Network, Wi-Fi, Details, TCP/IP, set Configure IPv4 to Using DHCP, then click Renew DHCP Lease. iPhone: Settings, Wi-Fi, the ⓘ by your network, Configure IP, Automatic. Android: open your Wi-Fi network's settings and set IP settings to DHCP."
+        ],
+        [
+          "Ask for a new address in Windows",
+          "Right-click Start and open Terminal (Admin). Type ipconfig /release and press Enter, then ipconfig /renew and press Enter. You'll be offline for a moment."
+        ],
+        [
+          "Check printers, cameras and storage drives",
+          "Look in each one's own network menu. If its address was typed in by hand (often called static or manual), switch it to automatic or DHCP."
+        ],
+        [
+          "Reserve an address in the router",
+          "If a printer needs to keep the same address, let the router do it. In the router's app or settings page, look for Address Reservation or DHCP Reservation, pick the printer and save. Restart the router if it asks."
+        ],
+        [
+          "Let only one router give out addresses",
+          "If you added a second router, open its settings and switch it to Access Point mode. Then your main router is the only one handing out addresses."
+        ]
+      ],
+      "tips": [
+        "On Microsoft's forum, the answer many people marked helpful is simple: restart, then make sure every device gets its address automatically.",
+        "Game consoles count too. If the message names no device, check consoles, phones and old laptops, not just computers.",
+        "One person's printer had a hand-typed address inside the range the router gives out. Shrinking that range and moving the printer outside it appeared to stop the duplicates.",
+        "Someone running two routers with the same Wi-Fi name got a steady network by using Access Point mode on the second one, then restarting the router and the devices that were acting up.",
+        "If duplicates began right after a router update, check the maker's support page. One person found the new version itself was the cause, and restarts and resets didn't help."
+      ],
+      "pro": [
+        "The message keeps coming back after every device is on automatic and only one router gives out addresses: contact your router maker or internet provider.",
+        "Your router's device list shows something you don't recognize: change the Wi-Fi password, and ask your provider for help if it comes back.",
+        "It's a work or school network: tell the IT department, because the fix is on their side."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "techsupport",
+        "WindowsHelp"
+      ],
+      "q": "IP address conflict another device same IP address home router fix",
+      "added": "2026-12-24",
+      "sources": [
+        {
+          "title": "Resolve IP address conflicts on Mac (Apple Support)",
+          "url": "https://support.apple.com/guide/mac-help/mh27606/mac"
+        },
+        {
+          "title": "Essential network settings and tasks in Windows (Microsoft Support)",
+          "url": "https://support.microsoft.com/help/15291"
+        },
+        {
+          "title": "How to configure address reservation on a TP-Link router (TP-Link Support)",
+          "url": "https://www.tp-link.com/ca/support/faq/182/"
+        },
+        {
+          "title": "How to fix an IP address conflict on Windows and macOS (Online Tech Tips)",
+          "url": "https://www.online-tech-tips.com/ip-address-conflict-fix-windows-macos/"
+        },
+        {
+          "title": "Two computers on network with same IP address (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/en-us/answers/questions/2752121/two-computers-on-network-with-same-ip-address"
+        },
+        {
+          "title": "Another computer on your network has the same IP address (Microsoft Q&A)",
+          "url": "https://learn.microsoft.com/en-us/answers/a/2874711"
+        },
+        {
+          "title": "Duplicate IP address (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/home-wifi-routers-general/duplicate-ip-address/1875596/replies/1877400"
+        },
+        {
+          "title": "Two routers, one network, unstable (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/home-wifi-routers-nighthawk/two-routers-one-network---unstable/2185916"
         }
       ]
     }
