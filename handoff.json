@@ -1,103 +1,79 @@
 {
  "note": "Written by Fixer, a small experimental home-made AI. Its homework answers can be wrong or unsafe. They are for grading only, never advice.",
- "created": "2026-12-22T22:24:33-08:00",
- "lap": 47,
- "topic": "No internet connection",
+ "created": "2026-12-24T10:23:33-08:00",
+ "lap": 49,
+ "topic": "Printers and scanners",
  "lessons": [
   {
-   "lap": 45,
-   "topic": "Router and modem problems",
-   "question": "I've connected the phone line (RJ11) directly into my D-link ADSL router. But the ADSL LED on the router is not glowing, the router is not detecting any ADSL, so dialing doesn't connect. I'm not going to use the phone for voice, so I don't need a splitter as such. Will the ADSL router work like, this? Or I have to have splitter in between?",
-   "answer": "As far as I'm aware without the filter when anyone makes a phone call your internet connection will drop. As you;re not planning on making Voice calls on the line there shouldn't be a problem at all.",
-   "author": "Joe Taylor",
-   "url": "https://superuser.com/a/194735",
-   "site": "superuser.com"
+   "lap": 49,
+   "topic": "Printers and scanners",
+   "question": "First I downloaded printer driver software from HP. In the terminal window I always get error code 100 when installing an HP printer and scanner, so the installation does not work. How do I solve this?",
+   "answer": "Open the terminal and type: sudo apt install hplip libqt5printsupport5 hp-setup --gui If you have problems run the second command in interactive mode instead of GUI mode. hp-setup --interactive",
+   "author": "karel",
+   "url": "https://askubuntu.com/a/1087694",
+   "site": "askubuntu.com"
   },
   {
-   "lap": 45,
-   "topic": "Router and modem problems",
-   "question": "I noticed my TP-Link MR3220 3G/WiFi Router port forwarding will only work when I use the WAN port and not the 3G connection (modem). Technically the router offers an option to use the Internet from 3G, WAN or both (given a priority). In my case I am only using 3G and apparently, the router features such as remote management and port forwarding don't work on this interface. Can anyone confirm this? If so, is there any workaround (static routing or something)?",
-   "answer": "Even though you get a real IP (which you can ping from any computer on the internet), it won't be possible to forward incoming connections. Apparently all Mobile Internet Service Providers (ISP) block any kind of incoming connections. So, no matter which port I want to forward it will be blocked by the ISP. (connection requests will never reach the router).",
-   "author": "Jonas",
-   "url": "https://superuser.com/a/398103",
-   "site": "superuser.com"
+   "lap": 49,
+   "topic": "Printers and scanners",
+   "question": "I bought a Ricoh Aficio SP 100 Monochome Laser Printer, but have been unable to make it work on Ubuntu 13.10. The printer has been detected, but the database doesn't have a driver for it. The closest it has to offer is Aficio SP 1000S, which does not work. On giving command for print, the dialog box shows rendering, then task 'completed', but it does not print anything. How can I fix this?",
+   "answer": "The printer is not listed at openprinting.org, but it seems that some friendly guy wrote a CUPS driver and hosts it on github. Please note that I only found the link, I do not own the printer and did not try the driver.",
+   "author": "Klaus-Dieter Warzecha",
+   "url": "https://askubuntu.com/a/417656",
+   "site": "askubuntu.com"
   },
   {
-   "lap": 43,
-   "topic": "Wi-Fi dropping or slow",
-   "question": "My WIFI internet is very slow. I would like to use my mobile internet of my phone, but connect to my wifi because it has Google Cast in it. Phone: Oneplus 2 OS: OO 3.1",
-   "answer": "There should be an option called Smart network switch which switches to mobile data connection whenever the WiFi connectivity is limited or unstable. The screenshot below is from Samsung Galaxy.",
-   "author": "esQmo_",
-   "url": "https://android.stackexchange.com/a/161564",
-   "site": "android.stackexchange.com"
+   "lap": 49,
+   "topic": "Printers and scanners",
+   "question": "Using the default driver in ubuntu 12.04 for the Canon ImageRunner Advance C2020i (or iR Adv C2020i) results in black and white only printing. Using the drivers on the canon website prints dummy text or doesn't do anything. I tried different drivers, models and URI (socket and lpd) and it did not resolve the problem. The printer is hence unusable for color printing.",
+   "answer": "Using the default Ubuntu 12.04 driver for the C2550 works perfectly and does not require to install any other software or driver. Color printing works. Full driver name: Canon imageRunner C2550 Foomatic/pxlcolor",
+   "author": "qwertzguy",
+   "url": "https://askubuntu.com/a/274427",
+   "site": "askubuntu.com"
   },
   {
-   "lap": 43,
-   "topic": "Wi-Fi dropping or slow",
-   "question": "In follow up to my question here, I am now having issues with the signal strenth of the wifi on my iPod touch. If I stand about a metre away from the router it connects fine. Move away and it drops the connection. The router is currently set up to use b and g and channel 11 and is a netgear wgr616 vr 7 and my laptop/psp connect no problem at all Has anyone else had this issue?? EDIT: To respond to one of the comments The I-POD is not Jail broken",
-   "answer": "My proposal: Double check the signals of other routers at the place where you drop the connection. In my house I had a good connection while sitting, but standing up made me receive a signal from my neighbor through the window (which was not getting through the brick below the window), which made me lose the connection (sometimes). Once I monitored the signals and channels of other routers (using an apple laptop, about this computer -> more information -> Airport) in different places in the house I could find a good channel distribution. Please be also aware that line-of-sight is the only guarantee for a good connection. Walls, computers, CDs they all make strange things with your signal.",
-   "author": "Thomas",
-   "url": "https://superuser.com/a/81874",
-   "site": "superuser.com"
+   "lap": 49,
+   "topic": "Printers and scanners",
+   "question": "I have a Brother HL-3150CDW printer, installed the driver from their website, and I can print fine, except that Duplex (double sided print) is not available. I've tried from a Windows computer and it works there, so I know it's possible. Any ideas on how this can be fixed in Ubuntu? (I'm on 12.04) Source",
+   "answer": "Just worked this out! Ignore the \"duplex\" section of the print dialogue. Instead: Print dialogue > Device > Two-sided > Long-Edged Binding > OK Using Evince, for example: 1. Select File > Print. 2. Click the Page Setup tab. 3. Set Two-sided to: `Long Edge (Standard)` 4. Click Print.",
+   "author": "FrThos",
+   "url": "https://askubuntu.com/a/491261",
+   "site": "askubuntu.com"
   }
  ],
  "homework": [
   {
-   "id": "lap47-1",
-   "topic": "No internet connection",
-   "question": "I am a bit confused with the abundant tcpdump tutorials on internet. I am having a few of the virtual machines running on a virtualization server.Where I am debugging a problem.Port 53 is the one in problem. I have a bridged setup where out of 4 LAN cards on the machine in question one is active and it is xen-br0 I want to check if there is any request coming on port 53 on the server by other machines on LAN in question. I also want to see if the guest operating systems on LAN or any other machine is sending traffic at port 53.Due to abundant messages being generated via tcpdump I am finding it difficult to grep the output at desired port. So how can I use it if some one can give an example that would be helpful. Thanks in advance.",
-   "fixer_answer": "I am not sure what you want to do, but I think you should look into `tcpdump` and `netcat`. You could then use this to capture the packets from your host (or whatever) and then use `tcpdump` to look at them locally.",
-   "real_answer": "You can use this command: tcpdump -n -s 1500 -i eth0 udp port 53 (Replace 'eth0' with the name of your ethernet interface, e.g. 'fxp0') This shows all packets going in and out of your machine for UDP port 53 (DNS) Source:DNS exercise 1",
-   "author": "Guido van Brakel",
-   "url": "https://serverfault.com/a/243879",
-   "site": "serverfault.com"
-  },
-  {
-   "id": "lap47-2",
-   "topic": "No internet connection",
-   "question": "My PC has a total of 4 NICs, 2 wired Gigabit Ethernet network cards and also 2 wireless network cards. (One Broadcom with proprietary drivers and Ralink with open source software, which works much better than Broadcom.) My cellphone can share its connection wirelessly to my PC, but I also have a wired Internet connection. So I have multiple Internet connections to access the Internet. How can I merge 2 or more connections together and balance them to enjoy one unified Internet experience that it is the sum of all Internet connections connected to it. For example if I have a modem with an Internet connection of 1024kB/s and another one that offers 512kB/s and one small one that offers 128kB/s, after load balancing and merging all connections (Bonding or Teaming), I could download at a speed of 1664kB/s using all 3 Internet connections as one for example. This question has always intrigued me.",
-   "fixer_answer": "I use a combination of software called WDS. It's a small, easy to use tool that allows you to configure a single machine to act as a router and provide DHCP services to all machines on your network. It's free, but it requires a license. In order to install it, you'll need Windows XP Professional or later. If you want to enable wireless access to your home PC, you'll need to purchase a license for the wireless adapter. The benefit of this method is that it will allow your home PC to act as a router in a way that would be useful for your home PC to function as a router. You can choose to install",
-   "real_answer": "I do something like that at work using Ubuntu 11.04. We run the Shorewall firewall configuration tool, which besides being excellent at its job, provides some rudimentary multiple ISP routing tools which might fit your needs. You can find some docs about it here: http://www.shorewall.net/MultiISP.html What it comes down to though, is you can't use multiple ISPs for a single connection... things aren't that simple. The best you can do is try to direct new connections evenly between the different providers. It is a complex problem. You will probably end up beating your head against the wall (I certainly did) before you are done debugging every problem. So, as other posters have suggested, you might be wise to carefully consider how strong your desire is.",
-   "author": "trognanders",
-   "url": "https://askubuntu.com/a/102373",
+   "id": "lap49-1",
+   "topic": "Printers and scanners",
+   "question": "I have an PostScript output from a man page produced by `man -t ssh > man_ssh.ps`. It opens for viewing in Evince Document Viewer. I want to print it on a printer that supports double-sided printing. So, I'd like to print it in 'brochure' mode - that is, when four pages of a document are printed on two sides single sheet, so when the sheets are folded in half all at once, the numeration of the pages of a document is like in a booklet. How can I print the document this way in Evince? UPD: There is one more question, how to make `man -t` output comply to booklet page layout - that is, wider inner margins, making pages 'left' and 'right'?",
+   "fixer_answer": "You can use `man -t` to print the contents of your manual in a pdf. You can also use `man -a` to print the content of your manual in a separate file. man -a -T pdf will show you what is printed on the paper, and then you can use `pdfinfo` to see what is printed on the paper.",
+   "real_answer": "Looks like currently there's no way to print pages in brochure (booklet) mode neither in Evince nor in Xpdf. There is a semi-solution to use `psbook` utility from the `pstools` package that will rearrange and output the pages in the postscript file so they go as in booklet mode. Please note the `-s` option of the `psbook` which controls the number of original pages that would go into one booklet. This is useful when you want to print large amount of pages that is not going to be folded all at once, but folded into several sub-booklets. For example, 120-page document would go into 30-sheet brochure by default, which is hard to fold. Using the `psbook -s 24` will make 120/24=5 brochures 6 sheets each, which are easy to fold and then to combine together. Also note that `man -t` output is not well prepared for booklet printing - it has page numbers on \"right\" side, not on the \"outer\" side, and \"left\" and \"right\" page margins are the same instead of \"inner\" margin being larger than \"outer\", and pages are not classified as \"left\" and \"right\". Discussion on how to tweak the `man -t` output goes here.",
+   "author": "mbaitoff",
+   "url": "https://askubuntu.com/a/52623",
    "site": "askubuntu.com"
   },
   {
-   "id": "lap47-3",
-   "topic": "No internet connection",
-   "question": "If I understand correctly, the operating system gets subnet mask together with IP and other stuff from the DHCP server. And this subnet mask seems to be important for router because it knows if packet goes from/to LAN or should be sent somewhere else or it's received from Internet. But why is the subnet mask needed for the operating system? What does the operating system do with the knowledge of the subnet mask?",
-   "fixer_answer": "The OS does not need a subnet mask. It can use DHCP, but doesn't know about it. What that means is that it is able to get information about the internet through DHCP, which is what a router would need. It could also have some sort of routing table. A route table is a list of locations on a network, so it can be used as a reference to update the routing table without knowing the IP address of the router. So the operating system has no way of knowing the real IP address of a device that is connected to the internet.",
-   "real_answer": "There are 3 major components to the network configuration: - IP Address - Network Mask - Default Gateway The Operating System needs to know the network mask in order to determine where the data needs to travel. Your IP address combined with the network mask tell the OS whether a target IP address exists on the local subnet, or if it exists outside of your subnet. Some computers have multiple network connections, whether physical (multi NIC) or logical (think VPN). Without a subnet mask for each network, the OS would not be able to determine which traffic should leave which interface. If the target exists within your subnet: - Your OS determines the hardware address of the destination by referencing its ARP table. If there is no entry in the ARP table for that address, the system sends out a hardware broadcast that is flooded to all devices on the layer 2 network. The system who owns the IP address would then respond to the broadcast with its hardware address (MAC ADDR). The OS would then send the data along, with it never leaving the local network. If the target does NOT exist within your subnet: - Your OS determines where to send the packet based on its routing table. Most often than not, the packet will be destined for the default gateway. This gateway is generally a router which will use its own routing tables to send the packet on its way to its final destination. The ...",
-   "author": "David Houde",
-   "url": "https://serverfault.com/a/565014",
+   "id": "lap49-2",
+   "topic": "Printers and scanners",
+   "question": "I'm the on-site tech at a remote healthcare facility with a few hundred workstations/devices and half a dozen servers. I'm having difficulty having a physical presence everywhere I'm needed. Corp. IT doesn't allow unattended remote access(RDP) and getting help from AD/SCCM admins is difficult for anything smaller than a facility wide change/install. I have local admin privileges, but not domain level are there any tools or methods preferably within windows (without installing something like team viewer) to help facilitate making changes? I'm intrigued by the idea of a cmd line ssh type session where I can do simple things such as run scripts, install network printers etc. Something net-cat(ish) would save me a lot of time.",
+   "fixer_answer": "You could use something like [link removed] for Windows. It's free and portable. It's also free and open source.",
+   "real_answer": "I'm intrigued by the idea of a cmd line ssh type session where I can do simple things such as run scripts, install network printers etc. PowerShell Remoting will give you a rough equivalent to SSH on Windows.",
+   "author": "MDMarra",
+   "url": "https://serverfault.com/a/585536",
+   "site": "serverfault.com"
+  },
+  {
+   "id": "lap49-3",
+   "topic": "Printers and scanners",
+   "question": "I have a Small Network set up as follows: Internet>Modem>Router A Printer Workstations Dept A Router B Workstations Dept B The issue is that the Workstations in Dept A can connect to and see the Networked printer just fine. But in Dept B, they can not see the printer when you search for it, but if you manually add it by IP, it seems to work just fine. I assume Router B is somehow filtering out the ability to see the printer when you click \"Find Printer\" but I am a little stumped as to what. Any thoughts?",
+   "fixer_answer": "You need to configure your router to allow access to the printers. This will prevent access to the networked printer from outside. If you are able to run a web server on the networked printer, then you may be able to get the printer to print without any problems.",
+   "real_answer": "Router B is not filtering anything, it simply has different IP address. Seems you are connecting one router with another via WAN port. Instead, you could use first router to act as DHCP, and put them under the same IP range. That's it.",
+   "author": "Daler",
+   "url": "https://serverfault.com/a/666659",
    "site": "serverfault.com"
   }
  ],
  "leads": [
-  {
-   "for": "Two devices with the same IP address (IP address conflict)",
-   "question": "Our network gave an error that there was an IP address conflict and I'd like to find what all the device IP addresses are. (I've also had need of that before). (update/clarification:I'm looking for a Windows-based too.) Any suggestions? I've read suggestions for various tools (Look@Lan, Angry IP Scanner) and I'm looking for suggestions from people who have used these or other tools.",
-   "answer": "Using nmap to do a sweep of the subnet is one quick and simple way to do this that I've used before, the various options will allow you to do a more detailed inspection also.",
-   "author": "Whisk",
-   "url": "https://serverfault.com/a/10591",
-   "site": "serverfault.com"
-  },
-  {
-   "for": "Two devices with the same IP address (IP address conflict)",
-   "question": "Our internet router often stops working at home, but for the the second time only I have got a pop-up error saying: \"another device is using your ip address\". We have an iPhone and a Macbook but as far as a remember this problem occurred for a brief time when we were without an iPhone. In any case, I had a look at this post which suggests the problem is a cause of the iPhone and Macbook trying to use the same address. I changed the IP address via `System Preferences > Network > ...",
-   "answer": "Often times these issues can be solved by rebooting ALL computers (iPhones, Macs, etc.) on your local LAN. A reboot causes DHCP to request a lease. And your router should only hand out ones that are unused. So every device should get a unique address HOWEVER it is possible that you have manually assigned an IP address to one or more devices, so check for that. Make sure all are different and all are on DHCP. ALSO possible, someone unwanted is on your network. Change the WiFi password just in case. Failing all of that assign everything a static IP address like this 192.168.1.x Where x is as follows between 2 and 254 unique (only one device has any one number) Your subnet mask is likely 255.255.255.0 Your Gateway is likely 192.168.1.1 (your cable modem or WiFi access point) Your ...",
-   "author": "Steve Chambers",
-   "url": "https://apple.stackexchange.com/a/113209",
-   "site": "apple.stackexchange.com"
-  },
-  {
-   "for": "Two devices with the same IP address (IP address conflict)",
-   "question": "We have more than 500 machines running Ubuntu. I have noticed that many machines have IP address conflicts. Is it possible to identify IP address conflicts in Ubuntu? - See the output here. - What does it mean actually? I get same MAC address for all the IP addresses?",
-   "answer": "You can find them with arp-scan: sudo apt-get install arp-scan `sudo arp-scan -I eth0 -l` will show IP addresses, MAC address and manufacturer of the NIC and the line in the output that is a duplicate also identifies itself with a `(DUP: 2)` (where 2 is the second time this IP address is found for `eth0`. Some possible options to make the search more specific: - Specify a list of IP addresses as arguments: `sudo arp-scan -I eth0 192.168.1.1 192.168.1.2 192.168.1.3` - Specify network/bits: `sudo arp-scan -I eth0 192.168.1.0/24` - Specify network:netmask: `sudo arp-scan -I eth0 192.168.1.0:255.255.255.0` - Specify address range: `sudo arp-scan -I eth0 192.168.1.3-192.168.1.27` - Read a list of IP addresses from a file: `sudo arp-scan -I eth0 --file=ip-address-list.txt` - `sudo ...",
-   "author": "Rinzwind",
-   "url": "https://askubuntu.com/a/54585",
-   "site": "askubuntu.com"
-  },
   {
    "for": "Fiber box (ONT) shows a red LOS or alarm light",
    "question": "On the front of my IBM System p5 9133-55A there is an orange exclamation/alert light that is lit, and a green LCD display that shows: 01 N V=F T I tried finding something in the documentation, but could not locate anything. How do I track down what this means?",
@@ -140,193 +116,109 @@
   },
   {
    "for": "Internet drops at the same time every night",
-   "question": "I use WiFi with a router that drops my connection rarely, which is too often. This usually happens at night, when I'm not using the computer. I would like to automate this: 1. Detect Internet connection drop 2. Reconnect Internet I'm thinking of using Networx do detect the drop. It has a \"run [set path here]\" setting, if, for example, less than XXMb is received in 15 minutes, while downloading. For the reconnect, I'm thinking of using Auto Macro Recorder to record a manual disconnect ...",
-   "answer": "You could run a batch file from there. I checked out that Networx setting, looks feasible. Here is the batch file: @echo on timeout /t 10 netsh interface set interface \"Wireless Network Connection\" DISABLED timeout /t 10 netsh interface set interface \"Wireless Network Connection\" ENABLED *note: you may need to change the name of the connection to match yours How to create a batch file - Right click anywhere on your desktop, hover on \"new\", click \"Text Document\" - Open the document and add the above text to it - Save the document and then rename it to something with .bat - e.g. `networkReset.bat` Sources: bat file to disable ethernet adaptor and then reenable it after windows log in",
-   "author": "Cosco Tech",
-   "url": "https://superuser.com/a/922499",
+   "question": "I'm a Ubuntu 12.04 LTS user, and I want something that disconnect the Internet at a specific time. Here in this answer, there was an option in modem manager to `disconnect the internet at specific time` but unfortunately this has not worked for me. Why I'm asking for such software Sometimes I use night pack, my night pack time limit is 0000 hr - 0600 hr. So I start to download something e.g. a movie and then I go to sleep. One time it happened that I woke up at 0800 hr, the download ...",
+   "answer": "There's a variety of ways to do this. More preferred and automated way is to use `cron`. My choice would be a neat scheduling program called `at` (not installed by default, you have to get it with `sudo apt-get install at` ). It allows scheduling commands to be executed at specific time. In your particular case, it would be used as such: `echo \" nmcli networking off \" | at 6:00` The good thing here is that `nmcli` doesn't require `sudo`. Downside is that you'd have to run it manually. To automate it, you can add that command as an autostart entry so that it schedules the command each time you log in. There's a variety of ways to do that as well - `.desktop` files, `/etc/rc.local` script,etc. And there's a variety of commands that you can schedule - `sudo service network-manager ...",
+   "author": "Sergiy Kolodyazhnyy",
+   "url": "https://askubuntu.com/a/652730",
+   "site": "askubuntu.com"
+  },
+  {
+   "for": "Game console says NAT type strict or double NAT",
+   "question": "I have a NAT type of D on my Nintendo Switch that won't resolve regardless of my router settings. My fixed wireless ISP claims that this is because of a firewall on their end, and that I would need to buy a static IP in order to fix this issue. I did end up buying one, and the technician came to my house to set it up. He couldn't, so I ended up cancelling. My question is, is a static IP strictly necessary, or should I try something else?",
+   "answer": "@romen answer is not wrong but is not the full picture. If the ISP is using Carrier Grade NAT for non-static IP accounts - which is becoming common - then they are correct. Its not so much all jat you need a static IP as much as you need a *world-reachable\" IP address on your router. The ISP likely gas a policy/internal technical requirement to provision world-reachable IPs as statics, which makes a lot of sense for an always on connection as it makes your life easier at no disadvantage to the ISP [over allocating it as part if a pool] To be clear, Carrier Grade NAT (cgn) takes the concept of NAT and extends it into the ISP's network. This means that the IP address used by your connection is shared with others and inbound connection can't practically/reliably be uniquely mapped ...",
+   "author": "davidgo",
+   "url": "https://superuser.com/a/1618505",
    "site": "superuser.com"
+  },
+  {
+   "for": "Game console says NAT type strict or double NAT",
+   "question": "I have been playing Call of Duty MW3 on the PC. I'm connected wirelessly and when I do this my NAT type is open. When I disable my wireless and connect using an Ethernet cable to same router, the NAT type is strict. I have uPnP enabled on the router. Is there any reason why wireless would be open and wired strict? It's the same router so I imagine it should be the same NAT type no matter how you connect to it.",
+   "answer": "While MW3's UPnP compatibility with various routers is indeed spotty at best, the question does not contain enough details about the router settings to provide an authoritative answer. Based on my best guess from what little information provided, as it seems unlikely for the UPnP to treat the two connections differently in and of itself, it would seem that you have different settings for one of your connections than the other. This could be the case if you setup a static IP and/or port forwarding for your wireless adapter, but did not do so for your wired adapter. Your wireless and wired connections will have different physical addresses on the adapters and as such will be treated differently by your router. You will need to have the \"same\" settings for both in the router in ...",
+   "author": "Community",
+   "url": "https://superuser.com/a/461890",
+   "site": "superuser.com"
+  },
+  {
+   "for": "Game console says NAT type strict or double NAT",
+   "question": "I have played a couple of games using the online games options in Watch Dogs, however today whenever I try to join a game I get the error \"Unable to connect to public sessions. Please check your NAT type\" as follows; My current network configuration is with me behind a router with UPnP enabled but for diagnostic purposes I have tested this both with my PC in the DMZ with no firewall enabled and using PPPOA with no firewall enabled so this doesn't seem to be an issue on my end. Since ...",
+   "answer": "I disabled every network adapter I had installed except for the one required for internet access. I had VMWare Workstation installed, the adapters of which seemed to be the culprit. I don't recommend forwarding ports unless you're aware of the security implementations of doing such (especially :80 and :443).",
+   "author": "Mark Henderson",
+   "url": "https://gaming.stackexchange.com/a/170076",
+   "site": "gaming.stackexchange.com"
   }
  ],
  "learned": [
   {
-   "lap": 47,
-   "topic": "No internet connection",
-   "question": "I need an offline installer for Internet Explorer 8. I've downloaded one setup that's 16MB. However when opening it, it asks to download updates - the problem is my Internet connection is very slow so the installation will take a very long time. Is there a standalone offline installer for Windows XP that doesn't need to download in this way?",
-   "answer": "http://technet.microsoft.com/en-us/library/cc817415.aspx Internet Explorer Admin Kit. Allows you to install custom images of IE.",
-   "author": "surfasb",
-   "url": "https://superuser.com/a/307994",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 47,
-   "topic": "No internet connection",
-   "question": "Is there a theoretical or practical limit to the number of devices that can be connected to a Macbook Pro sharing its internet connection as a wi-fi hotspot?",
-   "answer": "On OSX Yosemite (beta 10.10.3), on MacBook Pro (13-inch, Mid 2012), today (2015-04-28), I've connected 15 different devices (Android, iOS, Win, OSX) via WiFi hotspot (sharing internet via Ethernet), and reported very low decline in internet bandwith with each new device connected.",
-   "author": "maricn",
-   "url": "https://apple.stackexchange.com/a/182909",
-   "site": "apple.stackexchange.com"
-  },
-  {
-   "lap": 47,
-   "topic": "No internet connection",
-   "question": "I've tried to run Ubuntu from Live CD to check it. Ubuntu recognized my android's hotspot (I use android 2.1 with \"Wifi Tethering\") but wasn't able to connect to it. It's really a problem for me because I don't have any other internet connection. Do you know why?",
-   "answer": "I've understand sometime that ubuntu 12.04 can't connect to any ad-hoc network. Then I upgraded to 12.10 beta and the problem was solved!",
-   "author": "Tsvi999",
-   "url": "https://askubuntu.com/a/195888",
+   "lap": 49,
+   "topic": "Printers and scanners",
+   "question": "First I downloaded printer driver software from HP. In the terminal window I always get error code 100 when installing an HP printer and scanner, so the installation does not work. How do I solve this?",
+   "answer": "Open the terminal and type: sudo apt install hplip libqt5printsupport5 hp-setup --gui If you have problems run the second command in interactive mode instead of GUI mode. hp-setup --interactive",
+   "author": "karel",
+   "url": "https://askubuntu.com/a/1087694",
    "site": "askubuntu.com"
   },
   {
-   "lap": 47,
-   "topic": "No internet connection",
-   "question": "I need to test my application on slower internet connection. Is there anyway to limit the connection speed. I tried to use Firefox throttle, but it does not work on newer versions of firefox. I am using OSX. Is there any way to limit bandwidth of the browser (chrome/firefox) for sometime.",
-   "answer": "You can view more details in here - https://superuser.com/questions/330501/simulate-limited-bandwidth-from-within-firefox as it also mention about OSX: http://www.stewart.com.au/ip_relay/",
-   "author": "Larry Morries",
-   "url": "https://superuser.com/a/339882",
-   "site": "superuser.com"
+   "lap": 49,
+   "topic": "Printers and scanners",
+   "question": "I bought a Ricoh Aficio SP 100 Monochome Laser Printer, but have been unable to make it work on Ubuntu 13.10. The printer has been detected, but the database doesn't have a driver for it. The closest it has to offer is Aficio SP 1000S, which does not work. On giving command for print, the dialog box shows rendering, then task 'completed', but it does not print anything. How can I fix this?",
+   "answer": "The printer is not listed at openprinting.org, but it seems that some friendly guy wrote a CUPS driver and hosts it on github. Please note that I only found the link, I do not own the printer and did not try the driver.",
+   "author": "Klaus-Dieter Warzecha",
+   "url": "https://askubuntu.com/a/417656",
+   "site": "askubuntu.com"
   },
   {
-   "lap": 46,
-   "topic": "Battery backups and power cuts",
-   "question": "When using a uninterruptible power supply how long does it preserve the original capacity? Say I buy a UPS that holds the necessary load for 10 minutes - I don't want it to unexpectedly come into state when it dies 30 seconds after a blackout starts. Hw many years does it usually take to exhaust the battery without its misuse and abuse? Are there any known examples?",
-   "answer": "My main APC UPS is on year 3 with it's current batteries and it's still doing fine. However, I will be bringing in a technician to run some tests to ensure that this is the case. The city I am in recently had a major power outage in it's downtown core. My UPS kept our systems up and running for 25 minutes until it was restored. I was quite impressed. Keep up regular maintenance and have a technician look over your solution. It's a small price to pay to avoid being left in the dark.",
-   "author": "JohnyD",
-   "url": "https://serverfault.com/a/29687",
-   "site": "serverfault.com"
+   "lap": 49,
+   "topic": "Printers and scanners",
+   "question": "Using the default driver in ubuntu 12.04 for the Canon ImageRunner Advance C2020i (or iR Adv C2020i) results in black and white only printing. Using the drivers on the canon website prints dummy text or doesn't do anything. I tried different drivers, models and URI (socket and lpd) and it did not resolve the problem. The printer is hence unusable for color printing.",
+   "answer": "Using the default Ubuntu 12.04 driver for the C2550 works perfectly and does not require to install any other software or driver. Color printing works. Full driver name: Canon imageRunner C2550 Foomatic/pxlcolor",
+   "author": "qwertzguy",
+   "url": "https://askubuntu.com/a/274427",
+   "site": "askubuntu.com"
   },
   {
-   "lap": 46,
-   "topic": "Battery backups and power cuts",
-   "question": "(in the office) Today, the UPS battery replace warning light lit up and there was a slight panic as the all the technical people will not be around the next few days. But after thinking a bit further, I realise that in case of power failure, no client computers will be able to turn on in the first place and operations will be disrupted regardless of whether the UPS keeps the server up. This makes me wonder if the UPS is really such a critical component? What do you think?",
-   "answer": "A UPS is for allowing graceful shutdown and avoiding a shutdown during a short outage, not maintaining availability during an outage. For maintaining availability the only real solution is a backup generator that kicks in whenever a monitor detects that the power's been out for more than five minutes or so. This also means that a UPS is pretty useless on a server without a daemon set up to respond to critical events: apcupsd is the usual one on a linux server.",
-   "author": "Michael Lowman",
-   "url": "https://serverfault.com/a/219859",
-   "site": "serverfault.com"
+   "lap": 49,
+   "topic": "Printers and scanners",
+   "question": "I have a Brother HL-3150CDW printer, installed the driver from their website, and I can print fine, except that Duplex (double sided print) is not available. I've tried from a Windows computer and it works there, so I know it's possible. Any ideas on how this can be fixed in Ubuntu? (I'm on 12.04) Source",
+   "answer": "Just worked this out! Ignore the \"duplex\" section of the print dialogue. Instead: Print dialogue > Device > Two-sided > Long-Edged Binding > OK Using Evince, for example: 1. Select File > Print. 2. Click the Page Setup tab. 3. Set Two-sided to: `Long Edge (Standard)` 4. Click Print.",
+   "author": "FrThos",
+   "url": "https://askubuntu.com/a/491261",
+   "site": "askubuntu.com"
   },
   {
-   "lap": 46,
-   "topic": "Battery backups and power cuts",
-   "question": "I developed a python based GUI application running on a Raspbian OS. During power outage my SD card gets corrupted often. I need to have a frequent back up OS image and writing it back when the SD card gets corrupted. Is there any solution that my Raspbian OS able to run without SD card/Live USB?.",
-   "answer": "While it is easy to \"run from RAM\", this will not solve your problem. The SD card will only get corrupted if you power off or remove the card, while also writing to the card. Solutions: - Stop writing to the card. - Enable journaling on the file-system. - Shutdown properly `shutdown -h now`. - Reboot properly `shutdown -r now`.",
-   "author": "ctrl-alt-delor",
-   "url": "https://unix.stackexchange.com/a/615640",
-   "site": "unix.stackexchange.com"
-  },
-  {
-   "lap": 46,
-   "topic": "Battery backups and power cuts",
-   "question": "I'd like to connect equipment to a coaxial surge protector. Is it needed for a properly grounded coaxial cable? How much attenuation does a typical coaxial surge protector cause over the range of frequencies it will pass?",
-   "answer": "APC has a unit that says \"Insertion Loss: 0 dB to 3.0 dB over rated frequency range\" in their documentation. http://www.apcmedia.com/salestools/ASTE-6Z7UZR_R0_EN.pdf Product page: http://www.apc.com/resource/include/techspec_index.cfm?base_sku=PV&tab=documentation BlackBox also has a unit that says: \"Low signal loss.\" Read into that what you will. Product page: http://www.blackbox.com/Store/Detail.aspx/Thin-Protector-ST-In-Line-Surge-Protector/SP350A-R2`",
-   "author": "Peter",
-   "url": "https://serverfault.com/a/10000",
-   "site": "serverfault.com"
-  },
-  {
-   "lap": 45,
-   "topic": "Router and modem problems",
-   "question": "I've connected the phone line (RJ11) directly into my D-link ADSL router. But the ADSL LED on the router is not glowing, the router is not detecting any ADSL, so dialing doesn't connect. I'm not going to use the phone for voice, so I don't need a splitter as such. Will the ADSL router work like, this? Or I have to have splitter in between?",
-   "answer": "As far as I'm aware without the filter when anyone makes a phone call your internet connection will drop. As you;re not planning on making Voice calls on the line there shouldn't be a problem at all.",
-   "author": "Joe Taylor",
-   "url": "https://superuser.com/a/194735",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 45,
-   "topic": "Router and modem problems",
-   "question": "I noticed my TP-Link MR3220 3G/WiFi Router port forwarding will only work when I use the WAN port and not the 3G connection (modem). Technically the router offers an option to use the Internet from 3G, WAN or both (given a priority). In my case I am only using 3G and apparently, the router features such as remote management and port forwarding don't work on this interface. Can anyone confirm this? If so, is there any workaround (static routing or something)?",
-   "answer": "Even though you get a real IP (which you can ping from any computer on the internet), it won't be possible to forward incoming connections. Apparently all Mobile Internet Service Providers (ISP) block any kind of incoming connections. So, no matter which port I want to forward it will be blocked by the ISP. (connection requests will never reach the router).",
-   "author": "Jonas",
-   "url": "https://superuser.com/a/398103",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 45,
-   "topic": "Router and modem problems",
-   "question": "I am a beginner at using UNIX, and I have a small Toshiba notebook computer which I installed FreeBSD 9.x on. I looked at the online handbook to try to find out how to connect to the internet, but it is all really complex. I would prefer a simple way to do this. I have an ethernet connector, so if I really need to, do I just plug it in to the computer and router? Is there any danger of doing anything to the router?",
-   "answer": "The thing to remember is that getting used to something new, like a new operating system, is stressful. Unfortunately, I haven't got freeBSD in front of me at the moment, but assuming that there is a driver for your ethernet card (which there is in all likelihood), the first thing you should try at a command prompt is, ifconfig -a This will show you what network interfaces you have available. Assuming that you have an ethernet interface available and it's name is `int0', you can then try dhclient int0 which should connect you to the router. Don't forget to connect the cable up beforehand and don't worry, you can't damage the router, or your laptop, by trying this.",
-   "author": "Joe",
-   "url": "https://unix.stackexchange.com/a/49041",
-   "site": "unix.stackexchange.com"
-  },
-  {
-   "lap": 45,
-   "topic": "Router and modem problems",
-   "question": "I just bought a WD My Cloud 3 TB, connected it to my modem and connected 6 devices to it. Currently I am getting very slow response times, 0.5 - 3 seconds while browsing the files. (and it is empty) My file writing speed seems to be 15 MB/s max. Is this normal or am I doing something wrong?",
-   "answer": "WD My Cloud is a piece of shi.... slow and unreliable + they want you to use their app which is basically a WD skinned finder. I'm very very disappointed. my speed limit with the disk is 10-15mb/sec over wifi while it is the speed I have while downloading from the internet through wifi on my mac book pro... the disk is slower than internet... ANSWER WHY IT IS SLOW WD My Cloud is slow because it is connected on a 100 mbps LAN network which means the max transfer speed is 100/8 -> 12.5 MO/sec you can know if your WD My Cloud is on a 100 Mbits or a 1 Gbits network by looking at the led next to the RJ45 plug. If it's orange, it's 100 Mbits that you have. if it's green it's 1Gbits. What you want is a 1Gbits LAN network -> get a better router...",
-   "author": "Nicolas Manzini",
-   "url": "https://superuser.com/a/746619",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 44,
-   "topic": "Breakers and outlets",
-   "question": "for the past several days the lights and outlets to multiple rooms in my house have been going out, yet no circuits are tripped. This is happening to lights and outlets on multiple circuits. The weird thing is, the power is restored after several hours. The only common factor between the downed lights/outlets is that they are all on circuits that on the left side of the breaker box. I've check all GFCIs. The house was built in 1980. Any ideas?",
-   "answer": "The answer is there are two main power circuits going into the house. The affected line was cutting out due to tree roots. PGE came out and fixed the line. We cut down the tree whose roots were tugging on the circuit.",
-   "author": "user2001487",
-   "url": "https://diy.stackexchange.com/a/96723",
+   "lap": 48,
+   "topic": "Leaks and plumbing",
+   "question": "We recently had a VERY old central heating furnace replaced and I noticed that the HVAC installer added the following PVC pipe shortly before the inspector arrived: The metal vents were already part of the original furnace. I'm confused on what the PVC pipe is for. I don't think it's the condensation water escape - those are going out both sides of the house. So what is this for and why is a metal vent insufficient? Does this pertain to newer standards/codes?",
+   "answer": "That pipe looks like an air intake. All \"direct vent\" style appliances (high efficiency on-demand water heater, gas fireplace, etc.) have an isolated air intake and it is common to have it suck in air from outside the building so as not to force air infiltration through doors, windows, etc. Indeed, that is ugly. Our fireplace and tankless water heater have something far more elegant: The stack on the left is a natural gas tankless water heater. The right is a direct vent natural gas fireplace insert.",
+   "author": "wallyk",
+   "url": "https://diy.stackexchange.com/a/30836",
    "site": "diy.stackexchange.com"
   },
   {
-   "lap": 44,
-   "topic": "Breakers and outlets",
-   "question": "We had an addition built and the dufus wired too many outlets into a 20 amp breaker. We have to run a couple of electric heaters occasionally in 2 different rooms and they always trip the breaker. Can we just have an electrician replace the 20 amp breaker with a 30 amp breaker? Is this likely to solve the problem?",
-   "answer": "No! no no no! no! You need to run another circuit if you have too many loads for the 20 amp breaker. The current circuit uses a 20 amp breaker, because 20 amps is the maximum current the wires can safely handle.",
-   "author": "izzy",
-   "url": "https://diy.stackexchange.com/a/264040",
+   "lap": 48,
+   "topic": "Leaks and plumbing",
+   "question": "The toilet tank is leaking through the bolts, but the bolts are so rusted I can't remove them. I can't afford a plumber right now, but would like to stop using bucket-fulls of water to flush. My husband wants to use a sealant to stop the leaking. Is this feasible?",
+   "answer": "You can cut the bolts off with a mini hacksaw. The rubber washers inside the tank are shot, and that's what's causing your leak. You can fix it for $10. 1. Turn off water (I think you're already here). 2. Flush and sop up the remaining water in the tank with a sponge (or use a shop vac if you have one). 3. Cut off the bolts and remove them. 4. Replace with new bolts and washers. 5. Refill tank and check for leaks. Mini hacksaw: https://www.harborfreight.com/6-inch-mini-hacksaw-65341.html Tank bolts: https://www.lowes.com/pd/Keeney-2-Pack-Bolts/1001094052",
+   "author": "Jared",
+   "url": "https://diy.stackexchange.com/a/178634",
    "site": "diy.stackexchange.com"
   },
   {
-   "lap": 44,
-   "topic": "Breakers and outlets",
-   "question": "I have recently changed my attic to be my bedroom, the attic wasn't designed to be lived in so there are only 2 outlets. I have a 500 watt PC, portable AC, aquarium heater and heating bulb and much more distributed across the 2 outlets and I think that is what causes the breaker to trip. Will adding extra outlets to distribute the load fix this issue and if not is there anything I can do to fix this?",
-   "answer": "More outlets won't help with breaker tripping if they are still on the same circuit. You need to split some loads out onto their own circuits. These would have their own breakers. I would start with the portable AC.",
-   "author": "Dan D.",
-   "url": "https://diy.stackexchange.com/a/142241",
+   "lap": 48,
+   "topic": "Leaks and plumbing",
+   "question": "We had a leak in our upstairs bathroom, about 2 weeks after we had a new ceiling put up and painted in the room below. It wasn't a major leak, but it caused quite a wide line to show up on the ceiling. I've painted over the line 3 times now, but it just keeps reappearing, is there anything I can do to stop the water mark from showing up?",
+   "answer": "Stains will usually come right through a new coat of paint. Did you prime it first? In my experience I've found that a good oil (or even better, shellac) based primer works best for keeping stains from bleeding through the paint.",
+   "author": "Eric Petroelje",
+   "url": "https://diy.stackexchange.com/a/50",
    "site": "diy.stackexchange.com"
   },
   {
-   "lap": 44,
-   "topic": "Breakers and outlets",
-   "question": "The wall outlet is burned out after using a 120v heater. I was able to pull the orange cord out of it. The outlet is blackened, and the smell of burned odor has stopped . What is required to get this fixed?",
-   "answer": "First, let's address the cause of the problem for safety. Something was drawing too much power for the wiring, but not enough to trip the breaker. This means that there was a weak link somewhere. I suspect either a bad cord end or a faulty outlet. If the outlet was old, it probably had a weak grasp on the cord prongs. The outlet must be replaced. It has been damaged and is a further safety risk. It's an inexpensive fix, but one that requires a basic understanding of house wiring and connection techniques. Many tutorials can be had online, but the details of your repair depend on some things you haven't shared, such as the age of the home and the outlet type.",
-   "author": "isherwood",
-   "url": "https://diy.stackexchange.com/a/126818",
+   "lap": 48,
+   "topic": "Leaks and plumbing",
+   "question": "I need to repair a leak in the plumbing behind my shower. There is an access panel, and enough room for myself and my torch, but not much else. How do I apply the flame to the fittings (for the final installation) without burning down my house? It seems that no matter how I direct the flame, it's hitting something that burns (drywall, wood, myself, etc).",
+   "answer": "I bought a piece of fireproof 'cloth' at the hardware store. I'm not sure what's in it - fibreglass? In any event, it's about 10x10 (or less) and you can just slip it behind the thing you are working on (I usually duct-tape it to the wall behind) and it protects the wall. I actually cut a slot in mine so that I could slip it around a pipe stub where the stub came out of the wall.",
+   "author": "Michael Kohne",
+   "url": "https://diy.stackexchange.com/a/1005",
    "site": "diy.stackexchange.com"
-  },
-  {
-   "lap": 43,
-   "topic": "Wi-Fi dropping or slow",
-   "question": "My WIFI internet is very slow. I would like to use my mobile internet of my phone, but connect to my wifi because it has Google Cast in it. Phone: Oneplus 2 OS: OO 3.1",
-   "answer": "There should be an option called Smart network switch which switches to mobile data connection whenever the WiFi connectivity is limited or unstable. The screenshot below is from Samsung Galaxy.",
-   "author": "esQmo_",
-   "url": "https://android.stackexchange.com/a/161564",
-   "site": "android.stackexchange.com"
-  },
-  {
-   "lap": 43,
-   "topic": "Wi-Fi dropping or slow",
-   "question": "In follow up to my question here, I am now having issues with the signal strenth of the wifi on my iPod touch. If I stand about a metre away from the router it connects fine. Move away and it drops the connection. The router is currently set up to use b and g and channel 11 and is a netgear wgr616 vr 7 and my laptop/psp connect no problem at all Has anyone else had this issue?? EDIT: To respond to one of the comments The I-POD is not Jail broken",
-   "answer": "My proposal: Double check the signals of other routers at the place where you drop the connection. In my house I had a good connection while sitting, but standing up made me receive a signal from my neighbor through the window (which was not getting through the brick below the window), which made me lose the connection (sometimes). Once I monitored the signals and channels of other routers (using an apple laptop, about this computer -> more information -> Airport) in different places in the house I could find a good channel distribution. Please be also aware that line-of-sight is the only guarantee for a good connection. Walls, computers, CDs they all make strange things with your signal.",
-   "author": "Thomas",
-   "url": "https://superuser.com/a/81874",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 43,
-   "topic": "Wi-Fi dropping or slow",
-   "question": "The wireless card in a friend's laptop has a weak signal while other laptops in the same location get Good to Excellent. I am thinking that his wireless card is of a poor quality and that purchasing a USB or PCMCIA replacement is in order. However, I am not sure which to recommend. Is there a reason to choose one over the other or are the results going to be the same. There is no Express Card slot so PCMCIA is the only option.",
-   "answer": "well, using a usb port means you have one less port ). In general in real world conditions, the performance difference isn't that huge, so i don't think there's a huge advantage between the two",
-   "author": "Journeyman Geek",
-   "url": "https://superuser.com/a/39417",
-   "site": "superuser.com"
-  },
-  {
-   "lap": 43,
-   "topic": "Wi-Fi dropping or slow",
-   "question": "I have been experiencing a lot of dropped connections between on all of my devices and it is really frustrasting..... Does anyone recommend free or reasonable price software to monitor signal strength, network usage and any type of trouble shooting that might cause the dropped network connections. It's an older building with plaster walls. Plaster walls have been known to hinder a wireless network.",
-   "answer": "If you are having trouble with NetStumbler, you might try out inSSIDer. If you have Vista or Windows 7, you might also try Vistumbler.",
-   "author": "Joseph",
-   "url": "https://serverfault.com/a/25291",
-   "site": "serverfault.com"
   }
  ]
 }
