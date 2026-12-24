@@ -1,0 +1,6 @@
+# your voice stays on this PC
+recordings/
+spoken/
+.venv/
+__pycache__/
+*.log
