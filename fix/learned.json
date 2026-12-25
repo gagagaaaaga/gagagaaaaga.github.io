@@ -103,7 +103,11 @@
       "cat": "net"
     },
     {
-      "topic": "Two home devices can't see each other because their addresses are on different networks",
+      "topic": "Can't open the second router's settings page after switching it to access point mode",
+      "cat": "net"
+    },
+    {
+      "topic": "Share a USB-only printer with every device in the house",
       "cat": "net"
     },
     {
@@ -221,6 +225,15 @@
       "result": "added",
       "guide": "ip-address-conflict",
       "summary": "Restarting usually clears an address conflict; if it returns, look for a printer or gadget with a hand-typed address, or a second router that is also giving out addresses."
+    },
+    {
+      "date": "2026-12-25",
+      "topic": "Printer can't be found by devices on a second router",
+      "from": "fixer",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "printer-second-router",
+      "summary": "Two routers in one home usually make two separate networks, so a printer on one can be invisible to the other; switching the second router to Access Point mode puts everything back on one network."
     }
   ],
   "checks": [
@@ -383,6 +396,38 @@
           "url": "https://serverfault.com/a/565014"
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "lap": 49,
+      "handoff": "2026-12-24T10:23:33-08:00",
+      "summary": "Fixer got 0 of 3 right. It stayed near each subject but missed the actual fix. It should study how two routers in one home split it into separate networks, and how to read what a question rules out.",
+      "grades": [
+        {
+          "id": "lap49-1",
+          "topic": "Printers and scanners",
+          "question": "How do you print a manual page on Linux as a fold-in-half booklet?",
+          "mark": "wrong",
+          "note": "Put the pages in booklet order first with a tool called psbook, then print two pages per side, double-sided. For a long document, its -s option splits the pages into smaller booklets that fold more easily.",
+          "url": "https://askubuntu.com/a/52623"
+        },
+        {
+          "id": "lap49-2",
+          "topic": "Printers and scanners",
+          "question": "How can a workplace technician run commands on other Windows PCs without installing extra software?",
+          "mark": "wrong",
+          "note": "PowerShell Remoting is built into Windows and does this. It has to be turned on for each PC and needs the right permissions there, so get the IT department's approval first.",
+          "url": "https://serverfault.com/a/585536"
+        },
+        {
+          "id": "lap49-3",
+          "topic": "Printers and scanners",
+          "question": "Why can't computers on a second router find a printer that is on the first router?",
+          "mark": "wrong",
+          "note": "The second router makes its own separate network. If you don't need two networks, switch the second router to Access Point mode so everything shares one.",
+          "url": "https://serverfault.com/a/666659"
+        }
+      ]
     }
   ],
   "fixer_lessons": [
@@ -422,6 +467,22 @@
       "tip": "Samsung Galaxy phones can move to mobile data by themselves when Wi-Fi is unstable. Look in Settings, Connections, Wi-Fi, the three dots, Intelligent Wi-Fi, Switch to mobile data. It can use up your data plan.",
       "url": "https://android.stackexchange.com/a/161564",
       "guide": "slow-wifi"
+    },
+    {
+      "date": "2026-12-25",
+      "lap": 49,
+      "topic": "Printers and scanners",
+      "tip": "On Ubuntu, if two-sided printing seems to be missing, open the print window, go to the Page Setup tab and look for the Two-sided list. Choose Long Edge for normal pages. The choices depend on your printer and app.",
+      "url": "https://askubuntu.com/a/491261",
+      "guide": "printer-offline"
+    },
+    {
+      "date": "2026-12-25",
+      "lap": 49,
+      "topic": "Printers and scanners",
+      "tip": "If HP's downloaded driver won't install on Ubuntu, try the hplip package from Ubuntu itself, then run hp-setup to add the printer. If its window won't open, run hp-setup --interactive instead.",
+      "url": "https://askubuntu.com/a/1087694",
+      "guide": "printer-offline"
     }
   ],
   "guides": [
@@ -1263,6 +1324,134 @@
         {
           "title": "Two routers, one network, unstable (NETGEAR Community)",
           "url": "https://community.netgear.com/discussions/home-wifi-routers-nighthawk/two-routers-one-network---unstable/2185916"
+        }
+      ]
+    },
+    {
+      "id": "printer-second-router",
+      "cat": "net",
+      "icon": "🖨️",
+      "title": "Printer can't be found from a second router's Wi-Fi",
+      "summary": "The printer works for some devices, but anything connected to your other router or other Wi-Fi name can't find it.",
+      "urgency": "whenever",
+      "difficulty": "Medium",
+      "time": "5–40 min",
+      "aliases": [
+        "two routers",
+        "second router",
+        "printer on different network",
+        "printer not found on wifi",
+        "can't see printer",
+        "double nat",
+        "access point mode",
+        "bridge mode",
+        "different subnet",
+        "devices can't see each other",
+        "printer on guest wifi",
+        "two wifi names"
+      ],
+      "safety": [
+        "Take a photo of each router setting before you change it, so you can put it back.",
+        "Changing a router's mode cuts off the internet for a few minutes. Pick a time when nobody needs it for work, a phone call or a medical device."
+      ],
+      "checks": [
+        "Two routers usually make two separate networks. Devices on one often can't find devices on the other.",
+        "Which Wi-Fi name is the printer on, and which one is your phone or computer on? The printer's network menu shows its name.",
+        "Is either one on guest Wi-Fi? Guest networks usually keep devices apart on purpose."
+      ],
+      "steps": [
+        [
+          "Put both on the same Wi-Fi",
+          "Connect your phone or computer to the Wi-Fi the printer uses, then try to print. If it works, the printer is fine and the two networks are the problem."
+        ],
+        [
+          "Move the printer if that's easier",
+          "If most of your devices use the other Wi-Fi, use the printer's own network menu to join it to that one instead. Use the main Wi-Fi, not the guest one."
+        ],
+        [
+          "Restart the printer and your device",
+          "Turn both off and on after changing networks, then search for the printer again."
+        ],
+        [
+          "Find out which box is the main router",
+          "Follow the cables. The main router is the box from your internet provider, or the one plugged into the modem. The second router is plugged into the main one."
+        ],
+        [
+          "Decide if you need two networks",
+          "If you only added the second router for better Wi-Fi, you don't. If someone set it up to keep devices apart, such as for work, ask them before you go on."
+        ],
+        [
+          "Switch the second router to Access Point mode",
+          "This makes it only share Wi-Fi, so everything is on one network. Open its app or settings page and look for Operation Mode, Network Mode or Access Point Mode. Save and let it restart. Some features, like parental controls, may stop working on it."
+        ],
+        [
+          "Reconnect everything",
+          "Turn the printer, phones and computers off and on so they get new addresses. Then remove the printer from your computer and add it again."
+        ],
+        [
+          "Still can't find it in Windows? Add it by address",
+          "Print the network report from the printer's menu and find its IPv4 address. In Windows 11, open Settings, Bluetooth & devices, Printers & scanners, Add device, then Add manually. Choose the IP address option and type it in."
+        ]
+      ],
+      "tips": [
+        "One person with the printer on the first router fixed printing from the second by turning the second one into an access point.",
+        "Someone whose printer vanished after they added a second Wi-Fi unit could reach it again once that unit was in access point mode. It needed one more power off and on to finish.",
+        "Check every laptop's Wi-Fi name. In that same home, one laptop still couldn't print because it had joined the other box's Wi-Fi.",
+        "If the second router has no access point option, its maker may have manual steps. Follow them in order: one person turned off its address sharing first and could no longer open its settings page.",
+        "Can't change the routers? One person simply switches Wi-Fi when they need to print. Another found that typing in the printer's address worked even though searching didn't."
+      ],
+      "pro": [
+        "The main box is from your internet provider and you'd rather use only your own router: ask the provider to turn on bridge mode, which stops their box from acting as a router.",
+        "You're locked out of the second router's settings and a factory reset doesn't help: contact its maker.",
+        "It's a work or school network: ask the IT department. Networks there are often kept apart on purpose."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "printers",
+        "techsupport"
+      ],
+      "q": "printer not found two routers access point mode double NAT fix",
+      "added": "2026-12-25",
+      "sources": [
+        {
+          "title": "Fix Double NAT when two routers run at the same time (Google Nest Help)",
+          "url": "https://support.google.com/googlenest/answer/6277579?hl=en"
+        },
+        {
+          "title": "How to fix issues with Double NAT (NETGEAR Support)",
+          "url": "https://kb.netgear.com/30187/How-to-fix-issues-with-Double-NAT"
+        },
+        {
+          "title": "How to set up a TP-Link router as an access point (TP-Link Support)",
+          "url": "https://www.tp-link.com/en/support/faq/1384/"
+        },
+        {
+          "title": "Access Point mode vs Router mode (TP-Link Support)",
+          "url": "https://www.tp-link.com/en/support/faq/2420/"
+        },
+        {
+          "title": "Windows 11 not finding your network printer? Add it manually (Help Desk Geek)",
+          "url": "https://helpdeskgeek.com/windows-11-not-finding-wifi-network-printer-add-manually/"
+        },
+        {
+          "title": "How can I print from two networks? (Tom's Hardware forum)",
+          "url": "https://forums.tomshardware.com/threads/how-can-i-print-from-two-networks.3698273/?view=votes"
+        },
+        {
+          "title": "Wireless printer unreachable (TP-Link Community)",
+          "url": "https://community.tp-link.com/us/home/forum/topic/587386"
+        },
+        {
+          "title": "Printer behind Orbi not found (NETGEAR Community)",
+          "url": "https://community.netgear.com/discussions/Orbi/printer-behind-orbi-not-found/2471137"
+        },
+        {
+          "title": "Nest doesn't connect to printer (Google Nest Community)",
+          "url": "https://www.googlenestcommunity.com/t5/Nest-Wifi/Nest-doesn-t-connect-to-printer/m-p/71325"
+        },
+        {
+          "title": "Printer not visible behind a second router (Server Fault, read from Fixer's report)",
+          "url": "https://serverfault.com/a/666659"
         }
       ]
     }
