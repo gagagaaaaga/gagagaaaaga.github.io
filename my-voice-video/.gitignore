@@ -1,0 +1,10 @@
+# make_video.py writes these
+video.mp4
+project/compositions/
+project/index.html
+project/chapters.json
+project/assets/narration.wav
+project/assets/screenshot.png
+project/assets/spectrogram.png
+__pycache__/
+project/.hyperframes/
