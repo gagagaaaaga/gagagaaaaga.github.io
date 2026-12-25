@@ -6,7 +6,7 @@ is kept on the server: recordings live in the visitor's own browser, and are sen
 along each time they press Speak.
 
     python app.py           only this computer can open it
-    python app.py --share   also makes a link that works from anywhere, for a week
+    python app.py --share   also makes a link that works from anywhere, using Tailscale
 """
 from __future__ import annotations
 
@@ -18,8 +18,10 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import spaces  # must be imported before torch, so the shared graphics card works
 
@@ -279,14 +281,31 @@ with gr.Blocks(title="My Voice", delete_cache=(900, 2700), analytics_enabled=Fal
     speak_button.click(speak, [text, like, recordings], result, concurrency_limit=1)
     forget_button.click(forget, None, [recordings, mic, count, like, result])
 
+
+def tailscale() -> str:
+    """Where Tailscale is installed. It makes the public link.
+
+    Gradio's own share links need a helper that Windows Defender blocks as potentially unwanted.
+    """
+    installed = Path(os.environ.get("ProgramFiles", "")) / "Tailscale" / "tailscale.exe"
+    found = shutil.which("tailscale") or (str(installed) if installed.is_file() else None)
+    if not found:
+        raise SystemExit("Sharing needs Tailscale, which is free. Install it from https://tailscale.com/download")
+    return found
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--share", action="store_true", help="make a link anyone can open, for a week")
+    parser.add_argument("--share", action="store_true", help="make a link anyone can open")
     args = parser.parse_args()
-    page.queue(max_size=20).launch(
-        share=args.share,
+    link_maker = tailscale() if args.share else None
+    _, address, _ = page.queue(max_size=20).launch(
+        prevent_thread_lock=args.share,
         theme=THEME,
         css=CSS,
         max_file_size="20mb",
         run_history=False,  # it would keep extra copies of people's voices in the browser
     )
+    if link_maker:
+        # Runs in this window and stops with it, so closing the window closes the link.
+        subprocess.run([link_maker, "funnel", str(urlsplit(address).port)])
