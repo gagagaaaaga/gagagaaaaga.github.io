@@ -21,6 +21,14 @@ plumbing, heating and cooling, and appliances. Works offline once opened.
   session that researches one new problem and adds a guide to `fix/learned.json`
   (instructions in `agent/AGENT.md`, safety and format checker in `agent/check_learned.py`).
 
+## My Voice: https://gagagaaaaga.github.io/my-voice/
+
+A free Windows download that copies a voice. Read a short passage, type anything and
+hear it spoken in that voice. Everything runs on the person's own computer.
+
+- `my-voice/app/` the Python app people download
+- `my-voice/make_download.py` packs it into `my-voice/my-voice.zip`; run it after changing the app
+
 ## Outage Resilience Simulator: https://gagagaaaaga.github.io
 
 A walkthrough of a Python simulator showing how multiple servers, availability

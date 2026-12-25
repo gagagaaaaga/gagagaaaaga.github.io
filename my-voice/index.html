@@ -1,313 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free Windows download that copies your voice. Read a short passage, type anything, and hear it spoken in your own voice.">
 <title>My Voice</title>
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#14110f);--ink:light-dark(#1d1714,#f6efe9);--soft:light-dark(#6a5d55,#b8aaa0);
---line:light-dark(#e4dad3,#3a312c);--stage:#8c1c2b;--stage-ink:#fff4ee;--stage-soft:#f3c9c2;--go:#ffb703;--go-ink:#2a1a00;
---ok:light-dark(#8c1c2b,#ff9d8f)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:14px}
-h1{font-size:22px;margin:0}
-nav{display:flex;gap:4px}
-button,select,textarea,input{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
-button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--go);outline-offset:2px}
-nav button{border-color:transparent}
-nav button[aria-selected=true]{border-color:var(--ink);font-weight:600}
-#engine{margin:0 0 0 auto;color:var(--soft);font-size:14px}
-.stage{background:var(--stage);color:var(--stage-ink);padding-block:clamp(24px,4vw,48px)}
-.stage p{margin:0}
-.where{color:var(--stage-soft)}
-#words{font-size:clamp(23px,3.3vw,36px);line-height:1.35;margin:12px 0 20px;min-height:5.4em;text-wrap:pretty}
-canvas{display:block;width:100%;height:72px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.stage button{border-color:var(--stage-soft)}
-.stage .main,.main{background:var(--go);border-color:var(--go);color:var(--go-ink);font-weight:600;padding-inline:28px}
-#note{margin-top:14px;min-height:1.5em}
-audio{height:44px;max-width:100%}
-.body{padding-block:28px 56px}
-.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 32px}
-h2{font-size:17px;margin:0 0 6px}
-.moods button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 4px}
-.moods button[aria-current=true]{font-weight:600}
-.done{color:var(--ok)}
-label{display:block;font-weight:600;margin-bottom:6px}
-textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:12px;color:var(--ink)}
-.stage textarea{font-size:clamp(18px,2.2vw,24px);line-height:1.45;min-height:7em;resize:vertical;border:0}
-.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
-.take{border-top:1px solid var(--line);padding-block:14px}
-.take p{margin:0 0 8px}
-.take small{color:var(--soft);display:block;margin-top:4px;font-size:14px}
-.mic{margin-bottom:28px;max-width:420px}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap">
-  <h1>My Voice</h1>
-  <nav role="tablist"><button id="tab-record" role="tab" aria-selected="true">Record</button><button id="tab-speak" role="tab" aria-selected="false">Speak</button></nav>
-  <p id="engine" role="status">Connecting…</p>
-</div></header>
-
-<main id="record">
-  <section class="stage"><div class="wrap">
-    <p class="where" id="where"></p>
-    <p id="words"></p>
-    <canvas id="wave" aria-hidden="true"></canvas>
-    <div class="controls">
-      <button class="main" id="rec">Record</button>
-      <button id="next">Next passage</button>
-      <audio id="play" controls hidden></audio>
-      <button id="delete" hidden>Delete recording</button>
-    </div>
-    <p id="note" role="status">Read it out loud the way you'd really say it, then press stop.</p>
-  </div></section>
-  <div class="wrap body">
-    <div class="mic"><label for="mic">Microphone</label><select id="mic"><option value="">Default microphone</option></select></div>
-    <div class="moods" id="list"></div>
+<main>
+<div class="stage"><div class="wrap hero">
+  <div>
+    <h1>Type anything. Hear it in your own voice.</h1>
+    <p>Read a short passage out loud, and My Voice learns to speak like you. It's free, and it runs on your own computer, so your recordings never leave it.</p>
+    <a class="get" href="my-voice.zip" download>Download for Windows</a>
+    <p class="small">The download is tiny, but the first run fetches about 9 GB.</p>
   </div>
+  <figure class="shot"><img src="screenshot.png" width="1840" height="1130" alt="The My Voice recorder, showing a passage to read above a live picture of the sound"></figure>
+</div></div>
+
+<div class="wrap">
+<section>
+  <h2>Listen to a copy</h2>
+  <p>The voice here is computer-made, standing in for a person. The second clip is new words it never recorded.</p>
+  <div class="two">
+    <figure><figcaption>The recording</figcaption><audio controls preload="none" src="stand-in.mp3"></audio></figure>
+    <figure><figcaption>The copy, saying something new</figcaption><audio controls preload="none" src="copy.mp3"></audio></figure>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>How to start</h2>
+    <ol>
+      <li>Download the zip, right-click it and choose Extract All.</li>
+      <li>Open the folder and double-click <strong>start.bat</strong>. If Python 3.11 is missing, it tells you how to get it.</li>
+      <li>Wait for the one-time setup. My Voice then opens in your browser.</li>
+      <li>Type your name, read a passage, then go to Speak and type something.</li>
+    </ol>
+    <p class="note">Windows may warn you, because this is a new file from a small project. Everything in it is plain text, so you can <a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/tree/main/my-voice/app">read it first</a>.</p>
+  </div>
+  <div>
+    <h2>What you need</h2>
+    <ul>
+      <li>Windows, with about 15 GB of free space</li>
+      <li>A microphone and a quiet room</li>
+      <li>An NVIDIA graphics card with 8 GB of memory or more. Without one it still works, but a short sentence can take half a minute or longer.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Your recordings stay with you</h2>
+    <p>There's no account and nothing is uploaded. Everyone who uses the computer gets a voice of their own, and deleting a voice deletes its recordings too.</p>
+  </div>
+  <div>
+    <h2>Only copy a voice with permission</h2>
+    <p>Use your own voice, or one whose owner is with you and said yes. Don't use a copy to make people think someone really said something.</p>
+    <p class="note">Speech is made by <a href="https://huggingface.co/openbmb/VoxCPM2">VoxCPM2</a>, an open voice model.</p>
+  </div>
+</section>
+</div>
 </main>
-
-<main id="speak" hidden>
-  <section class="stage"><div class="wrap">
-    <label for="text">What should your voice say?</label>
-    <textarea id="text" maxlength="5000">Hey, it's me. Well, sort of. I typed this, and now you're hearing it in my own voice. Pretty wild, right?</textarea>
-    <div class="pick">
-      <div><label for="like">Sound like this recording</label><select id="like"></select></div>
-      <div><label for="steps">Quality</label><select id="steps"><option value="10">Standard</option><option value="20">Finer, takes longer</option></select></div>
-    </div>
-    <div class="controls"><button class="main" id="say">Speak</button><p id="say-note" role="status"></p></div>
-  </div></section>
-  <div class="wrap body"><h2>Takes</h2><div id="takes"><p id="empty">Nothing spoken yet. Takes show up here so you can compare them.</p></div></div>
-</main>
-
-<script>
-{
-const $ = id => document.getElementById(id);
-let state = {passages: [], recorded: [], status: 'loading'};
-let current = null, recorder = null, busy = false;
-
-const make = (tag, text, props = {}) => Object.assign(document.createElement(tag), {textContent: text}, props);
-const passage = () => state.passages.find(p => p.id === current);
-
-async function api(path, options) {
-  let response;
-  try { response = await fetch(path, options); }
-  catch { throw new Error('My Voice stopped running. Open start.bat again.'); }
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error);
-  return body;
-}
-
-async function refresh() {
-  try {
-    state = await api('/api/state');
-    $('engine').textContent = state.detail;
-  } catch (error) {
-    $('engine').textContent = error.message;
-    state.status = 'offline';
-  }
-  if (!current && state.passages.length)
-    current = (state.passages.find(p => !state.recorded.includes(p.id)) || state.passages[0]).id;
-  drawList(); drawSpeak();
-}
-
-function drawList() {
-  const moods = [...new Set(state.passages.map(p => p.mood))];
-  $('list').replaceChildren(...moods.map(mood => {
-    const box = document.createElement('section');
-    box.append(make('h2', mood));
-    for (const p of state.passages.filter(p => p.mood === mood)) {
-      const b = make('button', '');
-      b.append(make('span', p.title));
-      if (state.recorded.includes(p.id)) b.append(make('span', 'Recorded', {className: 'done'}));
-      b.setAttribute('aria-current', p.id === current);
-      b.disabled = !!recorder || busy;
-      b.onclick = () => { show(p.id); scrollTo(0, 0); };
-      box.append(b);
-    }
-    return box;
-  }));
-}
-
-function show(id) {
-  current = id;
-  const p = passage(), has = state.recorded.includes(id);
-  $('where').textContent = `${p.mood}: ${p.title}. ${state.recorded.length} of ${state.passages.length} recorded.`;
-  $('words').textContent = p.text;
-  $('rec').textContent = has ? 'Record again' : 'Record';
-  $('play').hidden = $('delete').hidden = !has;
-  if (has) $('play').src = `/audio/recordings/${id}.wav?${Date.now()}`;
-  else $('play').removeAttribute('src');
-  $('note').textContent = has ? '' : "Read it out loud the way you'd really say it, then press stop.";
-  drawList();
-}
-
-function drawSpeak() {
-  const keep = $('like').value;
-  const ready = state.passages.filter(p => state.recorded.includes(p.id));
-  $('like').replaceChildren(...ready.map(p => make('option', `${p.mood}: ${p.title}`, {value: p.id})));
-  if (ready.some(p => p.id === keep)) $('like').value = keep;
-  $('say').disabled = busy || !ready.length || state.status !== 'ready';
-  if (!busy && !ready.length) $('say-note').textContent = 'Record at least one passage first.';
-  else if (!busy && state.status !== 'ready') $('say-note').textContent = state.detail || '';
-  else if (!busy && $('say-note').dataset.kind !== 'error') $('say-note').textContent = '';
-}
-
-/* Recording: raw samples straight from the mic, with the browser's voice
-   processing off, because noise suppression makes a copied voice sound flat. */
-const worklet = URL.createObjectURL(new Blob([`registerProcessor('tap', class extends AudioWorkletProcessor {
-  process(inputs) { if (inputs[0][0]) this.port.postMessage(inputs[0][0].slice()); return true; }
-})`], {type: 'text/javascript'}));
-
-async function start() {
-  const id = $('mic').value;
-  const stream = await navigator.mediaDevices.getUserMedia({audio: {
-    deviceId: id ? {exact: id} : undefined, channelCount: 1,
-    echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
-  const context = new AudioContext();
-  await context.audioWorklet.addModule(worklet);
-  const chunks = [], levels = [];
-  const tap = new AudioWorkletNode(context, 'tap');
-  tap.port.onmessage = e => {
-    chunks.push(e.data);
-    let top = 0;
-    for (const v of e.data) top = Math.max(top, Math.abs(v));
-    levels.push(top);
-  };
-  context.createMediaStreamSource(stream).connect(tap);
-  recorder = {stream, context, chunks, levels, began: performance.now()};
-  $('play').pause();
-  $('rec').textContent = 'Stop';
-  $('next').disabled = $('delete').disabled = $('mic').disabled = true;
-  $('note').textContent = 'Recording…';
-  drawList(); drawWave(); fillMics();
-}
-
-function drawWave() {
-  const c = $('wave'), dpr = devicePixelRatio || 1;
-  c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
-  const g = c.getContext('2d'), step = 5 * dpr, bars = Math.floor(c.width / step);
-  g.fillStyle = recorder ? '#ffb703' : '#f3c9c2';
-  const levels = recorder ? recorder.levels : [], group = 12;
-  const total = Math.ceil(levels.length / group), first = Math.max(0, total - bars);
-  for (let i = 0; i < bars; i++) {
-    const slice = levels.slice((first + i) * group, (first + i + 1) * group);
-    const h = Math.max(2 * dpr, Math.sqrt(Math.max(0, ...slice)) * c.height);
-    g.fillRect(i * step, (c.height - h) / 2, 3 * dpr, h);
-  }
-  if (recorder) requestAnimationFrame(drawWave);
-}
-
-function wav(chunks, rate) {
-  const length = chunks.reduce((n, c) => n + c.length, 0);
-  const view = new DataView(new ArrayBuffer(44 + length * 2));
-  const word = (at, s) => [...s].forEach((ch, i) => view.setUint8(at + i, ch.charCodeAt(0)));
-  word(0, 'RIFF'); view.setUint32(4, 36 + length * 2, true); word(8, 'WAVEfmt ');
-  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
-  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
-  view.setUint16(32, 2, true); view.setUint16(34, 16, true);
-  word(36, 'data'); view.setUint32(40, length * 2, true);
-  let at = 44;
-  for (const c of chunks) for (const v of c) { view.setInt16(at, Math.max(-1, Math.min(1, v)) * 32767, true); at += 2; }
-  return new Blob([view], {type: 'audio/wav'});
-}
-
-async function stop() {
-  const {stream, context, chunks} = recorder, rate = context.sampleRate;
-  recorder = null; busy = true;
-  stream.getTracks().forEach(t => t.stop());
-  await context.close();
-  drawWave();
-  $('rec').disabled = true;
-  $('note').textContent = 'Checking the recording…';
-  const id = current;
-  let message;
-  try {
-    const result = await api(`/api/record/${id}`, {method: 'POST', body: wav(chunks, rate)});
-    message = result.notes.length ? `Saved. ${result.notes.join(' ')}` : `Saved, ${result.seconds} seconds and it sounds clean. Play it back, or go to the next one.`;
-  } catch (error) { message = error.message; }
-  busy = false;
-  $('rec').disabled = $('next').disabled = $('delete').disabled = $('mic').disabled = false;
-  await refresh(); show(id);
-  $('note').textContent = message;
-}
-
-$('rec').onclick = async () => {
-  if (recorder) return stop();
-  $('rec').disabled = true;
-  try { await start(); }
-  catch (error) {
-    $('note').textContent = error.name === 'NotAllowedError'
-      ? 'The browser is blocking the microphone. Allow it from the icon in the address bar, then try again.'
-      : error.name === 'NotFoundError' ? 'No microphone found. Plug one in and try again.' : `The microphone didn't start: ${error.message}`;
-  }
-  $('rec').disabled = false;
-};
-$('next').onclick = () => {
-  const all = state.passages, at = all.findIndex(p => p.id === current);
-  const order = [...all.slice(at + 1), ...all.slice(0, at)];
-  show((order.find(p => !state.recorded.includes(p.id)) || order[0]).id);
-};
-$('delete').onclick = async () => {
-  const id = current;
-  try { await api(`/api/record/${id}`, {method: 'DELETE'}); await refresh(); show(id); $('note').textContent = 'Deleted.'; }
-  catch (error) { $('note').textContent = error.message; }
-};
-
-async function fillMics() {
-  const keep = $('mic').value;
-  const mics = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.deviceId && d.label && !['default', 'communications'].includes(d.deviceId));
-  $('mic').replaceChildren(make('option', 'Default microphone', {value: ''}), ...mics.map(d => make('option', d.label, {value: d.deviceId})));
-  $('mic').value = mics.some(d => d.deviceId === keep) ? keep : '';
-}
-
-$('say').onclick = async () => {
-  const text = $('text').value.trim(), id = $('like').value;
-  const label = $('like').selectedOptions[0].textContent;
-  busy = true; $('say').disabled = true;
-  delete $('say-note').dataset.kind;
-  const began = Date.now();
-  const timer = setInterval(() => $('say-note').textContent = `Speaking… ${Math.round((Date.now() - began) / 1000)} seconds`, 500);
-  $('say-note').textContent = 'Speaking…';
-  let problem = '';
-  try {
-    const r = await api('/api/speak', {method: 'POST', body: JSON.stringify({text, passage: id, steps: +$('steps').value})});
-    const box = make('div', '', {className: 'take'});
-    const audio = make('audio', '', {controls: true, src: r.url});
-    box.append(make('p', text), audio, make('small', `Sounding like ${label}. ${r.seconds} seconds long, made in ${r.took}.`));
-    $('empty')?.remove();
-    $('takes').prepend(box);
-    audio.play().catch(() => {});
-  } catch (error) { problem = error.message; }
-  clearInterval(timer); busy = false;
-  $('say-note').textContent = problem;
-  if (problem) $('say-note').dataset.kind = 'error';
-  drawSpeak(); drawList();
-};
-
-for (const name of ['record', 'speak']) $(`tab-${name}`).onclick = () => {
-  if (recorder) return;
-  for (const n of ['record', 'speak']) {
-    $(n).hidden = n !== name;
-    $(`tab-${n}`).setAttribute('aria-selected', n === name);
-  }
-  if (name === 'record') drawWave();
-};
-
-addEventListener('resize', () => recorder || drawWave());
-drawWave();
-if (navigator.mediaDevices) fillMics();
-refresh().then(() => current && show(current));
-setInterval(() => { if (!recorder && !busy && state.status !== 'ready') refresh(); }, 3000);
-}
-</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 # Exact versions, because newer PyTorch (2.16) stops VoxCPM from loading.
-# start.bat installs torch 2.11.0 and torchaudio 2.11.0 first, built for the graphics card.
+# start.py installs torch 2.11.0 and torchaudio 2.11.0 first, built for the graphics card.
 voxcpm==2.0.3
 transformers==5.27.1
 datasets==3.6.0

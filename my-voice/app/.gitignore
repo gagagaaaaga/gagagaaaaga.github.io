@@ -1,0 +1,7 @@
+# people's voices stay on this computer
+voices/
+recordings/
+spoken/
+.venv/
+__pycache__/
+*.log

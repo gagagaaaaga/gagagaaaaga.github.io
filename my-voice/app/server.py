@@ -1,7 +1,8 @@
-"""My Voice: record your voice, then have VoxCPM2 speak new text with it.
+"""My Voice: record a voice, then have VoxCPM2 speak new text with it.
 
 Everything runs on this computer. The page is only served to this computer
-(127.0.0.1), and recordings are only ever written to ./recordings.
+(127.0.0.1). Each person gets a folder of their own under ./voices, holding their
+name, their recordings and everything spoken in their voice.
 
 Run:  start.bat          (Windows, sets everything up the first time)
       python server.py   (once the packages are installed)
@@ -12,6 +13,8 @@ import argparse
 import io
 import json
 import re
+import secrets
+import shutil
 import sys
 import threading
 import time
@@ -24,13 +27,13 @@ import numpy as np
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-RECORDINGS = HERE / "recordings"
-SPOKEN = HERE / "spoken"
+VOICES = HERE / "voices"
 PASSAGES = {p["id"]: p for p in json.loads((HERE / "passages.json").read_text(encoding="utf-8"))}
 
 MODEL_ID = "openbmb/VoxCPM2"
 MAX_UPLOAD = 40 * 1024 * 1024
 MAX_TEXT = 5000
+MAX_NAME = 40
 CHUNK_CHARS = 280  # long text is spoken in pieces this size, which keeps the voice steady
 
 
@@ -128,6 +131,68 @@ def clean_recording(data: bytes) -> tuple[np.ndarray, int, list[str]]:
     return trimmed * (0.7 / peak), rate, notes
 
 
+class Voice:
+    """One person's folder: voice.json, recordings/ and spoken/."""
+
+    def __init__(self, voice_id: str) -> None:
+        self.id = voice_id
+        self.folder = VOICES / voice_id
+        self.recordings = self.folder / "recordings"
+        self.spoken = self.folder / "spoken"
+
+    @classmethod
+    def find(cls, voice_id: object) -> Voice:
+        voice = cls(str(voice_id))
+        if not re.fullmatch(r"[0-9a-f]{8}", voice.id) or not (voice.folder / "voice.json").exists():
+            raise ValueError("That voice isn't here any more.")
+        return voice
+
+    @classmethod
+    def create(cls, name: str) -> Voice:
+        name = " ".join(name.split())
+        if not name:
+            raise ValueError("Give this voice a name first.")
+        if len(name) > MAX_NAME:
+            raise ValueError(f"Keep the name under {MAX_NAME} characters.")
+        if any(name.casefold() == voice.name.casefold() for voice in cls.all()):
+            raise ValueError("There's already a voice with that name.")
+        voice = cls(secrets.token_hex(4))
+        voice.recordings.mkdir(parents=True)
+        voice.spoken.mkdir()
+        about = {"name": name, "created": time.strftime("%Y-%m-%d %H:%M:%S")}
+        (voice.folder / "voice.json").write_text(json.dumps(about, ensure_ascii=False), encoding="utf-8")
+        return voice
+
+    @classmethod
+    def all(cls) -> list[Voice]:
+        found = [cls(file.parent.name) for file in VOICES.glob("*/voice.json")]
+        return sorted(found, key=lambda voice: (voice.about["created"], voice.id))
+
+    @property
+    def about(self) -> dict:
+        return json.loads((self.folder / "voice.json").read_text(encoding="utf-8"))
+
+    @property
+    def name(self) -> str:
+        return self.about["name"]
+
+    def recorded(self) -> list[str]:
+        return [i for i in PASSAGES if (self.recordings / f"{i}.wav").exists()]
+
+
+def adopt_first_version() -> None:
+    """The first version held one unnamed voice. Move its files into a voice of their own."""
+    old = [f for kind in ("recordings", "spoken") for f in (HERE / kind).glob("*.wav")]
+    if not old:
+        return
+    named = [voice for voice in Voice.all() if voice.name == "My voice"]
+    voice = named[0] if named else Voice.create("My voice")
+    for file in old:
+        target = voice.folder / file.parent.name / file.name
+        if not target.exists():
+            shutil.move(file, target)
+
+
 class Handler(BaseHTTPRequestHandler):
     engine: Engine
     hosts: set[str]
@@ -164,15 +229,14 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/":
             self.send((HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
         elif path == "/api/state":
-            recorded = [i for i in PASSAGES if (RECORDINGS / f"{i}.wav").exists()]
             self.reply({
                 "status": self.engine.status,
                 "detail": self.engine.detail,
                 "passages": list(PASSAGES.values()),
-                "recorded": recorded,
+                "voices": [{"id": v.id, "name": v.name, "recorded": v.recorded()} for v in Voice.all()],
             })
-        elif match := re.fullmatch(r"/audio/(recordings|spoken)/([\w-]+\.wav)", path):
-            file = HERE / match[1] / match[2]
+        elif match := re.fullmatch(r"/audio/([0-9a-f]{8})/(recordings|spoken)/([\w-]+\.wav)", path):
+            file = VOICES / match[1] / match[2] / match[3]
             if file.exists():
                 self.send(file.read_bytes(), "audio/wav")
             else:
@@ -189,8 +253,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.close_connection = True
                 return self.reply({"error": "That recording is too long."}, 413)
             data = self.rfile.read(size)
-            if match := re.fullmatch(r"/api/record/([\w-]+)", self.path):
-                self.record(match[1], data)
+            if match := re.fullmatch(r"/api/voices/(\w+)/record/([\w-]+)", self.path):
+                self.record(Voice.find(match[1]), match[2], data)
+            elif self.path == "/api/voices":
+                self.add_voice(json.loads(data))
             elif self.path == "/api/speak":
                 self.speak(json.loads(data))
             else:
@@ -204,40 +270,55 @@ class Handler(BaseHTTPRequestHandler):
     def do_DELETE(self) -> None:
         if not self.allowed():
             return
-        match = re.fullmatch(r"/api/record/([\w-]+)", self.path)
-        if not match or match[1] not in PASSAGES:
+        match = re.fullmatch(r"/api/voices/(\w+)(?:/record/([\w-]+))?", self.path)
+        if not match or (match[2] and match[2] not in PASSAGES):
             return self.reply({"error": "Not found."}, 404)
-        (RECORDINGS / f"{match[1]}.wav").unlink(missing_ok=True)
+        try:
+            voice = Voice.find(match[1])
+            if match[2]:
+                (voice.recordings / f"{match[2]}.wav").unlink(missing_ok=True)
+            else:
+                shutil.rmtree(voice.folder)
+        except ValueError as error:
+            return self.reply({"error": str(error)}, 404)
+        except OSError as error:
+            return self.reply({"error": f"Some files are in use, so not everything was deleted: {error}"}, 500)
         self.reply({"ok": True})
 
-    def record(self, passage: str, data: bytes) -> None:
+    def add_voice(self, ask: dict) -> None:
+        if ask.get("consent") is not True:
+            raise ValueError("Tick the box to say this person agreed to have their voice copied.")
+        self.reply({"id": Voice.create(str(ask.get("name", ""))).id})
+
+    def record(self, voice: Voice, passage: str, data: bytes) -> None:
         if passage not in PASSAGES:
             raise ValueError("I don't know that passage.")
         audio, rate, notes = clean_recording(data)
-        RECORDINGS.mkdir(exist_ok=True)
-        sf.write(RECORDINGS / f"{passage}.wav", audio, rate, subtype="PCM_24")
+        voice.recordings.mkdir(exist_ok=True)
+        sf.write(voice.recordings / f"{passage}.wav", audio, rate, subtype="PCM_24")
         self.reply({"seconds": round(len(audio) / rate, 1), "notes": notes})
 
     def speak(self, ask: dict) -> None:
         text = str(ask.get("text", "")).strip()
+        voice = Voice.find(ask.get("voice"))
         passage = ask.get("passage")
         if not text:
-            raise ValueError("Type something for your voice to say first.")
+            raise ValueError("Type something to say first.")
         if len(text) > MAX_TEXT:
             raise ValueError(f"That's too long. Keep it under {MAX_TEXT} characters.")
         if self.engine.status != "ready":
             raise ValueError(self.engine.detail)
-        reference = RECORDINGS / f"{passage}.wav"
+        reference = voice.recordings / f"{passage}.wav"
         if passage not in PASSAGES or not reference.exists():
             raise ValueError("Record that passage first.")
         steps = min(30, max(5, int(ask.get("steps", 10))))
         began = time.time()
         audio, rate = self.engine.speak(text, reference, PASSAGES[passage]["text"], steps)
-        SPOKEN.mkdir(exist_ok=True)
+        voice.spoken.mkdir(exist_ok=True)
         name = f"{time.strftime('%Y%m%d-%H%M%S')}-{time.time_ns() % 1000000:06d}.wav"
-        sf.write(SPOKEN / name, audio, rate, subtype="PCM_16")
+        sf.write(voice.spoken / name, audio, rate, subtype="PCM_16")
         self.reply({
-            "url": f"/audio/spoken/{name}",
+            "url": f"/audio/{voice.id}/spoken/{name}",
             "seconds": round(len(audio) / rate, 1),
             "took": round(time.time() - began, 1),
         })
@@ -254,12 +335,14 @@ def main() -> None:
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
 
+    VOICES.mkdir(exist_ok=True)
     Handler.engine = Engine()
     Handler.hosts = {f"localhost:{args.port}", f"127.0.0.1:{args.port}"}
     try:
         server = Server(("127.0.0.1", args.port), Handler)
     except OSError:
         sys.exit(f"Port {args.port} is busy. My Voice may already be open at http://localhost:{args.port}, or another app is using it.")
+    adopt_first_version()
     threading.Thread(target=Handler.engine.load, daemon=True).start()
     url = f"http://localhost:{args.port}"
     print(f"My Voice is open at {url}\nKeep this window open while you use it. Press Ctrl+C to stop.")
