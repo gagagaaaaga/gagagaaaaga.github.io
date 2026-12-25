@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Voice</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#14110f);--ink:light-dark(#1d1714,#f6efe9);--soft:light-dark(#6a5d55,#b8aaa0);
+--line:light-dark(#e4dad3,#3a312c);--stage:#8c1c2b;--stage-ink:#fff4ee;--stage-soft:#f3c9c2;--go:#ffb703;--go-ink:#2a1a00;
+--ok:light-dark(#8c1c2b,#ff9d8f)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:14px}
+h1{font-size:22px;margin:0}
+nav{display:flex;gap:4px}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+nav button{border-color:transparent}
+nav button[aria-selected=true]{border-color:var(--ink);font-weight:600}
+#engine{margin:0 0 0 auto;color:var(--soft);font-size:14px}
+.stage{background:var(--stage);color:var(--stage-ink);padding-block:clamp(24px,4vw,48px)}
+.stage p{margin:0}
+.where{color:var(--stage-soft)}
+#words{font-size:clamp(23px,3.3vw,36px);line-height:1.35;margin:12px 0 20px;min-height:5.4em;text-wrap:pretty}
+canvas{display:block;width:100%;height:72px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.stage button{border-color:var(--stage-soft)}
+.stage .main,.main{background:var(--go);border-color:var(--go);color:var(--go-ink);font-weight:600;padding-inline:28px}
+#note{margin-top:14px;min-height:1.5em}
+audio{height:44px;max-width:100%}
+.body{padding-block:28px 56px}
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 32px}
+h2{font-size:17px;margin:0 0 6px}
+.moods button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 4px}
+.moods button[aria-current=true]{font-weight:600}
+.done{color:var(--ok)}
+label{display:block;font-weight:600;margin-bottom:6px}
+textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:12px;color:var(--ink)}
+.stage textarea{font-size:clamp(18px,2.2vw,24px);line-height:1.45;min-height:7em;resize:vertical;border:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.take{border-top:1px solid var(--line);padding-block:14px}
+.take p{margin:0 0 8px}
+.take small{color:var(--soft);display:block;margin-top:4px;font-size:14px}
+.mic{margin-bottom:28px;max-width:420px}
+#who{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#who select{width:auto;max-width:220px;padding:9px 12px}
+#who label{margin:0;font-weight:400;color:var(--soft)}
+#new form{max-width:560px}
+#new h2{font-size:clamp(23px,3.3vw,36px);line-height:1.2;margin:0 0 8px}
+#new label{margin-top:20px}
+#new input[type=text]{width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:8px;background:var(--bg);color:var(--ink);font-size:18px}
+#new .agree{display:flex;gap:12px;align-items:start;font-weight:400}
+#new input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--go)}
+.remove{margin-top:36px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>My Voice</h1>
+  <nav role="tablist"><button id="tab-record" role="tab" aria-selected="true">Record</button><button id="tab-speak" role="tab" aria-selected="false">Speak</button></nav>
+  <div id="who" hidden><label for="voice">Voice</label><select id="voice"></select><button id="add">Add a voice</button></div>
+  <p id="engine" role="status">Connecting…</p>
+</div></header>
+
+<main id="new" hidden>
+  <section class="stage"><div class="wrap"><form id="new-form">
+    <h2>Whose voice is this?</h2>
+    <p>Everyone gets their own voice, with their own recordings. It all stays on this computer.</p>
+    <label for="name">Name</label>
+    <input type="text" id="name" maxlength="40" autocomplete="off" required>
+    <label class="agree"><input type="checkbox" id="consent" required><span>This is my own voice, or this person is here and agreed to have their voice copied.</span></label>
+    <div class="controls"><button class="main">Start recording</button><button type="button" id="cancel">Cancel</button></div>
+    <p id="new-note" role="status"></p>
+  </form></div></section>
+</main>
+
+<main id="record" hidden>
+  <section class="stage"><div class="wrap">
+    <p class="where" id="where"></p>
+    <p id="words"></p>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="controls">
+      <button class="main" id="rec">Record</button>
+      <button id="next">Next passage</button>
+      <audio id="play" controls hidden></audio>
+      <button id="delete" hidden>Delete recording</button>
+    </div>
+    <p id="note" role="status">Read it out loud the way you'd really say it, then press stop.</p>
+  </div></section>
+  <div class="wrap body">
+    <div class="mic"><label for="mic">Microphone</label><select id="mic"><option value="">Default microphone</option></select></div>
+    <div class="moods" id="list"></div>
+    <div class="remove"><button id="remove">Delete this voice</button></div>
+  </div>
+</main>
+
+<main id="speak" hidden>
+  <section class="stage"><div class="wrap">
+    <label for="text">What should this voice say?</label>
+    <textarea id="text" maxlength="5000">Hey, it's me. Well, sort of. I typed this, and now you're hearing it in my voice. Pretty wild, right?</textarea>
+    <div class="pick">
+      <div><label for="like">Sound like this recording</label><select id="like"></select></div>
+      <div><label for="steps">Quality</label><select id="steps"><option value="10">Standard</option><option value="20">Finer, takes longer</option></select></div>
+    </div>
+    <div class="controls"><button class="main" id="say">Speak</button><p id="say-note" role="status"></p></div>
+  </div></section>
+  <div class="wrap body"><h2>Takes</h2><div id="takes"><p id="empty">Nothing spoken yet. Takes show up here so you can compare them.</p></div></div>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+let state = {passages: [], voices: [], status: 'loading'};
+let voice = null, tab = 'record', adding = false;
+let current = null, recorder = null, busy = false;
+
+const make = (tag, text, props = {}) => Object.assign(document.createElement(tag), {textContent: text}, props);
+const recorded = () => voice ? voice.recorded : [];
+const passage = () => state.passages.find(p => p.id === current);
+
+async function api(path, options) {
+  let response;
+  try { response = await fetch(path, options); }
+  catch { throw new Error('My Voice stopped running. Open start.bat again.'); }
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error);
+  return body;
+}
+
+async function refresh() {
+  try {
+    state = await api('/api/state');
+    const want = voice ? voice.id : localStorage.getItem('voice');
+    voice = state.voices.find(v => v.id === want) || state.voices[0] || null;
+    $('engine').textContent = state.detail;
+  } catch (error) {
+    $('engine').textContent = error.message;
+    state.status = 'offline';
+  }
+  if (!current && state.passages.length)
+    current = (state.passages.find(p => !recorded().includes(p.id)) || state.passages[0]).id;
+  drawVoices(); drawPage(); drawList(); drawSpeak();
+}
+
+function drawVoices() {
+  $('who').hidden = !voice;
+  $('voice').replaceChildren(...state.voices.map(v => make('option', v.name, {value: v.id})));
+  if (voice) $('voice').value = voice.id;
+  $('voice').disabled = $('add').disabled = !!recorder || busy;
+}
+
+function drawPage() {
+  const first = !voice && state.status !== 'offline' && state.passages.length;
+  $('new').hidden = !(adding || first);
+  $('cancel').hidden = !voice;
+  for (const n of ['record', 'speak']) {
+    $(n).hidden = !voice || adding || tab !== n;
+    $(`tab-${n}`).setAttribute('aria-selected', !adding && tab === n);
+    $(`tab-${n}`).disabled = !voice;
+  }
+}
+
+function useVoice(id) {
+  voice = state.voices.find(v => v.id === id);
+  localStorage.setItem('voice', id);
+  current = (state.passages.find(p => !recorded().includes(p.id)) || state.passages[0]).id;
+  adding = false;
+  resetRemove(); drawVoices(); drawPage(); show(current); drawSpeak(); drawWave();
+}
+
+function drawList() {
+  const moods = [...new Set(state.passages.map(p => p.mood))];
+  $('list').replaceChildren(...moods.map(mood => {
+    const box = document.createElement('section');
+    box.append(make('h2', mood));
+    for (const p of state.passages.filter(p => p.mood === mood)) {
+      const b = make('button', '');
+      b.append(make('span', p.title));
+      if (recorded().includes(p.id)) b.append(make('span', 'Recorded', {className: 'done'}));
+      b.setAttribute('aria-current', p.id === current);
+      b.disabled = !!recorder || busy;
+      b.onclick = () => { show(p.id); scrollTo(0, 0); };
+      box.append(b);
+    }
+    return box;
+  }));
+}
+
+function show(id) {
+  current = id;
+  const p = passage(), has = recorded().includes(id);
+  $('where').textContent = `${p.mood}: ${p.title}. ${recorded().length} of ${state.passages.length} recorded.`;
+  $('words').textContent = p.text;
+  $('rec').textContent = has ? 'Record again' : 'Record';
+  $('play').hidden = $('delete').hidden = !has;
+  if (has) $('play').src = `/audio/${voice.id}/recordings/${id}.wav?${Date.now()}`;
+  else $('play').removeAttribute('src');
+  $('note').textContent = has ? '' : "Read it out loud the way you'd really say it, then press stop.";
+  drawList();
+}
+
+function drawSpeak() {
+  const keep = $('like').value;
+  const ready = state.passages.filter(p => recorded().includes(p.id));
+  $('like').replaceChildren(...ready.map(p => make('option', `${p.mood}: ${p.title}`, {value: p.id})));
+  if (ready.some(p => p.id === keep)) $('like').value = keep;
+  $('say').disabled = busy || !ready.length || state.status !== 'ready';
+  if (!busy && !ready.length) $('say-note').textContent = 'Record at least one passage first.';
+  else if (!busy && state.status !== 'ready') $('say-note').textContent = state.detail || '';
+  else if (!busy && $('say-note').dataset.kind !== 'error') $('say-note').textContent = '';
+}
+
+/* Recording: raw samples straight from the mic, with the browser's voice
+   processing off, because noise suppression makes a copied voice sound flat. */
+const worklet = URL.createObjectURL(new Blob([`registerProcessor('tap', class extends AudioWorkletProcessor {
+  process(inputs) { if (inputs[0][0]) this.port.postMessage(inputs[0][0].slice()); return true; }
+})`], {type: 'text/javascript'}));
+
+async function start() {
+  const id = $('mic').value;
+  const stream = await navigator.mediaDevices.getUserMedia({audio: {
+    deviceId: id ? {exact: id} : undefined, channelCount: 1,
+    echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+  const context = new AudioContext();
+  await context.audioWorklet.addModule(worklet);
+  const chunks = [], levels = [];
+  const tap = new AudioWorkletNode(context, 'tap');
+  tap.port.onmessage = e => {
+    chunks.push(e.data);
+    let top = 0;
+    for (const v of e.data) top = Math.max(top, Math.abs(v));
+    levels.push(top);
+  };
+  context.createMediaStreamSource(stream).connect(tap);
+  recorder = {stream, context, chunks, levels, began: performance.now()};
+  $('play').pause();
+  $('rec').textContent = 'Stop';
+  $('next').disabled = $('delete').disabled = $('mic').disabled = $('remove').disabled = true;
+  $('note').textContent = 'Recording…';
+  drawVoices(); drawList(); drawWave(); fillMics();
+}
+
+function drawWave() {
+  const c = $('wave'), dpr = devicePixelRatio || 1;
+  c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
+  const g = c.getContext('2d'), step = 5 * dpr, bars = Math.floor(c.width / step);
+  g.fillStyle = recorder ? '#ffb703' : '#f3c9c2';
+  const levels = recorder ? recorder.levels : [], group = 12;
+  const total = Math.ceil(levels.length / group), first = Math.max(0, total - bars);
+  for (let i = 0; i < bars; i++) {
+    const slice = levels.slice((first + i) * group, (first + i + 1) * group);
+    const h = Math.max(2 * dpr, Math.sqrt(Math.max(0, ...slice)) * c.height);
+    g.fillRect(i * step, (c.height - h) / 2, 3 * dpr, h);
+  }
+  if (recorder) requestAnimationFrame(drawWave);
+}
+
+function wav(chunks, rate) {
+  const length = chunks.reduce((n, c) => n + c.length, 0);
+  const view = new DataView(new ArrayBuffer(44 + length * 2));
+  const word = (at, s) => [...s].forEach((ch, i) => view.setUint8(at + i, ch.charCodeAt(0)));
+  word(0, 'RIFF'); view.setUint32(4, 36 + length * 2, true); word(8, 'WAVEfmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  word(36, 'data'); view.setUint32(40, length * 2, true);
+  let at = 44;
+  for (const c of chunks) for (const v of c) { view.setInt16(at, Math.max(-1, Math.min(1, v)) * 32767, true); at += 2; }
+  return new Blob([view], {type: 'audio/wav'});
+}
+
+async function stop() {
+  const {stream, context, chunks} = recorder, rate = context.sampleRate;
+  recorder = null; busy = true;
+  stream.getTracks().forEach(t => t.stop());
+  await context.close();
+  drawWave();
+  $('rec').disabled = true;
+  $('note').textContent = 'Checking the recording…';
+  const id = current;
+  let message;
+  try {
+    const result = await api(`/api/voices/${voice.id}/record/${id}`, {method: 'POST', body: wav(chunks, rate)});
+    message = result.notes.length ? `Saved. ${result.notes.join(' ')}` : `Saved, ${result.seconds} seconds and it sounds clean. Play it back, or go to the next one.`;
+  } catch (error) { message = error.message; }
+  busy = false;
+  $('rec').disabled = $('next').disabled = $('delete').disabled = $('mic').disabled = $('remove').disabled = false;
+  await refresh(); show(id);
+  $('note').textContent = message;
+}
+
+$('rec').onclick = async () => {
+  if (recorder) return stop();
+  $('rec').disabled = true;
+  try { await start(); }
+  catch (error) {
+    $('note').textContent = error.name === 'NotAllowedError'
+      ? 'The browser is blocking the microphone. Allow it from the icon in the address bar, then try again.'
+      : error.name === 'NotFoundError' ? 'No microphone found. Plug one in and try again.' : `The microphone didn't start: ${error.message}`;
+  }
+  $('rec').disabled = false;
+};
+$('next').onclick = () => {
+  const all = state.passages, at = all.findIndex(p => p.id === current);
+  const order = [...all.slice(at + 1), ...all.slice(0, at)];
+  show((order.find(p => !recorded().includes(p.id)) || order[0]).id);
+};
+$('delete').onclick = async () => {
+  const id = current;
+  try { await api(`/api/voices/${voice.id}/record/${id}`, {method: 'DELETE'}); await refresh(); show(id); $('note').textContent = 'Deleted.'; }
+  catch (error) { $('note').textContent = error.message; }
+};
+
+async function fillMics() {
+  const keep = $('mic').value;
+  const mics = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.deviceId && d.label && !['default', 'communications'].includes(d.deviceId));
+  $('mic').replaceChildren(make('option', 'Default microphone', {value: ''}), ...mics.map(d => make('option', d.label, {value: d.deviceId})));
+  $('mic').value = mics.some(d => d.deviceId === keep) ? keep : '';
+}
+
+$('say').onclick = async () => {
+  const text = $('text').value.trim(), id = $('like').value;
+  const label = `${voice.name}, ${$('like').selectedOptions[0].textContent}`;
+  busy = true; drawVoices(); drawList(); $('say').disabled = true;
+  delete $('say-note').dataset.kind;
+  const began = Date.now();
+  const timer = setInterval(() => $('say-note').textContent = `Speaking… ${Math.round((Date.now() - began) / 1000)} seconds`, 500);
+  $('say-note').textContent = 'Speaking…';
+  let problem = '';
+  try {
+    const r = await api('/api/speak', {method: 'POST', body: JSON.stringify({text, voice: voice.id, passage: id, steps: +$('steps').value})});
+    const box = make('div', '', {className: 'take'});
+    const audio = make('audio', '', {controls: true, src: r.url});
+    box.append(make('p', text), audio, make('small', `Sounding like ${label}. ${r.seconds} seconds long, made in ${r.took}.`));
+    box.dataset.voice = voice.id;
+    $('empty')?.remove();
+    $('takes').prepend(box);
+    audio.play().catch(() => {});
+  } catch (error) { problem = error.message; }
+  clearInterval(timer); busy = false;
+  $('say-note').textContent = problem;
+  if (problem) $('say-note').dataset.kind = 'error';
+  drawVoices(); drawSpeak(); drawList();
+};
+
+for (const name of ['record', 'speak']) $(`tab-${name}`).onclick = () => {
+  if (recorder) return;
+  tab = name; adding = false;
+  drawPage();
+  if (name === 'record') drawWave();
+};
+
+$('voice').onchange = () => useVoice($('voice').value);
+$('add').onclick = () => { adding = true; $('new-note').textContent = ''; drawPage(); $('name').focus(); };
+$('cancel').onclick = () => { adding = false; drawPage(); drawWave(); };
+$('new-form').onsubmit = async event => {
+  event.preventDefault();
+  try {
+    const {id} = await api('/api/voices', {method: 'POST', body: JSON.stringify({name: $('name').value, consent: $('consent').checked})});
+    $('new-form').reset();
+    await refresh();
+    tab = 'record';
+    useVoice(id);
+  } catch (error) { $('new-note').textContent = error.message; }
+};
+
+/* Deleting a voice takes a second press, because it can't be undone. */
+function resetRemove() { $('remove').textContent = 'Delete this voice'; delete $('remove').dataset.sure; }
+$('remove').onclick = async () => {
+  if (!$('remove').dataset.sure) {
+    $('remove').dataset.sure = 'yes';
+    $('remove').textContent = `Press again to delete ${voice.name} and every recording for good`;
+    return;
+  }
+  $('play').removeAttribute('src'); $('play').load();
+  const id = voice.id;
+  try { await api(`/api/voices/${id}`, {method: 'DELETE'}); }
+  catch (error) { resetRemove(); $('note').textContent = error.message; scrollTo(0, 0); return; }
+  $('takes').querySelectorAll(`[data-voice="${id}"]`).forEach(take => take.remove());
+  voice = null; localStorage.removeItem('voice');
+  await refresh();
+  if (voice) useVoice(voice.id); else resetRemove();
+};
+$('remove').onblur = resetRemove;
+
+addEventListener('resize', () => recorder || drawWave());
+drawWave();
+if (navigator.mediaDevices) fillMics();
+refresh().then(() => voice && show(current));
+setInterval(() => { if (!recorder && !busy && state.status !== 'ready') refresh().then(() => voice && $('words').textContent === '' && show(current)); }, 3000);
+}
+</script>
+</body>
+</html>
