@@ -27,6 +27,7 @@ A free Windows download that copies a voice. Read a short passage, type anything
 hear it spoken in that voice. Everything runs on the person's own computer.
 
 - `my-voice/app/` the Python app people download
+- `my-voice/web/` the same idea as a website for phones, laptops and PCs, all in Python, made for a Hugging Face Space
 - `my-voice/make_download.py` packs it into `my-voice/my-voice.zip`; run it after changing the app
 
 ## Outage Resilience Simulator: https://gagagaaaaga.github.io
