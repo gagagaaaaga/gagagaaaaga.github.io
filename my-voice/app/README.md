@@ -33,6 +33,14 @@ Afterwards, choose the copy under **Which copy** and say the same line with each
 whichever sounds more like the person. In our one test the two came out about the same, so
 trust your ears. The copy you already have is never changed.
 
+## Letting people use it from a phone
+
+Double-click `share.bat`. It starts a website version on this computer and prints a link that
+works on any phone, laptop or PC. Each visitor's recordings stay in their own browser, and are
+sent here only to be copied. Temporary copies are deleted within about an hour, or the next
+time you start it if you close the window sooner. The link stops when you close the window, and lasts a week at most.
+Anyone who has the link can use it, so only give it to people you trust.
+
 ## Privacy and permission
 
 Each person's recordings and speech are saved in their own folder under `voices/`.

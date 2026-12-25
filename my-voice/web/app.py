@@ -4,19 +4,34 @@ The page is built in Python with Gradio, so it works in the browser on a phone,
 laptop or PC. The voice model runs on the server's graphics card. Nobody's voice
 is kept on the server: recordings live in the visitor's own browser, and are sent
 along each time they press Speak.
+
+    python app.py           only this computer can open it
+    python app.py --share   also makes a link that works from anywhere, for a week
 """
 from __future__ import annotations
 
+import argparse
+import atexit
 import base64
 import io
 import json
+import os
 import re
+import shutil
 import tempfile
 from pathlib import Path
 
 import spaces  # must be imported before torch, so the shared graphics card works
 
-import gradio as gr
+# Everything visitors send goes in one folder of its own. It's wiped on the way out, and again
+# on the way in, because closing the window on Windows doesn't give Python time to tidy up.
+TEMP = Path(tempfile.gettempdir()) / "my-voice-web"
+shutil.rmtree(TEMP, ignore_errors=True)
+TEMP.mkdir(exist_ok=True)
+os.environ["GRADIO_TEMP_DIR"] = str(TEMP)
+atexit.register(shutil.rmtree, TEMP, ignore_errors=True)
+
+import gradio as gr  # reads GRADIO_TEMP_DIR, so it comes after
 import librosa
 import numpy as np
 import soundfile as sf
@@ -119,7 +134,7 @@ def speak(text: str, passage: str | None, saved: object) -> tuple[int, np.ndarra
         passage = next(iter(saved))
     mood = PASSAGES[passage]["mood"]
     others = sorted((i for i in saved if i != passage), key=lambda i: PASSAGES[i]["mood"] != mood)
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory(dir=TEMP) as folder:
         chosen, reference = f"{folder}/chosen.wav", f"{folder}/reference.wav"
         clips = [unpack(saved[i]) for i in [passage, *others][:SOUND_LIKE]]
         gap = np.zeros(MODEL_RATE // 5, dtype=np.float32)
@@ -265,7 +280,11 @@ with gr.Blocks(title="My Voice", delete_cache=(900, 2700), analytics_enabled=Fal
     forget_button.click(forget, None, [recordings, mic, count, like, result])
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--share", action="store_true", help="make a link anyone can open, for a week")
+    args = parser.parse_args()
     page.queue(max_size=20).launch(
+        share=args.share,
         theme=THEME,
         css=CSS,
         max_file_size="20mb",

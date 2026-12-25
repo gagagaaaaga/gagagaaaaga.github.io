@@ -1,7 +1,7 @@
-"""Pack app/ into my-voice.zip, the file people download. Run it after changing app/.
+"""Pack app/ and web/ into my-voice.zip, the file people download. Run it after changing either.
 
     python make_download.py          rebuild the zip
-    python make_download.py --check  fail if the zip doesn't match app/
+    python make_download.py --check  fail if the zip is out of date
 """
 import io
 import sys
@@ -9,16 +9,18 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FILES = ["start.bat", "start.py", "README.md", "server.py", "train.py", "index.html", "passages.json", "requirements.txt", ".gitignore"]
+APP = ["start.bat", "share.bat", "start.py", "README.md", "server.py", "train.py"]
+APP += ["index.html", "passages.json", "requirements.txt", ".gitignore"]
+FILES = {name: f"app/{name}" for name in APP} | {f"web/{name}": f"web/{name}" for name in ["app.py", "passages.json"]}
 
 
 def pack() -> bytes:
     data = io.BytesIO()
     with zipfile.ZipFile(data, "w", zipfile.ZIP_DEFLATED) as archive:
-        for name in FILES:
+        for name, source in FILES.items():
             entry = zipfile.ZipInfo(f"my-voice/{name}", (2026, 1, 1, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
-            archive.writestr(entry, (HERE / "app" / name).read_bytes())
+            archive.writestr(entry, (HERE / source).read_bytes())
     return data.getvalue()
 
 
