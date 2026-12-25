@@ -243,18 +243,23 @@ class Handler(BaseHTTPRequestHandler):
         })
 
 
+class Server(ThreadingHTTPServer):
+    # On Windows, address reuse would let this take over a port another app is using.
+    allow_reuse_address = sys.platform != "win32"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
 
     Handler.engine = Engine()
     Handler.hosts = {f"localhost:{args.port}", f"127.0.0.1:{args.port}"}
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+        server = Server(("127.0.0.1", args.port), Handler)
     except OSError:
-        sys.exit(f"Port {args.port} is busy. My Voice may already be open at http://localhost:{args.port}")
+        sys.exit(f"Port {args.port} is busy. My Voice may already be open at http://localhost:{args.port}, or another app is using it.")
     threading.Thread(target=Handler.engine.load, daemon=True).start()
     url = f"http://localhost:{args.port}"
     print(f"My Voice is open at {url}\nKeep this window open while you use it. Press Ctrl+C to stop.")

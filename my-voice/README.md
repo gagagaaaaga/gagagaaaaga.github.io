@@ -23,7 +23,7 @@ computer, and git is told to ignore them. Nothing is uploaded.
 
 While My Voice is running, any program on this computer can ask it to speak:
 
-    POST http://localhost:8765/api/speak
+    POST http://localhost:8766/api/speak
     {"text": "Hello there.", "passage": "relaxed-1", "steps": 10}
 
 The reply has a `url` for the finished WAV file.
