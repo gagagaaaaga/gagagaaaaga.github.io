@@ -17,10 +17,21 @@ the computer can have their own.
    4 GB of software (less without an NVIDIA card) and 5 GB for the voice model.
 2. Type the person's name and start recording.
 3. On the **Record** tab, read a passage out loud, the way you'd really say it.
-   One passage is enough to start. A few in each mood gives you more ways to sound.
+   One passage is enough to start. Four or more copy better, because My Voice listens to
+   several at once, and a few in each mood gives you more ways to sound.
 4. On the **Speak** tab, type something, pick which recording to sound like, and press Speak.
 
 To add someone else, press **Add a voice**. Use the menu beside it to switch.
+
+## Training a second copy
+
+With 10 or more passages recorded, press **Train this voice** on the Speak tab. It learns
+from all of them and saves a second copy to compare. It needs an NVIDIA graphics card, so
+close games first. Speaking waits until it's done.
+
+Afterwards, choose the copy under **Which copy** and say the same line with each. Keep
+whichever sounds more like the person. In our one test the two came out about the same, so
+trust your ears. The copy you already have is never changed.
 
 ## Privacy and permission
 
@@ -45,7 +56,7 @@ While My Voice is running, any program on the same computer can ask it to speak:
 
     GET  http://localhost:8766/api/state      lists the voices and their recordings
     POST http://localhost:8766/api/speak
-    {"voice": "<id from the list>", "text": "Hello there.", "passage": "relaxed-1", "steps": 10}
+    {"voice": "<id from the list>", "text": "Hello there.", "passage": "relaxed-1", "steps": 10, "trained": false}
 
 The reply has a `url` for the finished WAV file.
 

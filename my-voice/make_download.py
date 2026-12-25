@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FILES = ["start.bat", "start.py", "README.md", "server.py", "index.html", "passages.json", "requirements.txt", ".gitignore"]
+FILES = ["start.bat", "start.py", "README.md", "server.py", "train.py", "index.html", "passages.json", "requirements.txt", ".gitignore"]
 
 
 def pack() -> bytes:

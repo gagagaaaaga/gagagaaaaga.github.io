@@ -57,6 +57,9 @@ textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;backgr
 #new .agree{display:flex;gap:12px;align-items:start;font-weight:400}
 #new input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--go)}
 .remove{margin-top:36px}
+#train{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line);max-width:680px}
+#train p{margin:0 0 14px}
+progress{display:block;width:100%;height:10px;margin:4px 0 14px;accent-color:var(--stage)}
 </style>
 </head>
 <body>
@@ -105,11 +108,20 @@ textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;backgr
     <textarea id="text" maxlength="5000">Hey, it's me. Well, sort of. I typed this, and now you're hearing it in my voice. Pretty wild, right?</textarea>
     <div class="pick">
       <div><label for="like">Sound like this recording</label><select id="like"></select></div>
+      <div><label for="copy">Which copy</label><select id="copy"><option value="">Copied from recordings</option><option value="trained">Trained on every recording</option></select></div>
       <div><label for="steps">Quality</label><select id="steps"><option value="10">Standard</option><option value="20">Finer, takes longer</option></select></div>
     </div>
     <div class="controls"><button class="main" id="say">Speak</button><p id="say-note" role="status"></p></div>
   </div></section>
-  <div class="wrap body"><h2>Takes</h2><div id="takes"><p id="empty">Nothing spoken yet. Takes show up here so you can compare them.</p></div></div>
+  <div class="wrap body">
+    <section id="train">
+      <h2>Try training this voice</h2>
+      <p id="train-text" role="status"></p>
+      <progress id="train-bar" max="1" value="0" hidden></progress>
+      <button id="train-go">Train this voice</button>
+      <button id="train-stop" hidden>Stop training</button>
+    </section>
+    <h2>Takes</h2><div id="takes"><p id="empty">Nothing spoken yet. Takes show up here so you can compare them.</p></div></div>
 </main>
 
 <script>
@@ -144,7 +156,7 @@ async function refresh() {
   }
   if (!current && state.passages.length)
     current = (state.passages.find(p => !recorded().includes(p.id)) || state.passages[0]).id;
-  drawVoices(); drawPage(); drawList(); drawSpeak();
+  drawVoices(); drawPage(); drawList(); drawSpeak(); drawTrain();
 }
 
 function drawVoices() {
@@ -152,6 +164,30 @@ function drawVoices() {
   $('voice').replaceChildren(...state.voices.map(v => make('option', v.name, {value: v.id})));
   if (voice) $('voice').value = voice.id;
   $('voice').disabled = $('add').disabled = !!recorder || busy;
+}
+
+let trainNote = '';
+function drawTrain() {
+  if (!voice) return;
+  const t = state.training, here = t && t.voice === voice.id, on = !!(t && t.active);
+  const count = recorded().length, enough = count >= state.min_to_train;
+  $('train-go').hidden = on;
+  $('train-stop').hidden = $('train-bar').hidden = !(on && here);
+  $('train-go').disabled = busy || !enough || state.status !== 'ready';
+  $('train-go').textContent = voice.trained ? 'Train again' : 'Train this voice';
+  if (on && here) {
+    if (t.steps && t.step) $('train-bar').value = t.step / t.steps; else $('train-bar').removeAttribute('value');
+    $('train-text').textContent = t.steps ? `Training: step ${t.step} of up to ${t.steps}. You can keep recording, but speaking waits until it's done.` : 'Getting ready to train…';
+  } else if (on) $('train-text').textContent = 'Another voice is being trained right now.';
+  else if (trainNote) $('train-text').textContent = trainNote;
+  else if (here && t.error) $('train-text').textContent = t.error;
+  else if (!enough) $('train-text').textContent = `Record at least ${state.min_to_train} passages to train this voice. There ${count === 1 ? 'is 1' : `are ${count}`} so far, and more is better.`;
+  else if (voice.trained) $('train-text').textContent = "This voice is trained. Say the same line with each copy and keep whichever sounds more like the person.";
+  else $('train-text').textContent = `This learns from all ${count} recordings and saves a second copy to compare. It might sound closer or about the same, so trust your ears. It uses the graphics card, so close games first.`;
+  const trained = $('copy').options[1], had = trained.disabled;
+  trained.disabled = !voice.trained;
+  if (!voice.trained) $('copy').value = '';
+  else if (had) $('copy').value = 'trained';
 }
 
 function drawPage() {
@@ -170,7 +206,8 @@ function useVoice(id) {
   localStorage.setItem('voice', id);
   current = (state.passages.find(p => !recorded().includes(p.id)) || state.passages[0]).id;
   adding = false;
-  resetRemove(); drawVoices(); drawPage(); show(current); drawSpeak(); drawWave();
+  trainNote = ''; $('copy').options[1].disabled = true;
+  resetRemove(); drawVoices(); drawPage(); show(current); drawSpeak(); drawTrain(); drawWave();
 }
 
 function drawList() {
@@ -325,7 +362,8 @@ async function fillMics() {
 
 $('say').onclick = async () => {
   const text = $('text').value.trim(), id = $('like').value;
-  const label = `${voice.name}, ${$('like').selectedOptions[0].textContent}`;
+  const trained = $('copy').value === 'trained';
+  const label = `${voice.name}, ${$('like').selectedOptions[0].textContent}, ${trained ? 'trained' : 'copied'}`;
   busy = true; drawVoices(); drawList(); $('say').disabled = true;
   delete $('say-note').dataset.kind;
   const began = Date.now();
@@ -333,7 +371,7 @@ $('say').onclick = async () => {
   $('say-note').textContent = 'Speaking…';
   let problem = '';
   try {
-    const r = await api('/api/speak', {method: 'POST', body: JSON.stringify({text, voice: voice.id, passage: id, steps: +$('steps').value})});
+    const r = await api('/api/speak', {method: 'POST', body: JSON.stringify({text, voice: voice.id, passage: id, trained, steps: +$('steps').value})});
     const box = make('div', '', {className: 'take'});
     const audio = make('audio', '', {controls: true, src: r.url});
     box.append(make('p', text), audio, make('small', `Sounding like ${label}. ${r.seconds} seconds long, made in ${r.took}.`));
@@ -345,7 +383,20 @@ $('say').onclick = async () => {
   clearInterval(timer); busy = false;
   $('say-note').textContent = problem;
   if (problem) $('say-note').dataset.kind = 'error';
-  drawVoices(); drawSpeak(); drawList();
+  drawVoices(); drawSpeak(); drawList(); drawTrain();
+};
+
+$('train-go').onclick = async () => {
+  trainNote = '';
+  $('train-go').disabled = true;
+  try { await api(`/api/voices/${voice.id}/train`, {method: 'POST'}); }
+  catch (error) { trainNote = error.message; }
+  refresh();
+};
+$('train-stop').onclick = async () => {
+  $('train-stop').disabled = true;
+  try { await api('/api/stop-training', {method: 'POST'}); } catch {}
+  $('train-stop').disabled = false;
 };
 
 for (const name of ['record', 'speak']) $(`tab-${name}`).onclick = () => {
