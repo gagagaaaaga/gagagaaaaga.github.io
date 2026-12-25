@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free Windows download that copies your voice. Read a short passage, type anything, and hear it spoken in your own voice.">
+<title>My Voice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="stage"><div class="wrap hero">
+  <div>
+    <h1>Type anything. Hear it in your own voice.</h1>
+    <p>Read a short passage out loud, and My Voice learns to speak like you. It's free, and it runs on your own computer, so your recordings never leave it.</p>
+    <a class="get" href="my-voice.zip" download>Download for Windows</a>
+    <p class="small">The download is tiny, but the first run fetches about 9 GB.</p>
+  </div>
+  <figure class="shot"><img src="screenshot.png" width="1840" height="1130" alt="The My Voice recorder, showing a passage to read above a live picture of the sound"></figure>
+</div></div>
+
+<div class="wrap">
+<section>
+  <h2>Listen to a copy</h2>
+  <p>The voice here is computer-made, standing in for a person. The second clip is new words it never recorded.</p>
+  <div class="two">
+    <figure><figcaption>The recording</figcaption><audio controls preload="none" src="stand-in.mp3"></audio></figure>
+    <figure><figcaption>The copy, saying something new</figcaption><audio controls preload="none" src="copy.mp3"></audio></figure>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>How to start</h2>
+    <ol>
+      <li>Download the zip, right-click it and choose Extract All.</li>
+      <li>Open the new folder, not the zip, and double-click <strong>start.bat</strong>. If Python 3.11 is missing, it tells you how to get it.</li>
+      <li>Wait for the one-time setup. My Voice then opens in your browser.</li>
+      <li>Type your name, read a passage, then go to Speak and type something.</li>
+    </ol>
+    <p class="note">Windows may warn you, because this is a new file from a small project. Everything in it is plain text, so you can <a href="https://github.com/gagagaaaaga/gagagaaaaga.github.io/tree/main/my-voice/app">read it first</a>.</p>
+  </div>
+  <div>
+    <h2>What you need</h2>
+    <ul>
+      <li>Windows, with about 15 GB of free space</li>
+      <li>A microphone and a quiet room</li>
+      <li>An NVIDIA graphics card with 8 GB of memory or more. Without one it still works, but a short sentence can take half a minute or longer.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Your recordings stay with you</h2>
+    <p>There's no account and nothing is uploaded. Everyone who uses the computer gets a voice of their own, and deleting a voice deletes its recordings too.</p>
+  </div>
+  <div>
+    <h2>Only copy a voice with permission</h2>
+    <p>Use your own voice, or one whose owner is with you and said yes. Don't use a copy to make people think someone really said something.</p>
+    <p class="note">Speech is made by <a href="https://huggingface.co/openbmb/VoxCPM2">VoxCPM2</a>, an open voice model.</p>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>
