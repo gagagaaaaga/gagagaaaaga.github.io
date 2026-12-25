@@ -12,7 +12,8 @@ the computer can have their own.
 
 ## Getting started
 
-1. Double-click `start.bat`. The first time it sets itself up, which downloads about
+1. If this came as a zip, right-click it and choose **Extract All** first. Then double-click
+   `start.bat` in the extracted folder. The first time it sets itself up, which downloads about
    4 GB of software (less without an NVIDIA card) and 5 GB for the voice model.
 2. Type the person's name and start recording.
 3. On the **Record** tab, read a passage out loud, the way you'd really say it.
