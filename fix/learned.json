@@ -7,10 +7,6 @@
   },
   "queue": [
     {
-      "topic": "Fiber box (ONT) shows a red LOS or alarm light",
-      "cat": "net"
-    },
-    {
       "topic": "Internet drops at the same time every night",
       "cat": "net"
     },
@@ -108,6 +104,14 @@
     },
     {
       "topic": "Share a USB-only printer with every device in the house",
+      "cat": "net"
+    },
+    {
+      "topic": "Fiber box (ONT) has no lights at all (tripped outlet or dead power supply)",
+      "cat": "net"
+    },
+    {
+      "topic": "Fiber box lights look normal but there's still no internet",
       "cat": "net"
     },
     {
@@ -234,6 +238,15 @@
       "result": "added",
       "guide": "printer-second-router",
       "summary": "Two routers in one home usually make two separate networks, so a printer on one can be invisible to the other; switching the second router to Access Point mode puts everything back on one network."
+    },
+    {
+      "date": "2026-12-26",
+      "topic": "Fiber box (ONT) shows a red LOS or alarm light",
+      "from": "queue",
+      "fixer_leads": 0,
+      "result": "added",
+      "guide": "fiber-ont-red-light",
+      "summary": "A red LOS light means no signal is coming through the fiber, so restart once, look for a bent or chewed cable, then call the provider. Fixer sent no new report since lap 49, and its leads were off topic. One provider page was left out because it held hidden instructions unrelated to the topic."
     }
   ],
   "checks": [
@@ -1452,6 +1465,135 @@
         {
           "title": "Printer not visible behind a second router (Server Fault, read from Fixer's report)",
           "url": "https://serverfault.com/a/666659"
+        }
+      ]
+    },
+    {
+      "id": "fiber-ont-red-light",
+      "cat": "net",
+      "icon": "🔴",
+      "title": "Fiber box (ONT) shows a red LOS or alarm light",
+      "summary": "The small box where the fiber line enters your home (the ONT) has a red LOS, ALARM, PON or Optical light, and the internet is out.",
+      "urgency": "soon",
+      "difficulty": "Easy",
+      "time": "10–20 min",
+      "aliases": [
+        "red los light",
+        "los light red",
+        "ont red light",
+        "ont alarm light",
+        "fiber box red light",
+        "pon light red",
+        "optical light red",
+        "loss of signal",
+        "fiber internet down",
+        "att fiber red light",
+        "openreach box red light",
+        "broken fiber cable"
+      ],
+      "safety": [
+        "Never look into the end of a fiber cable or its socket. The light is invisible, so you can't tell if it's on, and it may hurt your eyes.",
+        "If the fiber cable is broken, don't touch the ends. Tiny glass pieces are very sharp and can stick in your skin or eyes. Keep kids and pets away.",
+        "If the box or its power adapter is hot, smells burnt or is wet, don't touch it. Turn off that outlet's breaker if you can do it safely, then call the provider.",
+        "If a line is down outside, stay well away. It could be a power line. Call the power company, or 911."
+      ],
+      "checks": [
+        "Read the label next to the red light. LOS means “loss of signal”: the box isn't getting light through the fiber line.",
+        "Turn off Wi-Fi on your phone and check your provider's app or website for an outage. If there is one, just wait.",
+        "Did anyone just clean, move furniture, drill or dig near the box or the cable? Tell the provider if so."
+      ],
+      "steps": [
+        [
+          "Match the light to your box",
+          "Names differ. On one AT&T box, a solid red ALARM light means something is wrong, and a red POWER light means the box itself has a problem. On other boxes the light is called LOS, PON or Optical. Search the model number on the label plus “lights” if you're not sure."
+        ],
+        [
+          "Look over the fiber cable",
+          "Without unplugging it, follow the thin fiber cable from the box to the wall. Look for a sharp bend, a pinch behind furniture, chew marks or a break. Gently move furniture off it. Leave a damaged cable alone."
+        ],
+        [
+          "Check that the plug is seated",
+          "Look at the fiber plug on the box. It's often green. If it looks loose, press it in gently by the plastic plug, not the cable. Don't pull it out: dust or damage can make things worse."
+        ],
+        [
+          "Restart the box once",
+          "Unplug the box's power cord, not the fiber. Wait one minute, plug it back in, and give it 5 minutes. If it has a backup battery it may stay on, so ask the provider how to restart it."
+        ],
+        [
+          "Leave it alone if it's updating",
+          "On some boxes, a green alarm light or a flashing red LOS light can mean an update. If yours is flashing, give it 20 minutes before cutting the power."
+        ],
+        [
+          "Look outside from the ground",
+          "If it's safe, look at where the line reaches your house. Note a hanging cable, a cracked or open box, or fresh digging. Take a photo, but don't touch or open anything."
+        ],
+        [
+          "Report it to your provider",
+          "Still red? Call or use the app on mobile data. Say “my ONT has a red LOS light”, what you tried, and any damage you saw. Ask for a technician, the wait, and any charge."
+        ]
+      ],
+      "tips": [
+        "Restarting again and again rarely helps. One person did it about 10 times with no change. If one good restart doesn't clear it, report it.",
+        "One person's red light came from a mouse that chewed the fiber cable where it enters the house. A technician visit got them back online.",
+        "In another home, the joint between the indoor and outdoor fiber had come apart in the box outside. The technician fixed it in about five minutes with a special tool.",
+        "The provider's online test may say everything is fine while the light is red. That happened to several people. Trust the light, call, and run the test again the next day.",
+        "One person unplugged the fiber cable by mistake, and the light was red after they plugged it back in. Dust or damage at the plug can do that, so leave it connected.",
+        "Some providers have you press a pinhole reset button on the box. Others don't mention it, so ask yours first.",
+        "If you need internet for work or school, use a phone hotspot in the meantime. A visit can take a few days."
+      ],
+      "pro": [
+        "The light is still red after one restart and there's no outage. The provider has to fix the line.",
+        "The fiber cable is cut, chewed, sharply creased or pulled out of the wall. Joining fiber takes special tools.",
+        "The outside box or line is damaged, open or hanging.",
+        "The box's power light is red, or the box has no lights even though the outlet works."
+      ],
+      "subs": [
+        "HomeNetworking",
+        "ATTFiber",
+        "verizon"
+      ],
+      "q": "fiber ONT red LOS light no internet fix",
+      "added": "2026-12-26",
+      "sources": [
+        {
+          "title": "Learn about optical network terminal status lights (AT&T)",
+          "url": "https://www.att.com/support/article/internet/000099660/"
+        },
+        {
+          "title": "What do the lights on my fiber equipment mean? (Surf Internet)",
+          "url": "https://support.surfinternet.com/what-do-the-lights-on-my-fiber-equipment-mean"
+        },
+        {
+          "title": "Fixing an ONT issue (Zen Internet)",
+          "url": "https://help.zen.co.uk/fixing-a-freedom-fibre-ont-issue"
+        },
+        {
+          "title": "Can't connect to broadband and have a red light on your ONT? (Sky)",
+          "url": "https://helpforum.sky.com/t5/Broadband-Talk/Can-t-connect-to-broadband-and-have-a-red-light-on-your-ONT/ba-p/5151861"
+        },
+        {
+          "title": "Fiber optic safety (Fiber Optic Association)",
+          "url": "https://www.thefoa.org/tech/safety.htm"
+        },
+        {
+          "title": "ONT red alarm light on and no internet (Cox forum)",
+          "url": "https://forums.cox.com/discussions/internet/ont-red-alarm-light-on-and-no-internet/159362/replies/159440"
+        },
+        {
+          "title": "Red PON light (Sky forum)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Red-PON-light/m-p/4901993"
+        },
+        {
+          "title": "Red light on ONT box (Sky forum)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Red-Light-on-ONT-box/m-p/4615174"
+        },
+        {
+          "title": "Openreach LOS light is red (Sky forum)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Openreach-LOS-light-is-red/td-p/4625944"
+        },
+        {
+          "title": "Red light on LOS, tests say all fine (Sky forum)",
+          "url": "https://helpforum.sky.com/t5/Broadband/Red-light-on-LOS-Tests-say-all-fine-Help-please/td-p/4686885"
         }
       ]
     }
